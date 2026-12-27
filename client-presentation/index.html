@@ -2033,54 +2033,55 @@ grid.addEventListener('click', e => {
 
 render();
 
+const VIDEO_BASE = window.location.protocol === 'file:' ? '../video-demo/output/' : 'videos/';
 const EPISODES = [
   {
     id: 1, dur: '0:48',
     title: 'Ep 1: Buka Toko, Notifikasi Pagi, Pengaturan & Pengguna',
     desc: 'Pengingat pagi 07:30 WIB, sub-tab Laporan > Atur (Syifa HP 1 & printer 58mm), serta Menu Manajemen Pengguna & batas PIN Owner.',
-    localSrc: '../video-demo/output/POS-Syifa_V7_Ep1_Buka_Toko_Notif_Pengaturan_Pengguna.mp4',
+    localSrc: VIDEO_BASE + 'POS-Syifa_V7_Ep1_Buka_Toko_Notif_Pengaturan_Pengguna.mp4',
     driveUrl: 'https://drive.google.com/file/d/1lj3ZYdJsap7AVTh1XtEnQmcqvPQzAEVd/view'
   },
   {
     id: 2, dur: '1:11',
     title: 'Ep 2: Produk, Label 58mm, Riwayat Harga & Belanja Stok',
     desc: 'Toko > Produk (Grid/List & Hampir Basi), tambah Kangkung +15 ikat, Detail Produk, cetak Label Barcode 58mm, Riwayat Harga, Belanja Stok Eceran (+18L) & Multi-Satuan (2 Dus -> +80 pcs).',
-    localSrc: '../video-demo/output/POS-Syifa_V7_Ep2_Produk_Label_Harga_Belanja_Stok.mp4',
+    localSrc: VIDEO_BASE + 'POS-Syifa_V7_Ep2_Produk_Label_Harga_Belanja_Stok.mp4',
     driveUrl: 'https://drive.google.com/file/d/1U8WFiqan-nSYYWgH6eojBO_PQbgF_XNS/view'
   },
   {
     id: 3, dur: '1:07',
     title: 'Ep 3: Kasir Cepat, Curah Desimal, Tahan Nota, Struk & PIN',
     desc: 'Scan barcode Beras & Minyak, Bawang Merah curah (preset + custom desimal 0.35 kg), Tahan Nota, Diskon Rp3.000, Struk 58mm otomatis, Kirim WA, dan PIN Owner saat batal nota.',
-    localSrc: '../video-demo/output/POS-Syifa_V7_Ep3_Kasir_Scan_Curah_Tahan_Struk_PIN.mp4',
+    localSrc: VIDEO_BASE + 'POS-Syifa_V7_Ep3_Kasir_Scan_Curah_Tahan_Struk_PIN.mp4',
     driveUrl: 'https://drive.google.com/file/d/1oKAA4BqZh2Ra-d8AdVb-szkTubAfbizv/view'
   },
   {
     id: 4, dur: '0:44',
     title: 'Ep 4: Catat Basi, Stok Opname & Daftar Belanja WA',
     desc: 'Catat Bawang Merah basi -0.5 kg (rugi -Rp16.000), jejak transaksi produk, Stok Opname cepat (4.5 -> 4.2 kg, selisih masuk Audit), dan Daftar Belanja Stok kirim ke WA.',
-    localSrc: '../video-demo/output/POS-Syifa_V7_Ep4_Catat_Basi_Opname_Daftar_Belanja.mp4',
+    localSrc: VIDEO_BASE + 'POS-Syifa_V7_Ep4_Catat_Basi_Opname_Daftar_Belanja.mp4',
     driveUrl: 'https://drive.google.com/file/d/1YKTSf3gV0eSB_K2Ml_k7f8X3456TLSOz/view'
   },
   {
     id: 5, dur: '0:43',
     title: 'Ep 5: Jasa Saldo Agen, Kelola Sumber & Transfer Internal',
     desc: 'Dropdown DANA/BRI, modal Kelola Sumber, Top-Up & Tarik Tunai dengan pratinjau dampak kas/saldo, serta Transfer Internal BRI -> DANA + biaya bank Rp2.500 (omzet Rp0).',
-    localSrc: '../video-demo/output/POS-Syifa_V7_Ep5_Jasa_Saldo_Kelola_Transfer_Internal.mp4',
+    localSrc: VIDEO_BASE + 'POS-Syifa_V7_Ep5_Jasa_Saldo_Kelola_Transfer_Internal.mp4',
     driveUrl: 'https://drive.google.com/file/d/1C-fbDQWJWdJm3yI977zkVOQqMJMQs8j6/view'
   },
   {
     id: 6, dur: '0:35',
     title: 'Ep 6: Kasbon Hybrid, Filter Umur Piutang, Plafon & Cicil',
     desc: 'Satu layar Kasbon tanpa sub-menu: filter cepat >14 Hari, bar plafon Bu Sari (92% merah -> 50% aman), pengingat WA, dan cicil tunai Rp85.000 (sisa Rp100.000).',
-    localSrc: '../video-demo/output/POS-Syifa_V7_Ep6_Kasbon_Hybrid_Aging_Plafon_Cicil.mp4',
+    localSrc: VIDEO_BASE + 'POS-Syifa_V7_Ep6_Kasbon_Hybrid_Aging_Plafon_Cicil.mp4',
     driveUrl: 'https://drive.google.com/file/d/17VJ2p6oHAV9GJRDA_RhgnzhfJjPn05XP/view'
   },
   {
     id: 7, dur: '1:02',
     title: 'Ep 7: Tutup Hari, Laporan, Audit, Kas Ops, Ekspor & Backup WA',
     desc: 'Grafik omzet 7 hari, Top 5, Rekap HP 1/2, Audit & Auto-Sync, Tutup Kas + Kas Ops/Setor Laci (-Rp215rb, selisih Rp0), Ekspor Excel/PDF, WA Owner, & Backup Terenkripsi + WA.',
-    localSrc: '../video-demo/output/POS-Syifa_V7_Ep7_Tutup_Hari_Laporan_Audit_Kas_Backup.mp4',
+    localSrc: VIDEO_BASE + 'POS-Syifa_V7_Ep7_Tutup_Hari_Laporan_Audit_Kas_Backup.mp4',
     driveUrl: 'https://drive.google.com/file/d/1F9bzi_MgBelag_UpowcKbPSqKr0rbhqR/view'
   }
 ];

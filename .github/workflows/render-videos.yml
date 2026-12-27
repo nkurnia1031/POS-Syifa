@@ -1,0 +1,122 @@
+name: Render V7 Demo Videos
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "video-demo/compositions/v7_*.html"
+      - "video-demo/assets/timings_v7.json"
+      - "video-demo/scripts/render_videos_v3.py"
+      - "video-demo/scripts/render_videos_v7.py"
+      - "video-demo/scripts/build_audio_v7_ci.py"
+      - ".github/workflows/render-videos.yml"
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: Episode to render (all, ep1..ep7)
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - ep1
+          - ep2
+          - ep3
+          - ep4
+          - ep5
+          - ep6
+          - ep7
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-pos-syifa-v7-videos
+  cancel-in-progress: false
+
+jobs:
+  render_and_deploy:
+    name: Render 7 V7 Videos & Deploy to syifa.naufix.space
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install FFmpeg, Chrome & Python render dependencies
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y ffmpeg
+          fi
+          ffmpeg -version | sed -n '1p'
+          if ! command -v google-chrome >/dev/null 2>&1 &&              ! command -v google-chrome-stable >/dev/null 2>&1 &&              ! command -v chromium >/dev/null 2>&1 &&              ! command -v chromium-browser >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y chromium-browser
+          fi
+          python3 -m pip install --upgrade pip "websockets>=12,<16" "edge-tts>=6.1,<8"
+
+      - name: Build aligned V7 Indonesian VO audio
+        env:
+          EPISODE: ${{ inputs.episode || 'all' }}
+        run: |
+          set -euo pipefail
+          if [ "$EPISODE" = "all" ]; then
+            python3 video-demo/scripts/build_audio_v7_ci.py
+          else
+            python3 video-demo/scripts/build_audio_v7_ci.py --only "$EPISODE"
+          fi
+
+      - name: Render V7 MP4 compositions (1080x1920 60fps)
+        env:
+          EPISODE: ${{ inputs.episode || 'all' }}
+        run: |
+          set -euo pipefail
+          if [ "$EPISODE" = "all" ]; then
+            python3 video-demo/scripts/render_videos_v7.py --capture-fps 30 --output-fps 60 --concurrency 2
+          else
+            python3 video-demo/scripts/render_videos_v7.py --only "$EPISODE" --capture-fps 30 --output-fps 60 --concurrency 1
+          fi
+          ls -lh video-demo/output/POS-Syifa_V7_*.mp4
+
+      - name: Publish MP4 assets to GitHub Release (videos-latest)
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="videos-latest"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG"               --title "POS-Syifa V7 Demo Videos (Ep 1 - Ep 7)"               --notes "Auto-rendered 1080x1920 60fps demo videos for POS-Syifa V7 Contact Sheet."
+          fi
+          gh release upload "$TAG" video-demo/output/POS-Syifa_V7_*.mp4 --clobber
+
+      - name: Deploy rendered MP4s to worker2 (syifa.naufix.space/videos/)
+        if: github.ref == 'refs/heads/main'
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          set -euo pipefail
+          test -n "$DEPLOY_SSH_KEY"
+          test -n "$DEPLOY_KNOWN_HOSTS"
+          test -n "$DEPLOY_HOST"
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          shopt -s nullglob
+          (cd video-demo/output && tar -czf - POS-Syifa_V7_*.mp4) | ssh -i ~/.ssh/id_deploy             -o IdentitiesOnly=yes             -o StrictHostKeyChecking=yes             -o ConnectTimeout=15             syifa-deploy@"$DEPLOY_HOST" videos
+
+      - name: Smoke test all deployed MP4 endpoints
+        if: github.ref == 'refs/heads/main'
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          for f in video-demo/output/POS-Syifa_V7_*.mp4; do
+            name=$(basename "$f")
+            echo "Checking https://syifa.naufix.space/videos/${name}"
+            curl -fsSI --retry 5 --retry-delay 3 "https://syifa.naufix.space/videos/${name}" >/dev/null
+          done

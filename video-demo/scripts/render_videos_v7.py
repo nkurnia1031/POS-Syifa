@@ -9,7 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import render_videos_v3 as rv3
 
-BASE_DIR = Path("/working_dir/c_c0433bea886374e9/POS-Syifa/video-demo")
+BASE_DIR = Path(__file__).resolve().parent.parent
 COMP_DIR = BASE_DIR / "compositions"
 OUT_DIR = BASE_DIR / "output"
 PREVIEW_DIR = OUT_DIR / "previews_v7"
