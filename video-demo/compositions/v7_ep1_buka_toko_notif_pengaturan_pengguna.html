@@ -192,20 +192,22 @@ html, body {
 /* Tactile Touch Ring & Tap Ripple */
 .touch-cursor {
   position: absolute; z-index: 90; pointer-events: none;
-  width: 66px; height: 66px; margin-left: -33px; margin-top: -33px;
+  width: 78px; height: 78px; margin-left: -39px; margin-top: -39px;
   border-radius: 50%;
-  background: rgba(45, 212, 191, 0.28);
-  border: 4px solid #0F766E;
-  box-shadow: 0 0 0 6px rgba(255,255,255,0.65), 0 8px 20px rgba(15,23,42,0.28);
+  background: rgba(37, 99, 235, 0.34);
+  border: 5px solid #2563EB;
+  box-shadow: 0 0 0 6px #FFFFFF, 0 10px 26px rgba(15, 23, 42, 0.45);
   display: flex; align-items: center; justify-content: center;
 }
 .touch-dot {
-  width: 16px; height: 16px; border-radius: 50%; background: #0F766E;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: #1D4ED8; border: 3px solid #FFFFFF;
 }
 .touch-ripple {
   position: absolute; z-index: 89; pointer-events: none;
-  width: 72px; height: 72px; margin-left: -36px; margin-top: -36px;
-  border-radius: 50%; border: 5px solid #0F766E;
+  width: 84px; height: 84px; margin-left: -42px; margin-top: -42px;
+  border-radius: 50%; border: 6px solid #2563EB;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.85);
   opacity: 0;
 }
 
@@ -231,10 +233,11 @@ html, body {
   padding: 18px 28px; border-radius: 26px;
   background: rgba(15, 23, 42, 0.88);
   border: 2.5px solid rgba(45, 212, 191, 0.35);
-  display: flex; align-items: center; justify-content: center; text-align: center;
-  color: #F8FAFC; font-size: 30px; font-weight: 800; line-height: 1.38;
+  display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; text-align: center;
+  gap: 4px 10px; overflow: hidden;
+  color: #F8FAFC; font-size: 29px; font-weight: 800; line-height: 1.35;
 }
-.cap-word { display: inline-block; margin: 0 5px; color: #CBD5E1; }
+.cap-word { display: inline-block; color: #CBD5E1; }
 .cap-word.active { color: #2DD4BF; transform: scale(1.06); }
 .cap-word.past { color: #FFFFFF; }
 </style>
@@ -250,7 +253,8 @@ html, body {
     <div class="statusbar"><span>09:15</span><div class="notch"></div><span>5G 98%</span></div>
     <div id="tabsHost"></div>
     <div class="viewport" id="vp"></div>
-    <div class="intro-card" id="introCard">
+    <div id="touchLayer" style="position:absolute;inset:0;pointer-events:none;z-index:95;overflow:hidden;"></div>
+    <div class="intro-card" id="introCard" style="pointer-events:none;">
       <div class="intro-badge">EP 1 / 7 &middot; HYBRID 08+05</div>
       <div class="intro-title">Buka Toko, Notifikasi Pagi, Pengaturan & Pengguna</div>
       <div class="intro-sub">Toko Syifa &middot; Offline-First POS &middot; 33 Layar Terpadu</div>
@@ -264,9 +268,9 @@ html, body {
   <div class="caption-box" id="capBox"></div>
 </div>
 <script>
-const DURATION = 47.87;
-const SCENES = [{"idx": 0, "start": 1.3, "end": 14.68, "text": "Pagi di Toko Syifa dimulai lebih tenang. Jam tujuh tiga puluh, aplikasi otomatis kasih pengingat offline barang mana yang mendekati kedaluwarsa dan stok mana yang mulai menipis, bahkan sebelum toko buka."}, {"idx": 1, "start": 14.68, "end": 29.16, "text": "Dari menu Pengaturan di tab Laporan, semua kontrol utama berkumpul rapi. Kasir aktif Syifa di HP satu utama langsung terkunci buat jejak transaksi, dan printer struk lima puluh delapan milimeter sudah tersambung lewat Bluetooth."}, {"idx": 2, "start": 29.16, "end": 45.67, "text": "Kalau toko dijaga karyawan, tinggal buka Manajemen Pengguna. Akun pemilik punya akses penuh, sementara kasir shift sore otomatis dibatasi. Aksi sensitif seperti membatalkan nota atau mengubah harga wajib izin PIN pemilik, jadi pembukuan tetap aman."}];
-const WORDS = [{"w": "Pagi", "s": 1.3, "e": 1.609}, {"w": "di", "s": 1.609, "e": 1.764}, {"w": "Toko", "s": 1.764, "e": 2.073}, {"w": "Syifa", "s": 2.073, "e": 2.46}, {"w": "dimulai", "s": 2.46, "e": 3.002}, {"w": "lebih", "s": 3.002, "e": 3.388}, {"w": "tenang.", "s": 3.388, "e": 3.93}, {"w": "Jam", "s": 3.93, "e": 4.162}, {"w": "tujuh", "s": 4.162, "e": 4.548}, {"w": "tiga", "s": 4.548, "e": 4.858}, {"w": "puluh,", "s": 4.858, "e": 5.322}, {"w": "aplikasi", "s": 5.322, "e": 5.94}, {"w": "otomatis", "s": 5.94, "e": 6.559}, {"w": "kasih", "s": 6.559, "e": 6.946}, {"w": "pengingat", "s": 6.946, "e": 7.642}, {"w": "offline", "s": 7.642, "e": 8.183}, {"w": "barang", "s": 8.183, "e": 8.647}, {"w": "mana", "s": 8.647, "e": 8.957}, {"w": "yang", "s": 8.957, "e": 9.266}, {"w": "mendekati", "s": 9.266, "e": 9.962}, {"w": "kedaluwarsa", "s": 9.962, "e": 10.813}, {"w": "dan", "s": 10.813, "e": 11.045}, {"w": "stok", "s": 11.045, "e": 11.354}, {"w": "mana", "s": 11.354, "e": 11.664}, {"w": "yang", "s": 11.664, "e": 11.973}, {"w": "mulai", "s": 11.973, "e": 12.36}, {"w": "menipis,", "s": 12.36, "e": 12.978}, {"w": "bahkan", "s": 12.978, "e": 13.443}, {"w": "sebelum", "s": 13.443, "e": 13.984}, {"w": "toko", "s": 13.984, "e": 14.293}, {"w": "buka.", "s": 14.293, "e": 14.68}, {"w": "Dari", "s": 14.68, "e": 14.977}, {"w": "menu", "s": 14.977, "e": 15.274}, {"w": "Pengaturan", "s": 15.274, "e": 16.017}, {"w": "di", "s": 16.017, "e": 16.165}, {"w": "tab", "s": 16.165, "e": 16.388}, {"w": "Laporan,", "s": 16.388, "e": 16.982}, {"w": "semua", "s": 16.982, "e": 17.353}, {"w": "kontrol", "s": 17.353, "e": 17.873}, {"w": "utama", "s": 17.873, "e": 18.244}, {"w": "berkumpul", "s": 18.244, "e": 18.913}, {"w": "rapi.", "s": 18.913, "e": 19.284}, {"w": "Kasir", "s": 19.284, "e": 19.655}, {"w": "aktif", "s": 19.655, "e": 20.026}, {"w": "Syifa", "s": 20.026, "e": 20.398}, {"w": "di", "s": 20.398, "e": 20.546}, {"w": "HP", "s": 20.546, "e": 20.695}, {"w": "satu", "s": 20.695, "e": 20.992}, {"w": "utama", "s": 20.992, "e": 21.363}, {"w": "langsung", "s": 21.363, "e": 21.957}, {"w": "terkunci", "s": 21.957, "e": 22.551}, {"w": "buat", "s": 22.551, "e": 22.848}, {"w": "jejak", "s": 22.848, "e": 23.219}, {"w": "transaksi,", "s": 23.219, "e": 23.962}, {"w": "dan", "s": 23.962, "e": 24.185}, {"w": "printer", "s": 24.185, "e": 24.705}, {"w": "struk", "s": 24.705, "e": 25.076}, {"w": "lima", "s": 25.076, "e": 25.373}, {"w": "puluh", "s": 25.373, "e": 25.744}, {"w": "delapan", "s": 25.744, "e": 26.264}, {"w": "milimeter", "s": 26.264, "e": 26.932}, {"w": "sudah", "s": 26.932, "e": 27.304}, {"w": "tersambung", "s": 27.304, "e": 28.046}, {"w": "lewat", "s": 28.046, "e": 28.417}, {"w": "Bluetooth.", "s": 28.417, "e": 29.16}, {"w": "Kalau", "s": 29.16, "e": 29.546}, {"w": "toko", "s": 29.546, "e": 29.854}, {"w": "dijaga", "s": 29.854, "e": 30.317}, {"w": "karyawan,", "s": 30.317, "e": 31.012}, {"w": "tinggal", "s": 31.012, "e": 31.552}, {"w": "buka", "s": 31.552, "e": 31.86}, {"w": "Manajemen", "s": 31.86, "e": 32.555}, {"w": "Pengguna.", "s": 32.555, "e": 33.249}, {"w": "Akun", "s": 33.249, "e": 33.558}, {"w": "pemilik", "s": 33.558, "e": 34.098}, {"w": "punya", "s": 34.098, "e": 34.483}, {"w": "akses", "s": 34.483, "e": 34.869}, {"w": "penuh,", "s": 34.869, "e": 35.332}, {"w": "sementara", "s": 35.332, "e": 36.026}, {"w": "kasir", "s": 36.026, "e": 36.412}, {"w": "shift", "s": 36.412, "e": 36.798}, {"w": "sore", "s": 36.798, "e": 37.106}, {"w": "otomatis", "s": 37.106, "e": 37.724}, {"w": "dibatasi.", "s": 37.724, "e": 38.418}, {"w": "Aksi", "s": 38.418, "e": 38.727}, {"w": "sensitif", "s": 38.727, "e": 39.344}, {"w": "seperti", "s": 39.344, "e": 39.884}, {"w": "membatalkan", "s": 39.884, "e": 40.732}, {"w": "nota", "s": 40.732, "e": 41.041}, {"w": "atau", "s": 41.041, "e": 41.35}, {"w": "mengubah", "s": 41.35, "e": 41.967}, {"w": "harga", "s": 41.967, "e": 42.353}, {"w": "wajib", "s": 42.353, "e": 42.738}, {"w": "izin", "s": 42.738, "e": 43.047}, {"w": "PIN", "s": 43.047, "e": 43.278}, {"w": "pemilik,", "s": 43.278, "e": 43.896}, {"w": "jadi", "s": 43.896, "e": 44.204}, {"w": "pembukuan", "s": 44.204, "e": 44.899}, {"w": "tetap", "s": 44.899, "e": 45.284}, {"w": "aman.", "s": 45.284, "e": 45.67}];
+const DURATION = 47.39;
+const SCENES = [{"idx": 0, "start": 1.3, "end": 15.9, "text": "Pagi di Toko Syifa dimulai lebih tenang. Jam tujuh tiga puluh, aplikasi otomatis memberi pengingat offline soal barang yang mendekati kedaluwarsa dan stok yang mulai menipis, bahkan sebelum toko buka."}, {"idx": 1, "start": 15.9, "end": 28.18, "text": "Di pengaturan toko, kasir aktif Syifa pada HP satu utama langsung tercatat untuk setiap transaksi, dan printer struk lima puluh delapan milimeter sudah tersambung lewat Bluetooth."}, {"idx": 2, "start": 28.18, "end": 45.19, "text": "Kalau toko dijaga karyawan, atur peran lewat Manajemen Pengguna. Pemilik punya akses penuh, sementara kasir shift sore dibatasi. Aksi sensitif seperti membatalkan nota atau mengubah harga wajib izin PIN pemilik, jadi pembukuan tetap aman."}];
+const WORDS = [{"w": "Pagi", "s": 1.3, "e": 1.642}, {"w": "di", "s": 1.642, "e": 1.812}, {"w": "Toko", "s": 1.812, "e": 2.154}, {"w": "Syifa", "s": 2.154, "e": 2.581}, {"w": "dimulai", "s": 2.581, "e": 3.178}, {"w": "lebih", "s": 3.178, "e": 3.605}, {"w": "tenang.", "s": 3.605, "e": 4.203}, {"w": "Jam", "s": 4.203, "e": 4.459}, {"w": "tujuh", "s": 4.459, "e": 4.886}, {"w": "tiga", "s": 4.886, "e": 5.227}, {"w": "puluh,", "s": 5.227, "e": 5.74}, {"w": "aplikasi", "s": 5.74, "e": 6.423}, {"w": "otomatis", "s": 6.423, "e": 7.106}, {"w": "memberi", "s": 7.106, "e": 7.704}, {"w": "pengingat", "s": 7.704, "e": 8.472}, {"w": "offline", "s": 8.472, "e": 9.07}, {"w": "soal", "s": 9.07, "e": 9.411}, {"w": "barang", "s": 9.411, "e": 9.923}, {"w": "yang", "s": 9.923, "e": 10.265}, {"w": "mendekati", "s": 10.265, "e": 11.033}, {"w": "kedaluwarsa", "s": 11.033, "e": 11.973}, {"w": "dan", "s": 11.973, "e": 12.229}, {"w": "stok", "s": 12.229, "e": 12.57}, {"w": "yang", "s": 12.57, "e": 12.912}, {"w": "mulai", "s": 12.912, "e": 13.339}, {"w": "menipis,", "s": 13.339, "e": 14.022}, {"w": "bahkan", "s": 14.022, "e": 14.534}, {"w": "sebelum", "s": 14.534, "e": 15.132}, {"w": "toko", "s": 15.132, "e": 15.473}, {"w": "buka.", "s": 15.473, "e": 15.9}, {"w": "Di", "s": 15.9, "e": 16.059}, {"w": "pengaturan", "s": 16.059, "e": 16.857}, {"w": "toko,", "s": 16.857, "e": 17.256}, {"w": "kasir", "s": 17.256, "e": 17.654}, {"w": "aktif", "s": 17.654, "e": 18.053}, {"w": "Syifa", "s": 18.053, "e": 18.452}, {"w": "pada", "s": 18.452, "e": 18.771}, {"w": "HP", "s": 18.771, "e": 18.93}, {"w": "satu", "s": 18.93, "e": 19.249}, {"w": "utama", "s": 19.249, "e": 19.648}, {"w": "langsung", "s": 19.648, "e": 20.286}, {"w": "tercatat", "s": 20.286, "e": 20.924}, {"w": "untuk", "s": 20.924, "e": 21.322}, {"w": "setiap", "s": 21.322, "e": 21.801}, {"w": "transaksi,", "s": 21.801, "e": 22.598}, {"w": "dan", "s": 22.598, "e": 22.837}, {"w": "printer", "s": 22.837, "e": 23.396}, {"w": "struk", "s": 23.396, "e": 23.794}, {"w": "lima", "s": 23.794, "e": 24.113}, {"w": "puluh", "s": 24.113, "e": 24.512}, {"w": "delapan", "s": 24.512, "e": 25.07}, {"w": "milimeter", "s": 25.07, "e": 25.788}, {"w": "sudah", "s": 25.788, "e": 26.186}, {"w": "tersambung", "s": 26.186, "e": 26.984}, {"w": "lewat", "s": 26.984, "e": 27.383}, {"w": "Bluetooth.", "s": 27.383, "e": 28.18}, {"w": "Kalau", "s": 28.18, "e": 28.595}, {"w": "toko", "s": 28.595, "e": 28.927}, {"w": "dijaga", "s": 28.927, "e": 29.425}, {"w": "karyawan,", "s": 29.425, "e": 30.171}, {"w": "atur", "s": 30.171, "e": 30.503}, {"w": "peran", "s": 30.503, "e": 30.918}, {"w": "lewat", "s": 30.918, "e": 31.333}, {"w": "Manajemen", "s": 31.333, "e": 32.08}, {"w": "Pengguna.", "s": 32.08, "e": 32.827}, {"w": "Pemilik", "s": 32.827, "e": 33.407}, {"w": "punya", "s": 33.407, "e": 33.822}, {"w": "akses", "s": 33.822, "e": 34.237}, {"w": "penuh,", "s": 34.237, "e": 34.735}, {"w": "sementara", "s": 34.735, "e": 35.482}, {"w": "kasir", "s": 35.482, "e": 35.897}, {"w": "shift", "s": 35.897, "e": 36.312}, {"w": "sore", "s": 36.312, "e": 36.644}, {"w": "dibatasi.", "s": 36.644, "e": 37.39}, {"w": "Aksi", "s": 37.39, "e": 37.722}, {"w": "sensitif", "s": 37.722, "e": 38.386}, {"w": "seperti", "s": 38.386, "e": 38.967}, {"w": "membatalkan", "s": 38.967, "e": 39.88}, {"w": "nota", "s": 39.88, "e": 40.211}, {"w": "atau", "s": 40.211, "e": 40.543}, {"w": "mengubah", "s": 40.543, "e": 41.207}, {"w": "harga", "s": 41.207, "e": 41.622}, {"w": "wajib", "s": 41.622, "e": 42.037}, {"w": "izin", "s": 42.037, "e": 42.369}, {"w": "PIN", "s": 42.369, "e": 42.618}, {"w": "pemilik,", "s": 42.618, "e": 43.282}, {"w": "jadi", "s": 43.282, "e": 43.613}, {"w": "pembukuan", "s": 43.613, "e": 44.36}, {"w": "tetap", "s": 44.36, "e": 44.775}, {"w": "aman.", "s": 44.775, "e": 45.19}];
 window.__HYPERFRAMES_DURATION__ = DURATION;
 
 const IC = {
@@ -354,43 +358,80 @@ function renderTokoSub(active) {
 }
 
 function renderTouch(t, pts) {
-  // pts: [{t, x, y, tap}]
+  // Blue cursor: hidden while idle/stationary, fades in right before next tap & while gliding between nearby taps
   if (!pts || !pts.length) return '';
-  if (t < pts[0].t - 0.5 || t > pts[pts.length-1].t + 1.1) return '';
-  let x = pts[0].x, y = pts[0].y, tapAge = 99;
+  const PRE = 0.85, POST = 0.65, GLIDE_MAX = 2.6;
+  let x = 0, y = 0, op = 0, tapAge = 99, active = false;
+
   for (let i = 0; i < pts.length; i++) {
-    if (pts[i].tap && t >= pts[i].t && t - pts[i].t < tapAge) tapAge = t - pts[i].t;
-    if (i < pts.length - 1 && t >= pts[i].t && t <= pts[i+1].t) {
-      const dur = pts[i+1].t - pts[i].t;
-      const moveStart = Math.max(pts[i].t + 0.25, pts[i+1].t - 0.55);
-      const u = easeInOut(invLerp(t, moveStart, pts[i+1].t));
-      x = pts[i].x + (pts[i+1].x - pts[i].x) * u;
-      y = pts[i].y + (pts[i+1].y - pts[i].y) * u;
+    const cur = pts[i];
+    const prev = i > 0 ? pts[i - 1] : null;
+    const next = i < pts.length - 1 ? pts[i + 1] : null;
+    const glideFromPrev = prev && (cur.t - prev.t <= GLIDE_MAX);
+    const glideToNext = next && (next.t - cur.t <= GLIDE_MAX);
+
+    if (glideToNext && t >= cur.t && t <= next.t) {
+      const moveStart = Math.max(cur.t + 0.35, next.t - 0.85);
+      const u = easeInOut(invLerp(t, moveStart, next.t));
+      x = cur.x + (next.x - cur.x) * u;
+      y = cur.y + (next.y - cur.y) * u;
+      op = 1;
+      if (cur.tap && t >= cur.t) tapAge = Math.min(tapAge, t - cur.t);
+      if (next.tap && t >= next.t) tapAge = Math.min(tapAge, t - next.t);
+      active = true;
       break;
-    } else if (t > pts[pts.length-1].t) {
-      x = pts[pts.length-1].x; y = pts[pts.length-1].y;
+    }
+
+    const winStart = glideFromPrev ? cur.t : cur.t - PRE;
+    const winEnd = glideToNext ? cur.t : cur.t + POST;
+    if (t >= winStart && t <= winEnd) {
+      if (t < cur.t) {
+        const u = easeOut(invLerp(t, cur.t - PRE, cur.t));
+        // Approach glide from previous position direction (or bottom-right for first tap)
+        let dx = 64, dy = 88;
+        if (prev) {
+          const vx = prev.x - cur.x, vy = prev.y - cur.y;
+          const len = Math.hypot(vx, vy) || 1;
+          dx = (vx / len) * Math.min(115, len);
+          dy = (vy / len) * Math.min(115, len);
+        }
+        x = cur.x + dx * (1 - u);
+        y = cur.y + dy * (1 - u);
+        op = easeOut(invLerp(t, cur.t - PRE, cur.t - PRE + 0.24));
+      } else {
+        x = cur.x;
+        y = cur.y;
+        op = 1 - easeInOut(invLerp(t, cur.t + 0.36, cur.t + POST));
+        if (cur.tap) tapAge = Math.min(tapAge, t - cur.t);
+      }
+      active = true;
+      break;
     }
   }
-  const tapScale = tapAge < 0.22 ? (1 - 0.22 * Math.sin((tapAge / 0.22) * Math.PI)) : 1;
+  if (!active || op <= 0.01) return '';
+  const tapScale = tapAge < 0.24 ? (1 - 0.25 * Math.sin((tapAge / 0.24) * Math.PI)) : 1;
   let ripple = '';
-  if (tapAge < 0.45) {
-    const ru = tapAge / 0.45;
-    ripple = `<div class="touch-ripple" style="left:${x}px;top:${y}px;transform:scale(${(0.5 + 1.6*easeOut(ru)).toFixed(2)});opacity:${(0.85*(1-ru)).toFixed(2)};"></div>`;
+  if (tapAge < 0.50) {
+    const ru = tapAge / 0.50;
+    ripple = `<div class="touch-ripple" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;transform:scale(${(0.55 + 1.75*easeOut(ru)).toFixed(2)});opacity:${(0.92*(1-ru)).toFixed(2)};"></div>`;
   }
-  return ripple + `<div class="touch-cursor" style="left:${x}px;top:${y}px;transform:scale(${tapScale.toFixed(3)});"><div class="touch-dot"></div></div>`;
+  return ripple + `<div class="touch-cursor" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;opacity:${clamp(op).toFixed(3)};transform:scale(${tapScale.toFixed(3)});"><div class="touch-dot"></div></div>`;
 }
 
 function renderCaptions(t, words) {
   if (!words || !words.length) return '';
   let activeIdx = -1;
   for (let i = 0; i < words.length; i++) {
-    if (t >= words[i].start && t <= words[i].end + 0.15) activeIdx = i;
+    const ws = words[i].s ?? words[i].start;
+    const we = words[i].e ?? words[i].end;
+    if (t >= ws && t <= we + 0.65) activeIdx = i;
   }
+  const firstS = words[0].s ?? words[0].start;
   if (activeIdx === -1) {
-    if (t < words[0].start) return `<span style="color:#94A3B8;font-size:26px;">POS-Syifa &middot; Hybrid 08+05</span>`;
+    if (t < firstS) return `<span style="color:#94A3B8;font-size:26px;">POS-Syifa &middot; Hybrid 08+05</span>`;
     return `<span style="color:#2DD4BF;font-size:26px;">Toko Syifa &middot; Offline-First POS</span>`;
   }
-  const winSize = 11;
+  const winSize = 9;
   const page = Math.floor(activeIdx / winSize);
   const slice = words.slice(page * winSize, (page + 1) * winSize);
   return slice.map((w, idx) => {
@@ -452,7 +493,7 @@ function renderFrame(t, S) {
           <div><div class="h3">${IC.printer} RPP02N Thermal 58mm</div><div class="muted">Bluetooth &middot; Auto-preview pasca jual</div></div>
           <span class="info-tag teal" style="background:var(--teal-soft);">Terhubung</span>
         </div>
-        <div class="btn-act between" style="${staggerStyle(t, s1.start + 0.15, 2)}${pressStyle(t, tapUser)}width:100%;padding:18px 20px;background:var(--amber-soft);">
+        <div data-tap="ep1-user" class="btn-act between" style="${staggerStyle(t, s1.start + 0.15, 2)}${pressStyle(t, tapUser)}width:100%;padding:18px 20px;background:var(--amber-soft);">
           <span class="h3">${IC.user} Manajemen Pengguna &amp; PIN Owner</span>
           <span class="h2 amber">&rsaquo;</span>
         </div>
@@ -479,7 +520,7 @@ function renderFrame(t, S) {
         <div class="card" style="${staggerStyle(t, s2.start + 0.12, 2)}background:var(--amber-soft);border-color:var(--amber);">
           <div class="h3 amber">Otorisasi PIN Owner (Aksi Sensitif)</div>
           <div class="muted" style="margin-top:6px;color:var(--ink);">Batal Nota &amp; Ubah Harga wajib verifikasi PIN 6 digit:</div>
-          <div class="row g12" style="margin-top:16px;justify-content:center;">
+          <div data-tap="ep1-pin" class="row g12" style="margin-top:16px;justify-content:center;">
             ${[0,1,2,3,4,5].map(i => {
               const filled = t > s2.start + 5.2 + i * 0.25;
               return `<span class="pill" style="width:58px;height:58px;justify-content:center;font-size:26px;${filled?'background:var(--slate);color:#fff;':''}">${filled?'&#9679;':'_'}</span>`;
@@ -491,30 +532,59 @@ function renderFrame(t, S) {
     </div>`;
 
   const banner = t < s1.start - 0.2 ? `
-    <div class="notif-banner" style="transform:translateY(${((1-notifU)*-180).toFixed(1)}px);opacity:${clamp(notifU).toFixed(2)};">
+    <div data-tap="ep1-notif" class="notif-banner" style="transform:translateY(${((1-notifU)*-180).toFixed(1)}px);opacity:${clamp(notifU).toFixed(2)};">
       <div class="between"><span class="bold" style="color:#2DD4BF;font-size:20px;">POS-Syifa &middot; Pengingat Pagi</span><span style="color:#94A3B8;font-size:18px;">07:30 WIB</span></div>
       <div style="font-size:21px;margin-top:6px;font-weight:700;">2 produk mendekati kedaluwarsa &amp; 3 stok menipis. Ketuk cek sekarang.</div>
     </div>` : '';
 
-  const touch = renderTouch(t, [
-    {t: s0.start + 1.8, x: 380, y: 120, tap: false},
-    {t: tapNotif, x: 380, y: 125, tap: true},
-    {t: s1.start + 0.6, x: 640, y: 195, tap: false},
-    {t: tapUser, x: 380, y: 745, tap: true},
-    {t: s2.start + 5.2, x: 380, y: 810, tap: true},
-  ]);
+  const touchPts = [
+    {t: tapNotif, target: 'ep1-notif', tap: true},
+    {t: tapUser, target: 'ep1-user', tap: true},
+    {t: s2.start + 5.2, target: 'ep1-pin', tap: true},
+  ];
 
-  return { stepLabel, tabs: renderTopTabs(3, 3, 1), body: layer33 + layer31 + layer32 + banner + touch };
+  return { stepLabel, tabs: renderTopTabs(3, 3, 1), body: layer33 + layer31 + layer32 + banner, touchPts };
 }
 
 
 const progEl = document.getElementById('prog');
 const stepEl = document.getElementById('stepPill');
 const tabsHost = document.getElementById('tabsHost');
+const phoneEl = document.querySelector('.phone');
 const vp = document.getElementById('vp');
+const touchLayer = document.getElementById('touchLayer');
 const introEl = document.getElementById('introCard');
 const outroEl = document.getElementById('outroCard');
 const capBox = document.getElementById('capBox');
+
+let RESOLVED_TOUCH_PTS = [];
+window.__TOUCH_AUDIT__ = [];
+
+function resolveTouchTargets() {
+  const sample = renderFrame(0, SCENES);
+  const rawPts = sample.touchPts || [];
+  const hostRect = touchLayer.getBoundingClientRect();
+  RESOLVED_TOUCH_PTS = rawPts.map(pt => {
+    if (!pt.target) return pt;
+    const probeT = Math.max(0, pt.t - 0.02);
+    const probeRes = renderFrame(probeT, SCENES);
+    tabsHost.innerHTML = probeRes.tabs;
+    vp.innerHTML = probeRes.body;
+    const el = phoneEl.querySelector('[data-tap="' + pt.target + '"]');
+    if (!el) {
+      window.__TOUCH_AUDIT__.push({target: pt.target, t: pt.t, ok: false, reason: 'NOT_FOUND'});
+      return {...pt, x: hostRect.width / 2, y: hostRect.height / 2};
+    }
+    const r = el.getBoundingClientRect();
+    const cx = (r.left - hostRect.left) + r.width / 2;
+    const cy = (r.top - hostRect.top) + r.height / 2;
+    const inBounds = r.width > 4 && r.height > 4 && cx >= 0 && cx <= hostRect.width && cy >= 0 && cy <= hostRect.height;
+    window.__TOUCH_AUDIT__.push({target: pt.target, t: pt.t, ok: inBounds, x: +cx.toFixed(1), y: +cy.toFixed(1), w: +r.width.toFixed(1), h: +r.height.toFixed(1)});
+    return {...pt, x: cx, y: cy};
+  });
+}
+
+resolveTouchTargets();
 
 window.__HYPERFRAMES_SEEK__ = function(t) {
   progEl.style.width = (clamp(t / DURATION) * 100).toFixed(2) + '%';
@@ -528,6 +598,7 @@ window.__HYPERFRAMES_SEEK__ = function(t) {
   stepEl.textContent = res.stepLabel;
   tabsHost.innerHTML = res.tabs;
   vp.innerHTML = res.body;
+  touchLayer.innerHTML = renderTouch(t, RESOLVED_TOUCH_PTS);
   capBox.innerHTML = renderCaptions(t, WORDS);
 };
 

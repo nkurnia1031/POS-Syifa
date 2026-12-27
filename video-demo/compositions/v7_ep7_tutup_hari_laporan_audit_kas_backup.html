@@ -192,20 +192,22 @@ html, body {
 /* Tactile Touch Ring & Tap Ripple */
 .touch-cursor {
   position: absolute; z-index: 90; pointer-events: none;
-  width: 66px; height: 66px; margin-left: -33px; margin-top: -33px;
+  width: 78px; height: 78px; margin-left: -39px; margin-top: -39px;
   border-radius: 50%;
-  background: rgba(45, 212, 191, 0.28);
-  border: 4px solid #0F766E;
-  box-shadow: 0 0 0 6px rgba(255,255,255,0.65), 0 8px 20px rgba(15,23,42,0.28);
+  background: rgba(37, 99, 235, 0.34);
+  border: 5px solid #2563EB;
+  box-shadow: 0 0 0 6px #FFFFFF, 0 10px 26px rgba(15, 23, 42, 0.45);
   display: flex; align-items: center; justify-content: center;
 }
 .touch-dot {
-  width: 16px; height: 16px; border-radius: 50%; background: #0F766E;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: #1D4ED8; border: 3px solid #FFFFFF;
 }
 .touch-ripple {
   position: absolute; z-index: 89; pointer-events: none;
-  width: 72px; height: 72px; margin-left: -36px; margin-top: -36px;
-  border-radius: 50%; border: 5px solid #0F766E;
+  width: 84px; height: 84px; margin-left: -42px; margin-top: -42px;
+  border-radius: 50%; border: 6px solid #2563EB;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.85);
   opacity: 0;
 }
 
@@ -231,10 +233,11 @@ html, body {
   padding: 18px 28px; border-radius: 26px;
   background: rgba(15, 23, 42, 0.88);
   border: 2.5px solid rgba(45, 212, 191, 0.35);
-  display: flex; align-items: center; justify-content: center; text-align: center;
-  color: #F8FAFC; font-size: 30px; font-weight: 800; line-height: 1.38;
+  display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; text-align: center;
+  gap: 4px 10px; overflow: hidden;
+  color: #F8FAFC; font-size: 29px; font-weight: 800; line-height: 1.35;
 }
-.cap-word { display: inline-block; margin: 0 5px; color: #CBD5E1; }
+.cap-word { display: inline-block; color: #CBD5E1; }
 .cap-word.active { color: #2DD4BF; transform: scale(1.06); }
 .cap-word.past { color: #FFFFFF; }
 </style>
@@ -250,7 +253,8 @@ html, body {
     <div class="statusbar"><span>09:15</span><div class="notch"></div><span>5G 98%</span></div>
     <div id="tabsHost"></div>
     <div class="viewport" id="vp"></div>
-    <div class="intro-card" id="introCard">
+    <div id="touchLayer" style="position:absolute;inset:0;pointer-events:none;z-index:95;overflow:hidden;"></div>
+    <div class="intro-card" id="introCard" style="pointer-events:none;">
       <div class="intro-badge">EP 7 / 7 &middot; HYBRID 08+05</div>
       <div class="intro-title">Tutup Hari, Laporan, Audit, Kas Ops, Ekspor & Backup WA</div>
       <div class="intro-sub">Toko Syifa &middot; Offline-First POS &middot; 33 Layar Terpadu</div>
@@ -264,9 +268,9 @@ html, body {
   <div class="caption-box" id="capBox"></div>
 </div>
 <script>
-const DURATION = 62.47;
-const SCENES = [{"idx": 0, "start": 1.3, "end": 15.48, "text": "Menjelang tutup toko, buka tab Laporan. Grafik omzet tujuh hari, rugi barang basi, dan laba bersih langsung terbaca jelas. Ketuk kartu Paling Laku atau Kurang Laku untuk melihat daftar lima produk teratas sebagai panduan belanja."}, {"idx": 1, "start": 15.48, "end": 29.03, "text": "Di sub-tab Rekap, setiap transaksi jelas tercatat dari kasir dan HP mana. Sementara di sub-tab Audit, seluruh kejadian penting mulai dari ubah harga, stok opname, sampai auto-sync ke cloud tersimpan utuh."}, {"idx": 2, "start": 29.03, "end": 44.75, "text": "Saat Tutup Kas, ada uang laci yang disetor ke pemilik dua ratus ribu dan beli plastik lima belas ribu? Catat lewat tombol Kas Operasional dan Setor Laci. Saldo sistem otomatis menyesuaikan jadi lima ratus lima puluh ribu, cocok dengan uang fisik tanpa selisih."}, {"idx": 3, "start": 44.75, "end": 60.27, "text": "Terakhir, pembukuan bisa diekspor ke Excel atau PDF secara offline dan ringkasan tutup kas langsung dikirim ke WhatsApp pemilik. Tutup hari dengan Backup Terenkripsi yang bisa langsung dikirim ke WhatsApp juga. Data Toko Syifa aman, rapi, dan selalu siap untuk besok."}];
-const WORDS = [{"w": "Menjelang", "s": 1.3, "e": 1.954}, {"w": "tutup", "s": 1.954, "e": 2.318}, {"w": "toko,", "s": 2.318, "e": 2.682}, {"w": "buka", "s": 2.682, "e": 2.973}, {"w": "tab", "s": 2.973, "e": 3.191}, {"w": "Laporan.", "s": 3.191, "e": 3.772}, {"w": "Grafik", "s": 3.772, "e": 4.209}, {"w": "omzet", "s": 4.209, "e": 4.572}, {"w": "tujuh", "s": 4.572, "e": 4.936}, {"w": "hari,", "s": 4.936, "e": 5.299}, {"w": "rugi", "s": 5.299, "e": 5.59}, {"w": "barang", "s": 5.59, "e": 6.027}, {"w": "basi,", "s": 6.027, "e": 6.39}, {"w": "dan", "s": 6.39, "e": 6.608}, {"w": "laba", "s": 6.608, "e": 6.899}, {"w": "bersih", "s": 6.899, "e": 7.336}, {"w": "langsung", "s": 7.336, "e": 7.917}, {"w": "terbaca", "s": 7.917, "e": 8.426}, {"w": "jelas.", "s": 8.426, "e": 8.863}, {"w": "Ketuk", "s": 8.863, "e": 9.226}, {"w": "kartu", "s": 9.226, "e": 9.59}, {"w": "Paling", "s": 9.59, "e": 10.026}, {"w": "Laku", "s": 10.026, "e": 10.317}, {"w": "atau", "s": 10.317, "e": 10.608}, {"w": "Kurang", "s": 10.608, "e": 11.044}, {"w": "Laku", "s": 11.044, "e": 11.335}, {"w": "untuk", "s": 11.335, "e": 11.699}, {"w": "melihat", "s": 11.699, "e": 12.208}, {"w": "daftar", "s": 12.208, "e": 12.644}, {"w": "lima", "s": 12.644, "e": 12.935}, {"w": "produk", "s": 12.935, "e": 13.371}, {"w": "teratas", "s": 13.371, "e": 13.88}, {"w": "sebagai", "s": 13.88, "e": 14.389}, {"w": "panduan", "s": 14.389, "e": 14.898}, {"w": "belanja.", "s": 14.898, "e": 15.48}, {"w": "Di", "s": 15.48, "e": 15.636}, {"w": "sub-tab", "s": 15.636, "e": 16.181}, {"w": "Rekap,", "s": 16.181, "e": 16.648}, {"w": "setiap", "s": 16.648, "e": 17.115}, {"w": "transaksi", "s": 17.115, "e": 17.816}, {"w": "jelas", "s": 17.816, "e": 18.206}, {"w": "tercatat", "s": 18.206, "e": 18.829}, {"w": "dari", "s": 18.829, "e": 19.14}, {"w": "kasir", "s": 19.14, "e": 19.529}, {"w": "dan", "s": 19.529, "e": 19.763}, {"w": "HP", "s": 19.763, "e": 19.919}, {"w": "mana.", "s": 19.919, "e": 20.308}, {"w": "Sementara", "s": 20.308, "e": 21.009}, {"w": "di", "s": 21.009, "e": 21.165}, {"w": "sub-tab", "s": 21.165, "e": 21.71}, {"w": "Audit,", "s": 21.71, "e": 22.177}, {"w": "seluruh", "s": 22.177, "e": 22.722}, {"w": "kejadian", "s": 22.722, "e": 23.345}, {"w": "penting", "s": 23.345, "e": 23.89}, {"w": "mulai", "s": 23.89, "e": 24.28}, {"w": "dari", "s": 24.28, "e": 24.591}, {"w": "ubah", "s": 24.591, "e": 24.903}, {"w": "harga,", "s": 24.903, "e": 25.37}, {"w": "stok", "s": 25.37, "e": 25.681}, {"w": "opname,", "s": 25.681, "e": 26.227}, {"w": "sampai", "s": 26.227, "e": 26.694}, {"w": "auto-sync", "s": 26.694, "e": 27.395}, {"w": "ke", "s": 27.395, "e": 27.55}, {"w": "cloud", "s": 27.55, "e": 27.94}, {"w": "tersimpan", "s": 27.94, "e": 28.641}, {"w": "utuh.", "s": 28.641, "e": 29.03}, {"w": "Saat", "s": 29.03, "e": 29.318}, {"w": "Tutup", "s": 29.318, "e": 29.679}, {"w": "Kas,", "s": 29.679, "e": 29.967}, {"w": "ada", "s": 29.967, "e": 30.184}, {"w": "uang", "s": 30.184, "e": 30.472}, {"w": "laci", "s": 30.472, "e": 30.761}, {"w": "yang", "s": 30.761, "e": 31.049}, {"w": "disetor", "s": 31.049, "e": 31.554}, {"w": "ke", "s": 31.554, "e": 31.698}, {"w": "pemilik", "s": 31.698, "e": 32.203}, {"w": "dua", "s": 32.203, "e": 32.419}, {"w": "ratus", "s": 32.419, "e": 32.78}, {"w": "ribu", "s": 32.78, "e": 33.068}, {"w": "dan", "s": 33.068, "e": 33.284}, {"w": "beli", "s": 33.284, "e": 33.573}, {"w": "plastik", "s": 33.573, "e": 34.078}, {"w": "lima", "s": 34.078, "e": 34.366}, {"w": "belas", "s": 34.366, "e": 34.727}, {"w": "ribu?", "s": 34.727, "e": 35.087}, {"w": "Catat", "s": 35.087, "e": 35.448}, {"w": "lewat", "s": 35.448, "e": 35.808}, {"w": "tombol", "s": 35.808, "e": 36.241}, {"w": "Kas", "s": 36.241, "e": 36.457}, {"w": "Operasional", "s": 36.457, "e": 37.251}, {"w": "dan", "s": 37.251, "e": 37.467}, {"w": "Setor", "s": 37.467, "e": 37.827}, {"w": "Laci.", "s": 37.827, "e": 38.188}, {"w": "Saldo", "s": 38.188, "e": 38.549}, {"w": "sistem", "s": 38.549, "e": 38.981}, {"w": "otomatis", "s": 38.981, "e": 39.558}, {"w": "menyesuaikan", "s": 39.558, "e": 40.423}, {"w": "jadi", "s": 40.423, "e": 40.712}, {"w": "lima", "s": 40.712, "e": 41.0}, {"w": "ratus", "s": 41.0, "e": 41.361}, {"w": "lima", "s": 41.361, "e": 41.649}, {"w": "puluh", "s": 41.649, "e": 42.01}, {"w": "ribu,", "s": 42.01, "e": 42.37}, {"w": "cocok", "s": 42.37, "e": 42.731}, {"w": "dengan", "s": 42.731, "e": 43.164}, {"w": "uang", "s": 43.164, "e": 43.452}, {"w": "fisik", "s": 43.452, "e": 43.813}, {"w": "tanpa", "s": 43.813, "e": 44.173}, {"w": "selisih.", "s": 44.173, "e": 44.75}, {"w": "Terakhir,", "s": 44.75, "e": 45.365}, {"w": "pembukuan", "s": 45.365, "e": 45.981}, {"w": "bisa", "s": 45.981, "e": 46.254}, {"w": "diekspor", "s": 46.254, "e": 46.801}, {"w": "ke", "s": 46.801, "e": 46.938}, {"w": "Excel", "s": 46.938, "e": 47.28}, {"w": "atau", "s": 47.28, "e": 47.553}, {"w": "PDF", "s": 47.553, "e": 47.758}, {"w": "secara", "s": 47.758, "e": 48.169}, {"w": "offline", "s": 48.169, "e": 48.647}, {"w": "dan", "s": 48.647, "e": 48.852}, {"w": "ringkasan", "s": 48.852, "e": 49.468}, {"w": "tutup", "s": 49.468, "e": 49.809}, {"w": "kas", "s": 49.809, "e": 50.014}, {"w": "langsung", "s": 50.014, "e": 50.561}, {"w": "dikirim", "s": 50.561, "e": 51.04}, {"w": "ke", "s": 51.04, "e": 51.177}, {"w": "WhatsApp", "s": 51.177, "e": 51.724}, {"w": "pemilik.", "s": 51.724, "e": 52.271}, {"w": "Tutup", "s": 52.271, "e": 52.613}, {"w": "hari", "s": 52.613, "e": 52.886}, {"w": "dengan", "s": 52.886, "e": 53.296}, {"w": "Backup", "s": 53.296, "e": 53.706}, {"w": "Terenkripsi", "s": 53.706, "e": 54.459}, {"w": "yang", "s": 54.459, "e": 54.732}, {"w": "bisa", "s": 54.732, "e": 55.006}, {"w": "langsung", "s": 55.006, "e": 55.552}, {"w": "dikirim", "s": 55.552, "e": 56.031}, {"w": "ke", "s": 56.031, "e": 56.168}, {"w": "WhatsApp", "s": 56.168, "e": 56.715}, {"w": "juga.", "s": 56.715, "e": 57.057}, {"w": "Data", "s": 57.057, "e": 57.33}, {"w": "Toko", "s": 57.33, "e": 57.604}, {"w": "Syifa", "s": 57.604, "e": 57.945}, {"w": "aman,", "s": 57.945, "e": 58.287}, {"w": "rapi,", "s": 58.287, "e": 58.629}, {"w": "dan", "s": 58.629, "e": 58.834}, {"w": "selalu", "s": 58.834, "e": 59.244}, {"w": "siap", "s": 59.244, "e": 59.518}, {"w": "untuk", "s": 59.518, "e": 59.86}, {"w": "besok.", "s": 59.86, "e": 60.27}];
+const DURATION = 67.29;
+const SCENES = [{"idx": 0, "start": 1.3, "end": 16.91, "text": "Menjelang tutup toko, buka Laporan. Grafik omzet tujuh hari, kerugian barang basi, dan laba bersih langsung terbaca jelas. Buka daftar Paling Laku atau Kurang Laku untuk melihat lima produk teratas sebagai acuan belanja berikutnya."}, {"idx": 1, "start": 16.91, "end": 32.66, "text": "Di bagian Rekap, setiap transaksi tercatat lengkap dengan kasir dan perangkat penginputnya. Sementara di bagian Audit, seluruh kejadian penting mulai dari ubah harga, stok opname, sampai sinkronisasi otomatis ke cloud tersimpan utuh."}, {"idx": 2, "start": 32.66, "end": 48.46, "text": "Saat Tutup Kas, ada uang laci yang disetor ke pemilik dua ratus ribu dan beli plastik lima belas ribu? Catat di Kas Operasional dan Setor Laci. Saldo kas otomatis menyesuaikan jadi lima ratus lima puluh ribu, cocok dengan uang fisik tanpa selisih."}, {"idx": 3, "start": 48.46, "end": 65.09, "text": "Terakhir, pembukuan bisa diekspor ke Excel atau PDF secara offline dan ringkasan tutup kas langsung dikirim ke WhatsApp pemilik. Tutup hari dengan Backup Terenkripsi yang juga bisa langsung dikirim ke WhatsApp. Data Toko Syifa aman, rapi, dan siap untuk besok."}];
+const WORDS = [{"w": "Menjelang", "s": 1.3, "e": 2.01}, {"w": "tutup", "s": 2.01, "e": 2.404}, {"w": "toko,", "s": 2.404, "e": 2.798}, {"w": "buka", "s": 2.798, "e": 3.113}, {"w": "Laporan.", "s": 3.113, "e": 3.744}, {"w": "Grafik", "s": 3.744, "e": 4.217}, {"w": "omzet", "s": 4.217, "e": 4.611}, {"w": "tujuh", "s": 4.611, "e": 5.005}, {"w": "hari,", "s": 5.005, "e": 5.4}, {"w": "kerugian", "s": 5.4, "e": 6.03}, {"w": "barang", "s": 6.03, "e": 6.503}, {"w": "basi,", "s": 6.503, "e": 6.898}, {"w": "dan", "s": 6.898, "e": 7.134}, {"w": "laba", "s": 7.134, "e": 7.449}, {"w": "bersih", "s": 7.449, "e": 7.922}, {"w": "langsung", "s": 7.922, "e": 8.553}, {"w": "terbaca", "s": 8.553, "e": 9.105}, {"w": "jelas.", "s": 9.105, "e": 9.578}, {"w": "Buka", "s": 9.578, "e": 9.893}, {"w": "daftar", "s": 9.893, "e": 10.366}, {"w": "Paling", "s": 10.366, "e": 10.839}, {"w": "Laku", "s": 10.839, "e": 11.155}, {"w": "atau", "s": 11.155, "e": 11.47}, {"w": "Kurang", "s": 11.47, "e": 11.943}, {"w": "Laku", "s": 11.943, "e": 12.259}, {"w": "untuk", "s": 12.259, "e": 12.653}, {"w": "melihat", "s": 12.653, "e": 13.205}, {"w": "lima", "s": 13.205, "e": 13.52}, {"w": "produk", "s": 13.52, "e": 13.993}, {"w": "teratas", "s": 13.993, "e": 14.545}, {"w": "sebagai", "s": 14.545, "e": 15.097}, {"w": "acuan", "s": 15.097, "e": 15.491}, {"w": "belanja", "s": 15.491, "e": 16.043}, {"w": "berikutnya.", "s": 16.043, "e": 16.91}, {"w": "Di", "s": 16.91, "e": 17.066}, {"w": "bagian", "s": 17.066, "e": 17.534}, {"w": "Rekap,", "s": 17.534, "e": 18.002}, {"w": "setiap", "s": 18.002, "e": 18.469}, {"w": "transaksi", "s": 18.469, "e": 19.171}, {"w": "tercatat", "s": 19.171, "e": 19.795}, {"w": "lengkap", "s": 19.795, "e": 20.341}, {"w": "dengan", "s": 20.341, "e": 20.809}, {"w": "kasir", "s": 20.809, "e": 21.198}, {"w": "dan", "s": 21.198, "e": 21.432}, {"w": "perangkat", "s": 21.432, "e": 22.134}, {"w": "penginputnya.", "s": 22.134, "e": 23.148}, {"w": "Sementara", "s": 23.148, "e": 23.849}, {"w": "di", "s": 23.849, "e": 24.005}, {"w": "bagian", "s": 24.005, "e": 24.473}, {"w": "Audit,", "s": 24.473, "e": 24.941}, {"w": "seluruh", "s": 24.941, "e": 25.487}, {"w": "kejadian", "s": 25.487, "e": 26.11}, {"w": "penting", "s": 26.11, "e": 26.656}, {"w": "mulai", "s": 26.656, "e": 27.046}, {"w": "dari", "s": 27.046, "e": 27.358}, {"w": "ubah", "s": 27.358, "e": 27.67}, {"w": "harga,", "s": 27.67, "e": 28.138}, {"w": "stok", "s": 28.138, "e": 28.45}, {"w": "opname,", "s": 28.45, "e": 28.995}, {"w": "sampai", "s": 28.995, "e": 29.463}, {"w": "sinkronisasi", "s": 29.463, "e": 30.399}, {"w": "otomatis", "s": 30.399, "e": 31.023}, {"w": "ke", "s": 31.023, "e": 31.179}, {"w": "cloud", "s": 31.179, "e": 31.568}, {"w": "tersimpan", "s": 31.568, "e": 32.27}, {"w": "utuh.", "s": 32.27, "e": 32.66}, {"w": "Saat", "s": 32.66, "e": 32.967}, {"w": "Tutup", "s": 32.967, "e": 33.35}, {"w": "Kas,", "s": 33.35, "e": 33.657}, {"w": "ada", "s": 33.657, "e": 33.887}, {"w": "uang", "s": 33.887, "e": 34.194}, {"w": "laci", "s": 34.194, "e": 34.501}, {"w": "yang", "s": 34.501, "e": 34.808}, {"w": "disetor", "s": 34.808, "e": 35.344}, {"w": "ke", "s": 35.344, "e": 35.498}, {"w": "pemilik", "s": 35.498, "e": 36.035}, {"w": "dua", "s": 36.035, "e": 36.265}, {"w": "ratus", "s": 36.265, "e": 36.648}, {"w": "ribu", "s": 36.648, "e": 36.955}, {"w": "dan", "s": 36.955, "e": 37.185}, {"w": "beli", "s": 37.185, "e": 37.492}, {"w": "plastik", "s": 37.492, "e": 38.029}, {"w": "lima", "s": 38.029, "e": 38.336}, {"w": "belas", "s": 38.336, "e": 38.719}, {"w": "ribu?", "s": 38.719, "e": 39.103}, {"w": "Catat", "s": 39.103, "e": 39.486}, {"w": "di", "s": 39.486, "e": 39.64}, {"w": "Kas", "s": 39.64, "e": 39.87}, {"w": "Operasional", "s": 39.87, "e": 40.713}, {"w": "dan", "s": 40.713, "e": 40.943}, {"w": "Setor", "s": 40.943, "e": 41.327}, {"w": "Laci.", "s": 41.327, "e": 41.71}, {"w": "Saldo", "s": 41.71, "e": 42.094}, {"w": "kas", "s": 42.094, "e": 42.324}, {"w": "otomatis", "s": 42.324, "e": 42.938}, {"w": "menyesuaikan", "s": 42.938, "e": 43.858}, {"w": "jadi", "s": 43.858, "e": 44.165}, {"w": "lima", "s": 44.165, "e": 44.472}, {"w": "ratus", "s": 44.472, "e": 44.855}, {"w": "lima", "s": 44.855, "e": 45.162}, {"w": "puluh", "s": 45.162, "e": 45.545}, {"w": "ribu,", "s": 45.545, "e": 45.929}, {"w": "cocok", "s": 45.929, "e": 46.312}, {"w": "dengan", "s": 46.312, "e": 46.773}, {"w": "uang", "s": 46.773, "e": 47.079}, {"w": "fisik", "s": 47.079, "e": 47.463}, {"w": "tanpa", "s": 47.463, "e": 47.846}, {"w": "selisih.", "s": 47.846, "e": 48.46}, {"w": "Terakhir,", "s": 48.46, "e": 49.137}, {"w": "pembukuan", "s": 49.137, "e": 49.814}, {"w": "bisa", "s": 49.814, "e": 50.115}, {"w": "diekspor", "s": 50.115, "e": 50.717}, {"w": "ke", "s": 50.717, "e": 50.868}, {"w": "Excel", "s": 50.868, "e": 51.244}, {"w": "atau", "s": 51.244, "e": 51.545}, {"w": "PDF", "s": 51.545, "e": 51.771}, {"w": "secara", "s": 51.771, "e": 52.222}, {"w": "offline", "s": 52.222, "e": 52.749}, {"w": "dan", "s": 52.749, "e": 52.975}, {"w": "ringkasan", "s": 52.975, "e": 53.652}, {"w": "tutup", "s": 53.652, "e": 54.028}, {"w": "kas", "s": 54.028, "e": 54.254}, {"w": "langsung", "s": 54.254, "e": 54.856}, {"w": "dikirim", "s": 54.856, "e": 55.383}, {"w": "ke", "s": 55.383, "e": 55.533}, {"w": "WhatsApp", "s": 55.533, "e": 56.135}, {"w": "pemilik.", "s": 56.135, "e": 56.737}, {"w": "Tutup", "s": 56.737, "e": 57.114}, {"w": "hari", "s": 57.114, "e": 57.415}, {"w": "dengan", "s": 57.415, "e": 57.866}, {"w": "Backup", "s": 57.866, "e": 58.318}, {"w": "Terenkripsi", "s": 58.318, "e": 59.145}, {"w": "yang", "s": 59.145, "e": 59.446}, {"w": "juga", "s": 59.446, "e": 59.747}, {"w": "bisa", "s": 59.747, "e": 60.048}, {"w": "langsung", "s": 60.048, "e": 60.65}, {"w": "dikirim", "s": 60.65, "e": 61.177}, {"w": "ke", "s": 61.177, "e": 61.328}, {"w": "WhatsApp.", "s": 61.328, "e": 62.005}, {"w": "Data", "s": 62.005, "e": 62.306}, {"w": "Toko", "s": 62.306, "e": 62.607}, {"w": "Syifa", "s": 62.607, "e": 62.983}, {"w": "aman,", "s": 62.983, "e": 63.359}, {"w": "rapi,", "s": 63.359, "e": 63.736}, {"w": "dan", "s": 63.736, "e": 63.961}, {"w": "siap", "s": 63.961, "e": 64.262}, {"w": "untuk", "s": 64.262, "e": 64.639}, {"w": "besok.", "s": 64.639, "e": 65.09}];
 window.__HYPERFRAMES_DURATION__ = DURATION;
 
 const IC = {
@@ -354,43 +358,80 @@ function renderTokoSub(active) {
 }
 
 function renderTouch(t, pts) {
-  // pts: [{t, x, y, tap}]
+  // Blue cursor: hidden while idle/stationary, fades in right before next tap & while gliding between nearby taps
   if (!pts || !pts.length) return '';
-  if (t < pts[0].t - 0.5 || t > pts[pts.length-1].t + 1.1) return '';
-  let x = pts[0].x, y = pts[0].y, tapAge = 99;
+  const PRE = 0.85, POST = 0.65, GLIDE_MAX = 2.6;
+  let x = 0, y = 0, op = 0, tapAge = 99, active = false;
+
   for (let i = 0; i < pts.length; i++) {
-    if (pts[i].tap && t >= pts[i].t && t - pts[i].t < tapAge) tapAge = t - pts[i].t;
-    if (i < pts.length - 1 && t >= pts[i].t && t <= pts[i+1].t) {
-      const dur = pts[i+1].t - pts[i].t;
-      const moveStart = Math.max(pts[i].t + 0.25, pts[i+1].t - 0.55);
-      const u = easeInOut(invLerp(t, moveStart, pts[i+1].t));
-      x = pts[i].x + (pts[i+1].x - pts[i].x) * u;
-      y = pts[i].y + (pts[i+1].y - pts[i].y) * u;
+    const cur = pts[i];
+    const prev = i > 0 ? pts[i - 1] : null;
+    const next = i < pts.length - 1 ? pts[i + 1] : null;
+    const glideFromPrev = prev && (cur.t - prev.t <= GLIDE_MAX);
+    const glideToNext = next && (next.t - cur.t <= GLIDE_MAX);
+
+    if (glideToNext && t >= cur.t && t <= next.t) {
+      const moveStart = Math.max(cur.t + 0.35, next.t - 0.85);
+      const u = easeInOut(invLerp(t, moveStart, next.t));
+      x = cur.x + (next.x - cur.x) * u;
+      y = cur.y + (next.y - cur.y) * u;
+      op = 1;
+      if (cur.tap && t >= cur.t) tapAge = Math.min(tapAge, t - cur.t);
+      if (next.tap && t >= next.t) tapAge = Math.min(tapAge, t - next.t);
+      active = true;
       break;
-    } else if (t > pts[pts.length-1].t) {
-      x = pts[pts.length-1].x; y = pts[pts.length-1].y;
+    }
+
+    const winStart = glideFromPrev ? cur.t : cur.t - PRE;
+    const winEnd = glideToNext ? cur.t : cur.t + POST;
+    if (t >= winStart && t <= winEnd) {
+      if (t < cur.t) {
+        const u = easeOut(invLerp(t, cur.t - PRE, cur.t));
+        // Approach glide from previous position direction (or bottom-right for first tap)
+        let dx = 64, dy = 88;
+        if (prev) {
+          const vx = prev.x - cur.x, vy = prev.y - cur.y;
+          const len = Math.hypot(vx, vy) || 1;
+          dx = (vx / len) * Math.min(115, len);
+          dy = (vy / len) * Math.min(115, len);
+        }
+        x = cur.x + dx * (1 - u);
+        y = cur.y + dy * (1 - u);
+        op = easeOut(invLerp(t, cur.t - PRE, cur.t - PRE + 0.24));
+      } else {
+        x = cur.x;
+        y = cur.y;
+        op = 1 - easeInOut(invLerp(t, cur.t + 0.36, cur.t + POST));
+        if (cur.tap) tapAge = Math.min(tapAge, t - cur.t);
+      }
+      active = true;
+      break;
     }
   }
-  const tapScale = tapAge < 0.22 ? (1 - 0.22 * Math.sin((tapAge / 0.22) * Math.PI)) : 1;
+  if (!active || op <= 0.01) return '';
+  const tapScale = tapAge < 0.24 ? (1 - 0.25 * Math.sin((tapAge / 0.24) * Math.PI)) : 1;
   let ripple = '';
-  if (tapAge < 0.45) {
-    const ru = tapAge / 0.45;
-    ripple = `<div class="touch-ripple" style="left:${x}px;top:${y}px;transform:scale(${(0.5 + 1.6*easeOut(ru)).toFixed(2)});opacity:${(0.85*(1-ru)).toFixed(2)};"></div>`;
+  if (tapAge < 0.50) {
+    const ru = tapAge / 0.50;
+    ripple = `<div class="touch-ripple" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;transform:scale(${(0.55 + 1.75*easeOut(ru)).toFixed(2)});opacity:${(0.92*(1-ru)).toFixed(2)};"></div>`;
   }
-  return ripple + `<div class="touch-cursor" style="left:${x}px;top:${y}px;transform:scale(${tapScale.toFixed(3)});"><div class="touch-dot"></div></div>`;
+  return ripple + `<div class="touch-cursor" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;opacity:${clamp(op).toFixed(3)};transform:scale(${tapScale.toFixed(3)});"><div class="touch-dot"></div></div>`;
 }
 
 function renderCaptions(t, words) {
   if (!words || !words.length) return '';
   let activeIdx = -1;
   for (let i = 0; i < words.length; i++) {
-    if (t >= words[i].start && t <= words[i].end + 0.15) activeIdx = i;
+    const ws = words[i].s ?? words[i].start;
+    const we = words[i].e ?? words[i].end;
+    if (t >= ws && t <= we + 0.65) activeIdx = i;
   }
+  const firstS = words[0].s ?? words[0].start;
   if (activeIdx === -1) {
-    if (t < words[0].start) return `<span style="color:#94A3B8;font-size:26px;">POS-Syifa &middot; Hybrid 08+05</span>`;
+    if (t < firstS) return `<span style="color:#94A3B8;font-size:26px;">POS-Syifa &middot; Hybrid 08+05</span>`;
     return `<span style="color:#2DD4BF;font-size:26px;">Toko Syifa &middot; Offline-First POS</span>`;
   }
-  const winSize = 11;
+  const winSize = 9;
   const page = Math.floor(activeIdx / winSize);
   const slice = words.slice(page * winSize, (page + 1) * winSize);
   return slice.map((w, idx) => {
@@ -447,7 +488,7 @@ function renderFrame(t, S) {
           </div>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-          <div class="card" style="background:var(--teal-soft);${pressStyle(t, s0.start+7.8)}"><div class="bold teal" style="font-size:17px;">PALING LAKU &rsaquo;</div><div class="h3" style="margin-top:4px;">Beras 5 kg</div><div class="muted">28 pcs &middot; Rp1,9jt</div></div>
+          <div data-tap="ep7-top5" class="card" style="background:var(--teal-soft);${pressStyle(t, s0.start+7.8)}"><div class="bold teal" style="font-size:17px;">PALING LAKU &rsaquo;</div><div class="h3" style="margin-top:4px;">Beras 5 kg</div><div class="muted">28 pcs &middot; Rp1,9jt</div></div>
           <div class="card" style="background:var(--amber-soft);"><div class="bold amber" style="font-size:17px;">KURANG LAKU &rsaquo;</div><div class="h3" style="margin-top:4px;">Saus Tiram</div><div class="muted">1 pcs / 14 hari</div></div>
           <div class="card" style="background:var(--danger-soft);"><div class="bold danger" style="font-size:17px;">KERUGIAN BASI</div><div class="h2 danger num">-Rp16.000</div></div>
           <div class="card" style="background:var(--sky-soft);"><div class="bold sky" style="font-size:17px;">LABA BERSIH</div><div class="h2 sky num">Rp199.000</div></div>
@@ -494,7 +535,7 @@ function renderFrame(t, S) {
           <div class="between"><span class="muted">Selisih Kas</span><span class="h2 teal num">${t>=s2.start+11.2?'Rp0 (Cocok)':'Menghitung...'}</span></div>
         </div>
         <div class="row g12">
-          <div class="btn-act amber" style="flex:1;background:var(--amber-soft);${pressStyle(t, s2.start+4.5)}">+ Kas Ops / Setor &rsaquo;</div>
+          <div data-tap="ep7-kasops" class="btn-act amber" style="flex:1;background:var(--amber-soft);${pressStyle(t, s2.start+4.5)}">+ Kas Ops / Setor &rsaquo;</div>
           <div class="btn-act teal" style="flex:1;background:var(--teal-soft);">${IC.wa} Ringkasan WA &rsaquo;</div>
         </div>
       </div>
@@ -541,28 +582,59 @@ function renderFrame(t, S) {
             <div style="width:${bkPct}%;height:100%;background:var(--teal);"></div>
           </div>
           <div class="muted num">POS-Syifa_Backup_20261227.zip (1.4 MB)</div>
-          <div class="btn-solid" style="background:var(--teal);width:100%;margin-top:18px;${pressStyle(t, s3.start+11.8)}">${IC.wa} Kirim File Backup ke WhatsApp</div>
+          <div data-tap="ep7-backupwa" class="btn-solid" style="background:var(--teal);width:100%;margin-top:18px;${pressStyle(t, s3.start+11.8)}">${IC.wa} Kirim File Backup ke WhatsApp</div>
         </div>
       </div>
     </div>` : '';
 
-  const touch = renderTouch(t, [
-    {t: s0.start + 7.8, x: 200, y: 740, tap: true},
-    {t: s2.start + 4.5, x: 200, y: 775, tap: true},
-    {t: s3.start + 11.8, x: 380, y: 520, tap: true},
-  ]);
+  const touchPts = [
+    {t: s0.start + 7.8, target: 'ep7-top5', tap: true},
+    {t: s2.start + 4.5, target: 'ep7-kasops', tap: true},
+    {t: s3.start + 11.8, target: 'ep7-backupwa', tap: true},
+  ];
 
-  return { stepLabel, tabs: renderTopTabs(3, 3, 1), body: layer24 + layer25 + layer26_27 + layer28 + modal29 + layer30 + layer33 + touch };
+  return { stepLabel, tabs: renderTopTabs(3, 3, 1), body: layer24 + layer25 + layer26_27 + layer28 + modal29 + layer30 + layer33, touchPts };
 }
 
 
 const progEl = document.getElementById('prog');
 const stepEl = document.getElementById('stepPill');
 const tabsHost = document.getElementById('tabsHost');
+const phoneEl = document.querySelector('.phone');
 const vp = document.getElementById('vp');
+const touchLayer = document.getElementById('touchLayer');
 const introEl = document.getElementById('introCard');
 const outroEl = document.getElementById('outroCard');
 const capBox = document.getElementById('capBox');
+
+let RESOLVED_TOUCH_PTS = [];
+window.__TOUCH_AUDIT__ = [];
+
+function resolveTouchTargets() {
+  const sample = renderFrame(0, SCENES);
+  const rawPts = sample.touchPts || [];
+  const hostRect = touchLayer.getBoundingClientRect();
+  RESOLVED_TOUCH_PTS = rawPts.map(pt => {
+    if (!pt.target) return pt;
+    const probeT = Math.max(0, pt.t - 0.02);
+    const probeRes = renderFrame(probeT, SCENES);
+    tabsHost.innerHTML = probeRes.tabs;
+    vp.innerHTML = probeRes.body;
+    const el = phoneEl.querySelector('[data-tap="' + pt.target + '"]');
+    if (!el) {
+      window.__TOUCH_AUDIT__.push({target: pt.target, t: pt.t, ok: false, reason: 'NOT_FOUND'});
+      return {...pt, x: hostRect.width / 2, y: hostRect.height / 2};
+    }
+    const r = el.getBoundingClientRect();
+    const cx = (r.left - hostRect.left) + r.width / 2;
+    const cy = (r.top - hostRect.top) + r.height / 2;
+    const inBounds = r.width > 4 && r.height > 4 && cx >= 0 && cx <= hostRect.width && cy >= 0 && cy <= hostRect.height;
+    window.__TOUCH_AUDIT__.push({target: pt.target, t: pt.t, ok: inBounds, x: +cx.toFixed(1), y: +cy.toFixed(1), w: +r.width.toFixed(1), h: +r.height.toFixed(1)});
+    return {...pt, x: cx, y: cy};
+  });
+}
+
+resolveTouchTargets();
 
 window.__HYPERFRAMES_SEEK__ = function(t) {
   progEl.style.width = (clamp(t / DURATION) * 100).toFixed(2) + '%';
@@ -576,6 +648,7 @@ window.__HYPERFRAMES_SEEK__ = function(t) {
   stepEl.textContent = res.stepLabel;
   tabsHost.innerHTML = res.tabs;
   vp.innerHTML = res.body;
+  touchLayer.innerHTML = renderTouch(t, RESOLVED_TOUCH_PTS);
   capBox.innerHTML = renderCaptions(t, WORDS);
 };
 

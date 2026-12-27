@@ -211,20 +211,22 @@ html, body {
 /* Tactile Touch Ring & Tap Ripple */
 .touch-cursor {
   position: absolute; z-index: 90; pointer-events: none;
-  width: 66px; height: 66px; margin-left: -33px; margin-top: -33px;
+  width: 78px; height: 78px; margin-left: -39px; margin-top: -39px;
   border-radius: 50%;
-  background: rgba(45, 212, 191, 0.28);
-  border: 4px solid #0F766E;
-  box-shadow: 0 0 0 6px rgba(255,255,255,0.65), 0 8px 20px rgba(15,23,42,0.28);
+  background: rgba(37, 99, 235, 0.34);
+  border: 5px solid #2563EB;
+  box-shadow: 0 0 0 6px #FFFFFF, 0 10px 26px rgba(15, 23, 42, 0.45);
   display: flex; align-items: center; justify-content: center;
 }
 .touch-dot {
-  width: 16px; height: 16px; border-radius: 50%; background: #0F766E;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: #1D4ED8; border: 3px solid #FFFFFF;
 }
 .touch-ripple {
   position: absolute; z-index: 89; pointer-events: none;
-  width: 72px; height: 72px; margin-left: -36px; margin-top: -36px;
-  border-radius: 50%; border: 5px solid #0F766E;
+  width: 84px; height: 84px; margin-left: -42px; margin-top: -42px;
+  border-radius: 50%; border: 6px solid #2563EB;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.85);
   opacity: 0;
 }
 
@@ -250,10 +252,11 @@ html, body {
   padding: 18px 28px; border-radius: 26px;
   background: rgba(15, 23, 42, 0.88);
   border: 2.5px solid rgba(45, 212, 191, 0.35);
-  display: flex; align-items: center; justify-content: center; text-align: center;
-  color: #F8FAFC; font-size: 30px; font-weight: 800; line-height: 1.38;
+  display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; text-align: center;
+  gap: 4px 10px; overflow: hidden;
+  color: #F8FAFC; font-size: 29px; font-weight: 800; line-height: 1.35;
 }
-.cap-word { display: inline-block; margin: 0 5px; color: #CBD5E1; }
+.cap-word { display: inline-block; color: #CBD5E1; }
 .cap-word.active { color: #2DD4BF; transform: scale(1.06); }
 .cap-word.past { color: #FFFFFF; }
 """
@@ -344,43 +347,80 @@ function renderTokoSub(active) {
 }
 
 function renderTouch(t, pts) {
-  // pts: [{t, x, y, tap}]
+  // Blue cursor: hidden while idle/stationary, fades in right before next tap & while gliding between nearby taps
   if (!pts || !pts.length) return '';
-  if (t < pts[0].t - 0.5 || t > pts[pts.length-1].t + 1.1) return '';
-  let x = pts[0].x, y = pts[0].y, tapAge = 99;
+  const PRE = 0.85, POST = 0.65, GLIDE_MAX = 2.6;
+  let x = 0, y = 0, op = 0, tapAge = 99, active = false;
+
   for (let i = 0; i < pts.length; i++) {
-    if (pts[i].tap && t >= pts[i].t && t - pts[i].t < tapAge) tapAge = t - pts[i].t;
-    if (i < pts.length - 1 && t >= pts[i].t && t <= pts[i+1].t) {
-      const dur = pts[i+1].t - pts[i].t;
-      const moveStart = Math.max(pts[i].t + 0.25, pts[i+1].t - 0.55);
-      const u = easeInOut(invLerp(t, moveStart, pts[i+1].t));
-      x = pts[i].x + (pts[i+1].x - pts[i].x) * u;
-      y = pts[i].y + (pts[i+1].y - pts[i].y) * u;
+    const cur = pts[i];
+    const prev = i > 0 ? pts[i - 1] : null;
+    const next = i < pts.length - 1 ? pts[i + 1] : null;
+    const glideFromPrev = prev && (cur.t - prev.t <= GLIDE_MAX);
+    const glideToNext = next && (next.t - cur.t <= GLIDE_MAX);
+
+    if (glideToNext && t >= cur.t && t <= next.t) {
+      const moveStart = Math.max(cur.t + 0.35, next.t - 0.85);
+      const u = easeInOut(invLerp(t, moveStart, next.t));
+      x = cur.x + (next.x - cur.x) * u;
+      y = cur.y + (next.y - cur.y) * u;
+      op = 1;
+      if (cur.tap && t >= cur.t) tapAge = Math.min(tapAge, t - cur.t);
+      if (next.tap && t >= next.t) tapAge = Math.min(tapAge, t - next.t);
+      active = true;
       break;
-    } else if (t > pts[pts.length-1].t) {
-      x = pts[pts.length-1].x; y = pts[pts.length-1].y;
+    }
+
+    const winStart = glideFromPrev ? cur.t : cur.t - PRE;
+    const winEnd = glideToNext ? cur.t : cur.t + POST;
+    if (t >= winStart && t <= winEnd) {
+      if (t < cur.t) {
+        const u = easeOut(invLerp(t, cur.t - PRE, cur.t));
+        // Approach glide from previous position direction (or bottom-right for first tap)
+        let dx = 64, dy = 88;
+        if (prev) {
+          const vx = prev.x - cur.x, vy = prev.y - cur.y;
+          const len = Math.hypot(vx, vy) || 1;
+          dx = (vx / len) * Math.min(115, len);
+          dy = (vy / len) * Math.min(115, len);
+        }
+        x = cur.x + dx * (1 - u);
+        y = cur.y + dy * (1 - u);
+        op = easeOut(invLerp(t, cur.t - PRE, cur.t - PRE + 0.24));
+      } else {
+        x = cur.x;
+        y = cur.y;
+        op = 1 - easeInOut(invLerp(t, cur.t + 0.36, cur.t + POST));
+        if (cur.tap) tapAge = Math.min(tapAge, t - cur.t);
+      }
+      active = true;
+      break;
     }
   }
-  const tapScale = tapAge < 0.22 ? (1 - 0.22 * Math.sin((tapAge / 0.22) * Math.PI)) : 1;
+  if (!active || op <= 0.01) return '';
+  const tapScale = tapAge < 0.24 ? (1 - 0.25 * Math.sin((tapAge / 0.24) * Math.PI)) : 1;
   let ripple = '';
-  if (tapAge < 0.45) {
-    const ru = tapAge / 0.45;
-    ripple = `<div class="touch-ripple" style="left:${x}px;top:${y}px;transform:scale(${(0.5 + 1.6*easeOut(ru)).toFixed(2)});opacity:${(0.85*(1-ru)).toFixed(2)};"></div>`;
+  if (tapAge < 0.50) {
+    const ru = tapAge / 0.50;
+    ripple = `<div class="touch-ripple" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;transform:scale(${(0.55 + 1.75*easeOut(ru)).toFixed(2)});opacity:${(0.92*(1-ru)).toFixed(2)};"></div>`;
   }
-  return ripple + `<div class="touch-cursor" style="left:${x}px;top:${y}px;transform:scale(${tapScale.toFixed(3)});"><div class="touch-dot"></div></div>`;
+  return ripple + `<div class="touch-cursor" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;opacity:${clamp(op).toFixed(3)};transform:scale(${tapScale.toFixed(3)});"><div class="touch-dot"></div></div>`;
 }
 
 function renderCaptions(t, words) {
   if (!words || !words.length) return '';
   let activeIdx = -1;
   for (let i = 0; i < words.length; i++) {
-    if (t >= words[i].start && t <= words[i].end + 0.15) activeIdx = i;
+    const ws = words[i].s ?? words[i].start;
+    const we = words[i].e ?? words[i].end;
+    if (t >= ws && t <= we + 0.65) activeIdx = i;
   }
+  const firstS = words[0].s ?? words[0].start;
   if (activeIdx === -1) {
-    if (t < words[0].start) return `<span style="color:#94A3B8;font-size:26px;">POS-Syifa &middot; Hybrid 08+05</span>`;
+    if (t < firstS) return `<span style="color:#94A3B8;font-size:26px;">POS-Syifa &middot; Hybrid 08+05</span>`;
     return `<span style="color:#2DD4BF;font-size:26px;">Toko Syifa &middot; Offline-First POS</span>`;
   }
-  const winSize = 11;
+  const winSize = 9;
   const page = Math.floor(activeIdx / winSize);
   const slice = words.slice(page * winSize, (page + 1) * winSize);
   return slice.map((w, idx) => {
@@ -445,7 +485,7 @@ function renderFrame(t, S) {
           <div><div class="h3">${IC.printer} RPP02N Thermal 58mm</div><div class="muted">Bluetooth &middot; Auto-preview pasca jual</div></div>
           <span class="info-tag teal" style="background:var(--teal-soft);">Terhubung</span>
         </div>
-        <div class="btn-act between" style="${staggerStyle(t, s1.start + 0.15, 2)}${pressStyle(t, tapUser)}width:100%;padding:18px 20px;background:var(--amber-soft);">
+        <div data-tap="ep1-user" class="btn-act between" style="${staggerStyle(t, s1.start + 0.15, 2)}${pressStyle(t, tapUser)}width:100%;padding:18px 20px;background:var(--amber-soft);">
           <span class="h3">${IC.user} Manajemen Pengguna &amp; PIN Owner</span>
           <span class="h2 amber">&rsaquo;</span>
         </div>
@@ -472,7 +512,7 @@ function renderFrame(t, S) {
         <div class="card" style="${staggerStyle(t, s2.start + 0.12, 2)}background:var(--amber-soft);border-color:var(--amber);">
           <div class="h3 amber">Otorisasi PIN Owner (Aksi Sensitif)</div>
           <div class="muted" style="margin-top:6px;color:var(--ink);">Batal Nota &amp; Ubah Harga wajib verifikasi PIN 6 digit:</div>
-          <div class="row g12" style="margin-top:16px;justify-content:center;">
+          <div data-tap="ep1-pin" class="row g12" style="margin-top:16px;justify-content:center;">
             ${[0,1,2,3,4,5].map(i => {
               const filled = t > s2.start + 5.2 + i * 0.25;
               return `<span class="pill" style="width:58px;height:58px;justify-content:center;font-size:26px;${filled?'background:var(--slate);color:#fff;':''}">${filled?'&#9679;':'_'}</span>`;
@@ -484,20 +524,18 @@ function renderFrame(t, S) {
     </div>`;
 
   const banner = t < s1.start - 0.2 ? `
-    <div class="notif-banner" style="transform:translateY(${((1-notifU)*-180).toFixed(1)}px);opacity:${clamp(notifU).toFixed(2)};">
+    <div data-tap="ep1-notif" class="notif-banner" style="transform:translateY(${((1-notifU)*-180).toFixed(1)}px);opacity:${clamp(notifU).toFixed(2)};">
       <div class="between"><span class="bold" style="color:#2DD4BF;font-size:20px;">POS-Syifa &middot; Pengingat Pagi</span><span style="color:#94A3B8;font-size:18px;">07:30 WIB</span></div>
       <div style="font-size:21px;margin-top:6px;font-weight:700;">2 produk mendekati kedaluwarsa &amp; 3 stok menipis. Ketuk cek sekarang.</div>
     </div>` : '';
 
-  const touch = renderTouch(t, [
-    {t: s0.start + 1.8, x: 380, y: 120, tap: false},
-    {t: tapNotif, x: 380, y: 125, tap: true},
-    {t: s1.start + 0.6, x: 640, y: 195, tap: false},
-    {t: tapUser, x: 380, y: 745, tap: true},
-    {t: s2.start + 5.2, x: 380, y: 810, tap: true},
-  ]);
+  const touchPts = [
+    {t: tapNotif, target: 'ep1-notif', tap: true},
+    {t: tapUser, target: 'ep1-user', tap: true},
+    {t: s2.start + 5.2, target: 'ep1-pin', tap: true},
+  ];
 
-  return { stepLabel, tabs: renderTopTabs(3, 3, 1), body: layer33 + layer31 + layer32 + banner + touch };
+  return { stepLabel, tabs: renderTopTabs(3, 3, 1), body: layer33 + layer31 + layer32 + banner, touchPts };
 }
 """,
 
@@ -537,7 +575,7 @@ function renderFrame(t, S) {
   const layer09 = `
     <div class="layer" style="transform:scale(${(1-0.05*pushDetail).toFixed(3)});">
       <div class="scroll-area">
-        <div class="between">${renderTokoSub('produk')}<span class="pill" style="background:${isList?'var(--teal)':'#fff'};color:${isList?'#fff':'var(--ink)'};">${isList?'List':'Grid'}</span></div>
+        <div class="between">${renderTokoSub('produk')}<span data-tap="ep2-toggle" class="pill" style="background:${isList?'var(--teal)':'#fff'};color:${isList?'#fff':'var(--ink)'};">${isList?'List':'Grid'}</span></div>
         <div class="row g12">
           <div class="btn-act sky" style="flex:1;background:var(--sky-soft);">Stok Opname &rsaquo;</div>
           <div class="btn-act amber" style="flex:1;background:var(--amber-soft);">Daftar Belanja (3) &rsaquo;</div>
@@ -549,7 +587,7 @@ function renderFrame(t, S) {
         </div>
         <div style="display:grid;grid-template-columns:${isList?'1fr':'1fr 1fr'};gap:12px;">
           ${items.map((it, idx) => `
-            <div class="card" style="${idx===3?popStyle(t, s0.end-2.2):''}">
+            <div ${idx===1?'data-tap="ep2-bawang"':''} class="card" style="${idx===3?popStyle(t, s0.end-2.2):''}">
               <span class="info-tag" style="background:${it.bg};color:${it.fg};">${it.tag}</span>
               <div class="h3" style="margin-top:8px;">${it.n}</div>
               <div class="h3 teal num">${it.p}</div>
@@ -560,7 +598,7 @@ function renderFrame(t, S) {
       </div>
       <div class="thumb-dock">
         <div class="btn-solid" style="background:var(--danger);">${IC.trash} Basi</div>
-        <div class="btn-solid" style="flex:1;background:var(--teal);${pressStyle(t, s0.start+7.0)}">+ Tambah Produk Baru</div>
+        <div data-tap="ep2-add" class="btn-solid" style="flex:1;background:var(--teal);${pressStyle(t, s0.start+7.0)}">+ Tambah Produk Baru</div>
       </div>
     </div>`;
 
@@ -578,7 +616,7 @@ function renderFrame(t, S) {
           <div class="between"><span class="h3 sky">Stok Awal &amp; Kedaluwarsa</span><span class="info-tag sky" style="background:#fff;">+15 ikat</span></div>
           <div class="muted" style="margin-top:6px;">Tanggal Kedaluwarsa: <strong>29 Des 2026</strong></div>
         </div>
-        <div class="btn-solid" style="background:var(--teal);width:100%;">Simpan Produk &amp; Stok Awal</div>
+        <div data-tap="ep2-save-prod" class="btn-solid" style="background:var(--teal);width:100%;${pressStyle(t, s0.end-2.3)}">Simpan Produk &amp; Stok Awal</div>
       </div>
     </div>` : '';
 
@@ -596,8 +634,8 @@ function renderFrame(t, S) {
             <span class="info-tag">Curah: Preset + Desimal</span>
           </div>
           <div class="row g12" style="margin-top:16px;">
-            <div class="btn-act sky" style="flex:1;background:var(--sky-soft);${pressStyle(t, s1.start+11.6)}">Riwayat Harga &rsaquo;</div>
-            <div class="btn-act" style="flex:1;${pressStyle(t, s1.start+5.0)}">${IC.printer} Cetak Label 58mm</div>
+            <div data-tap="ep2-harga" class="btn-act sky" style="flex:1;background:var(--sky-soft);${pressStyle(t, s1.start+11.6)}">Riwayat Harga &rsaquo;</div>
+            <div data-tap="ep2-label" class="btn-act" style="flex:1;${pressStyle(t, s1.start+5.0)}">${IC.printer} Cetak Label 58mm</div>
           </div>
         </div>
         <div class="card">
@@ -629,7 +667,7 @@ function renderFrame(t, S) {
           <div style="margin:10px auto;height:52px;width:82%;background:repeating-linear-gradient(90deg,#0F172A 0 4px,#fff 4px 8px,#0F172A 8px 14px,#fff 14px 18px);"></div>
           <div class="muted num">2001045000018 &middot; TOKO SYIFA</div>
         </div>
-        <div class="btn-solid" style="background:var(--teal);width:100%;">${IC.printer} Cetak 5 Label (58mm)</div>
+        <div data-tap="ep2-print-label" class="btn-solid" style="background:var(--teal);width:100%;${pressStyle(t, s1.start+10.6)}">${IC.printer} Cetak 5 Label (58mm)</div>
       </div>
     </div>` : '';
 
@@ -658,7 +696,7 @@ function renderFrame(t, S) {
         <div class="inp between"><span class="h3">Minyak Goreng 1L</span><span class="h3 teal num">Stok: ${minyakQty} L</span></div>
         <div class="row g12">
           <span class="pill" style="background:var(--teal);color:#fff;flex:1;justify-content:center;">Satuan Eceran (L)</span>
-          <div class="btn-act sky" style="flex:1;background:var(--sky-soft);${pressStyle(t, s3.start-0.3)}">Satuan Beli (Dus) &rsaquo;</div>
+          <div data-tap="ep2-dus" class="btn-act sky" style="flex:1;background:var(--sky-soft);${pressStyle(t, s3.start-0.3)}">Satuan Beli (Dus) &rsaquo;</div>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
           <div class="inp"><div class="lbl">Qty Masuk</div><div class="h2 teal num">+18 Liter</div></div>
@@ -672,7 +710,7 @@ function renderFrame(t, S) {
           </div>
           <div class="muted" style="margin-top:8px;color:var(--sky);">Kas laci tidak terpotong &middot; Tutup Kas tetap cocok</div>
         </div>
-        <div class="btn-solid" style="background:var(--teal);width:100%;">Simpan Stok Masuk (6 L &rarr; ${minyakQty} L)</div>
+        <div data-tap="ep2-save-stok" class="btn-solid" style="background:var(--teal);width:100%;${pressStyle(t, s2.start+9.2)}">Simpan Stok Masuk (6 L &rarr; ${minyakQty} L)</div>
       </div>
     </div>` : '';
 
@@ -694,20 +732,24 @@ function renderFrame(t, S) {
           <div class="between"><span class="h3 sky">Konversi Otomatis</span><span class="big sky num">+${Math.round(80*multiConv)} pcs</span></div>
           <div class="muted" style="margin-top:8px;color:var(--ink);">Harga modal baru: <strong>${rollRp(3100, 2900, multiConv)} / pcs</strong> &middot; Dana Pribadi</div>
         </div>
-        <div class="btn-solid" style="background:var(--teal);width:100%;">Simpan Belanja Stok (+80 pcs)</div>
+        <div data-tap="ep2-save-multi" class="btn-solid" style="background:var(--teal);width:100%;${pressStyle(t, s3.start+9.2)}">Simpan Belanja Stok (+80 pcs)</div>
       </div>
     </div>` : '';
 
-  const touch = renderTouch(t, [
-    {t: s0.start + 3.1, x: 640, y: 185, tap: true},
-    {t: s0.start + 7.0, x: 520, y: 1365, tap: true},
-    {t: s1.start - 0.3, x: 560, y: 540, tap: true},
-    {t: s1.start + 5.0, x: 550, y: 470, tap: true},
-    {t: s1.start + 11.6, x: 220, y: 470, tap: true},
-    {t: s3.start - 0.3, x: 540, y: 760, tap: true},
-  ]);
+  const touchPts = [
+    {t: s0.start + 3.1, target: 'ep2-toggle', tap: true},
+    {t: s0.start + 7.0, target: 'ep2-add', tap: true},
+    {t: s0.end - 2.3, target: 'ep2-save-prod', tap: true},
+    {t: s1.start - 0.3, target: 'ep2-bawang', tap: true},
+    {t: s1.start + 5.0, target: 'ep2-label', tap: true},
+    {t: s1.start + 10.6, target: 'ep2-print-label', tap: true},
+    {t: s1.start + 11.6, target: 'ep2-harga', tap: true},
+    {t: s2.start + 9.2, target: 'ep2-save-stok', tap: true},
+    {t: s3.start - 0.3, target: 'ep2-dus', tap: true},
+    {t: s3.start + 9.2, target: 'ep2-save-multi', tap: true},
+  ];
 
-  return { stepLabel, tabs: renderTopTabs(0, 0, 1), body: layer09 + modal15 + layer10 + modal12 + layer11 + modal13 + modal14 + touch };
+  return { stepLabel, tabs: renderTopTabs(0, 0, 1), body: layer09 + modal15 + layer10 + modal12 + layer11 + modal13 + modal14, touchPts };
 }
 """,
 
@@ -796,7 +838,7 @@ function renderFrame(t, S) {
           </div>
           <div style="margin-top:16px;padding-top:12px;border-top:2px dashed var(--teal);">
             <div class="bold teal" style="font-size:19px;">Atau Isi Berat Custom Desimal (kg)</div>
-            <div class="inp between" style="margin-top:8px;">
+            <div data-tap="ep3-curah-inp" class="inp between" style="margin-top:8px;">
               <span class="big num">${typedW || '0.00'} kg</span>
               <span class="big teal num">${decPrice}</span>
             </div>
@@ -837,7 +879,7 @@ function renderFrame(t, S) {
         </div>
         <div class="inp between"><span class="muted">Diskon / Tawar-menawar</span><span class="h2 danger num">-${rollRp(0, 3000, discU)}</span></div>
         <div class="inp between"><span class="h3 num">Tunai: Rp150.000</span><span class="h3 teal num">Kembali Rp45.000</span></div>
-        <div class="btn-solid" style="background:var(--teal);width:100%;${pressStyle(t, s3.start+6.2)}">Bayar &amp; Pratinjau Struk 58mm</div>
+        <div data-tap="ep3-bayar" class="btn-solid" style="background:var(--teal);width:100%;${pressStyle(t, s3.start+6.2)}">Bayar &amp; Pratinjau Struk 58mm</div>
       </div>
     </div>` : '';
 
@@ -862,7 +904,7 @@ function renderFrame(t, S) {
         </div>
         <div class="row g12">
           <div class="btn-solid" style="flex:1;background:var(--teal);">${IC.printer} Cetak 58mm</div>
-          <div class="btn-act teal" style="background:var(--teal-soft);padding:16px 20px;${pressStyle(t, s3.start+11.0)}">${IC.wa} Kirim WA</div>
+          <div data-tap="ep3-wa" class="btn-act teal" style="background:var(--teal-soft);padding:16px 20px;${pressStyle(t, s3.start+11.0)}">${IC.wa} Kirim WA</div>
         </div>
       </div>
     </div>` : '';
@@ -893,7 +935,7 @@ function renderFrame(t, S) {
           <div class="row g12" style="margin-top:16px;">
             <div class="btn-act" style="flex:1;">${IC.printer} Cetak</div>
             <div class="btn-act teal" style="flex:1;background:var(--teal-soft);">${IC.wa} WA</div>
-            <div class="btn-act danger" style="background:var(--danger-soft);${pressStyle(t, s4.start+5.9)}">Batalkan</div>
+            <div data-tap="ep3-batal" class="btn-act danger" style="background:var(--danger-soft);${pressStyle(t, s4.start+5.9)}">Batalkan</div>
           </div>
         </div>
       </div>
@@ -912,14 +954,14 @@ function renderFrame(t, S) {
       </div>
     </div>` : '';
 
-  const touch = renderTouch(t, [
-    {t: s1.start + 4.8, x: 320, y: 1050, tap: true},
-    {t: s3.start + 6.2, x: 380, y: 1320, tap: true},
-    {t: s3.start + 11.0, x: 580, y: 1320, tap: true},
-    {t: s4.start + 5.9, x: 610, y: 490, tap: true},
-  ]);
+  const touchPts = [
+    {t: s1.start + 4.8, target: 'ep3-curah-inp', tap: true},
+    {t: s3.start + 6.2, target: 'ep3-bayar', tap: true},
+    {t: s3.start + 11.0, target: 'ep3-wa', tap: true},
+    {t: s4.start + 5.9, target: 'ep3-batal', tap: true},
+  ];
 
-  return { stepLabel, tabs: renderTopTabs(0, 0, 1), body: base01 + layer02 + modal03 + modal04 + modal05 + modal06 + modal07 + layer08 + modalPin + touch };
+  return { stepLabel, tabs: renderTopTabs(0, 0, 1), body: base01 + layer02 + modal03 + modal04 + modal05 + modal06 + modal07 + layer08 + modalPin, touchPts };
 }
 """,
 
@@ -931,7 +973,7 @@ function renderFrame(t, S) {
   if (t >= s2.start) stepLabel = '3/3 · Daftar Belanja Stok + WA';
 
   const openBasi = spring(invLerp(t, s0.start + 1.4, s0.start + 1.85));
-  const showDetail = t >= s0.start + 9.2 && t < s1.start;
+  const showDetail = t >= s0.start + 9.2 && t < s1.start - 0.65;
   const pushDet = spring(invLerp(t, s0.start + 9.2, s0.start + 9.65));
 
   const pushOp = spring(invLerp(t, s1.start, s1.start + 0.42));
@@ -947,16 +989,16 @@ function renderFrame(t, S) {
       <div class="scroll-area">
         ${renderTokoSub('produk')}
         <div class="row g12">
-          <div class="btn-act sky" style="flex:1;background:var(--sky-soft);${pressStyle(t, s1.start-0.3)}">Stok Opname &rsaquo;</div>
-          <div class="btn-act amber" style="flex:1;background:var(--amber-soft);${pressStyle(t, s2.start-0.3)}">Daftar Belanja (3) &rsaquo;</div>
+          <div data-tap="ep4-opname" class="btn-act sky" style="flex:1;background:var(--sky-soft);${pressStyle(t, s1.start-0.3)}">Stok Opname &rsaquo;</div>
+          <div data-tap="ep4-belanja" class="btn-act amber" style="flex:1;background:var(--amber-soft);${pressStyle(t, s2.start-0.3)}">Daftar Belanja (3) &rsaquo;</div>
         </div>
         <div class="card"><div class="between"><span class="h3">Bawang Merah</span><span class="info-tag amber" style="background:var(--amber-soft);">Exp +5h</span></div><div class="muted">Stok 5.0 kg &rarr; 4.5 kg</div></div>
         <div class="card"><div class="between"><span class="h3">Kangkung Segar</span><span class="info-tag teal" style="background:var(--teal-soft);">14 ikat</span></div><div class="muted">Rp5.000/ikat</div></div>
       </div>
-      <div class="thumb-dock"><div class="btn-solid" style="background:var(--danger);flex:1;${pressStyle(t, s0.start+1.1)}">${IC.trash} Catat Produk Basi</div></div>
+      <div class="thumb-dock"><div data-tap="ep4-basi" class="btn-solid" style="background:var(--danger);flex:1;${pressStyle(t, s0.start+1.1)}">${IC.trash} Catat Produk Basi</div></div>
     </div>`;
 
-  const modal16 = (t >= s0.start + 1.3 && !showDetail && t < s1.start) ? `
+  const modal16 = (t >= s0.start + 1.3 && t < s0.start + 9.2) ? `
     <div class="modal-backdrop" style="opacity:${clamp(openBasi).toFixed(2)};">
       <div class="sheet-modal" style="transform:translateY(${((1-openBasi)*100).toFixed(1)}%);">
         <div class="drag-bar"></div>
@@ -990,7 +1032,7 @@ function renderFrame(t, S) {
       </div>
     </div>` : '';
 
-  const layer17 = (t >= s1.start - 0.05 && t < s2.start) ? `
+  const layer17 = (t >= s1.start - 0.05 && t < s2.start - 0.65) ? `
     <div class="layer" style="transform:translateX(${((1-pushOp)*100).toFixed(1)}%);">
       <div class="scroll-area">
         <div class="between"><span class="h2">&lsaquo; Stok Opname Cepat</span><span class="info-tag sky">Log Audit</span></div>
@@ -999,7 +1041,7 @@ function renderFrame(t, S) {
           <div class="between"><span class="h3">Bawang Merah</span><span class="info-tag danger" style="background:var(--danger-soft);">${opDiff?'-0.3 kg':'Hitung...'}</span></div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">
             <div class="inp"><div class="lbl">Stok Sistem</div><div class="h2 num">4.5 kg</div></div>
-            <div class="inp"><div class="lbl">Stok Fisik</div><div class="h2 danger num">${typedOp || '4.5'} kg</div></div>
+            <div data-tap="ep4-fisik" class="inp"><div class="lbl">Stok Fisik</div><div class="h2 danger num">${typedOp || '4.5'} kg</div></div>
           </div>
           ${opDiff ? '<div class="bold danger" style="margin-top:10px;font-size:19px;">Selisih modal: -Rp9.600 (susut timbangan)</div>' : ''}
         </div>
@@ -1020,21 +1062,21 @@ function renderFrame(t, S) {
           <div class="muted" style="margin-top:4px;">Gabungan stok menipis &amp; Top 5 Paling Laku</div>
         </div>
         <div class="card" style="${staggerStyle(t, s2.start+0.2, 0)}"><div class="between"><span class="h3">&#9745; Beras 5 kg (Top 1)</span><span class="h3 num">10 sak</span></div><div class="muted">Est. Rp610.000</div></div>
-        <div class="card" style="${staggerStyle(t, s2.start+0.2, 1)}"><div class="between"><span class="h3">${chk2?'&#9745;':'&#9744;'} Minyak Goreng 1L</span><span class="h3 num">2 dus</span></div><div class="muted">Est. Rp379.200</div></div>
+        <div data-tap="ep4-chk2" class="card" style="${staggerStyle(t, s2.start+0.2, 1)}"><div class="between"><span class="h3">${chk2?'&#9745;':'&#9744;'} Minyak Goreng 1L</span><span class="h3 num">2 dus</span></div><div class="muted">Est. Rp379.200</div></div>
         <div class="card" style="${staggerStyle(t, s2.start+0.2, 2)}"><div class="between"><span class="h3">${chk3?'&#9745;':'&#9744;'} Telur Ayam (kg)</span><span class="h3 num">5 kg</span></div><div class="muted">Est. Rp130.800</div></div>
       </div>
       <div class="thumb-dock"><div class="btn-solid" style="flex:1;background:var(--teal);">${IC.wa} Kirim Daftar ke WhatsApp</div></div>
     </div>` : '';
 
-  const touch = renderTouch(t, [
-    {t: s0.start + 1.1, x: 380, y: 1365, tap: true},
-    {t: s1.start - 0.3, x: 210, y: 270, tap: true},
-    {t: s1.start + 4.0, x: 540, y: 520, tap: true},
-    {t: s2.start - 0.3, x: 540, y: 270, tap: true},
-    {t: s2.start + 5.5, x: 180, y: 690, tap: true},
-  ]);
+  const touchPts = [
+    {t: s0.start + 1.1, target: 'ep4-basi', tap: true},
+    {t: s1.start - 0.3, target: 'ep4-opname', tap: true},
+    {t: s1.start + 4.0, target: 'ep4-fisik', tap: true},
+    {t: s2.start - 0.3, target: 'ep4-belanja', tap: true},
+    {t: s2.start + 5.5, target: 'ep4-chk2', tap: true},
+  ];
 
-  return { stepLabel, tabs: renderTopTabs(0, 0, 1), body: base09 + modal16 + layer10 + layer17 + layer18 + touch };
+  return { stepLabel, tabs: renderTopTabs(0, 0, 1), body: base09 + modal16 + layer10 + layer17 + layer18, touchPts };
 }
 """,
 
@@ -1065,11 +1107,11 @@ function renderFrame(t, S) {
         <div class="between">
           <div class="row g8">
             <span class="pill" style="${!isTarik?'background:var(--sky);color:#fff;':''}">Top-Up</span>
-            <span class="pill" style="${isTarik?'background:var(--sky);color:#fff;':''}">Tarik Tunai</span>
+            <span data-tap="ep5-tarik" class="pill" style="${isTarik?'background:var(--sky);color:#fff;':''}">Tarik Tunai</span>
           </div>
           <div class="row g8">
-            <div class="btn-act sky" style="background:var(--sky-soft);${pressStyle(t, s0.start+4.3)}">Kelola</div>
-            <div class="btn-act" style="${pressStyle(t, s2.start-0.3)}">Transfer &rsaquo;</div>
+            <div data-tap="ep5-kelola" class="btn-act sky" style="background:var(--sky-soft);${pressStyle(t, s0.start+4.3)}">Kelola</div>
+            <div data-tap="ep5-transfer" class="btn-act" style="${pressStyle(t, s2.start-0.3)}">Transfer &rsaquo;</div>
           </div>
         </div>
         <div class="inp between" style="border-color:var(--sky);">
@@ -1119,13 +1161,13 @@ function renderFrame(t, S) {
       <div class="thumb-dock"><div class="btn-solid" style="flex:1;background:var(--sky);">Simpan Transfer Internal</div></div>
     </div>` : '';
 
-  const touch = renderTouch(t, [
-    {t: s0.start + 4.3, x: 470, y: 185, tap: true},
-    {t: s1.start + 6.6, x: 250, y: 185, tap: true},
-    {t: s2.start - 0.3, x: 640, y: 185, tap: true},
-  ]);
+  const touchPts = [
+    {t: s0.start + 4.3, target: 'ep5-kelola', tap: true},
+    {t: s1.start + 6.6, target: 'ep5-tarik', tap: true},
+    {t: s2.start - 0.3, target: 'ep5-transfer', tap: true},
+  ];
 
-  return { stepLabel, tabs: renderTopTabs(1, 1, 1), body: layer19 + modal20 + layer21 + touch };
+  return { stepLabel, tabs: renderTopTabs(1, 1, 1), body: layer19 + modal20 + layer21, touchPts };
 }
 """,
 
@@ -1156,11 +1198,11 @@ function renderFrame(t, S) {
         <div class="row g8" style="flex-wrap:wrap;">
           <span class="pill" style="${!filter14?'background:var(--amber);color:#fff;':''}">Semua (5)</span>
           <span class="pill amber" style="background:var(--amber-soft);">&gt; 7 Hari (2)</span>
-          <span class="pill danger" style="${filter14?'background:var(--danger);color:#fff;':'background:var(--danger-soft);'}${pressStyle(t, s0.start+4.8)}">&gt; 14 Hari (1)</span>
+          <span data-tap="ep6-filter14" class="pill danger" style="${filter14?'background:var(--danger);color:#fff;':'background:var(--danger-soft);'}${pressStyle(t, s0.start+4.8)}">&gt; 14 Hari (1)</span>
           <span class="pill">Toko</span>
           <span class="pill">Jasa</span>
         </div>
-        <div class="card" style="border-color:${barCol};${pressStyle(t, s1.start-0.3)}">
+        <div data-tap="ep6-busari" class="card" style="border-color:${barCol};${pressStyle(t, s1.start-0.3)}">
           <div class="between"><span class="h2">Bu Sari (Toko + DANA)</span><span class="info-tag ${cicilU>0.5?'amber':'danger'}" style="background:${cicilU>0.5?'var(--amber-soft)':'var(--danger-soft)'};">${cicilU>0.5?'Aman 50%':'16 hari'}</span></div>
           <div class="between" style="margin-top:10px;"><span class="muted">Piutang / Plafon</span><span class="h2 num" style="color:${barCol};">${buSariVal} / Rp200.000</span></div>
           <div style="height:14px;background:var(--canvas);border:2.5px solid var(--slate);border-radius:999px;margin-top:10px;overflow:hidden;">
@@ -1191,17 +1233,17 @@ function renderFrame(t, S) {
         </div>
         <div class="btn-act teal" style="background:var(--teal-soft);justify-content:center;padding:14px;">${IC.wa} Kirim Pengingat WhatsApp</div>
         <div class="inp between"><span class="h2 num">Bayar: Rp85.000</span><span class="h2 amber num">Sisa Rp100.000</span></div>
-        <div class="btn-solid" style="background:var(--amber);width:100%;${pressStyle(t, s1.start+9.9)}">Simpan Cicilan Tunai</div>
+        <div data-tap="ep6-cicil" class="btn-solid" style="background:var(--amber);width:100%;${pressStyle(t, s1.start+9.9)}">Simpan Cicilan Tunai</div>
       </div>
     </div>` : '';
 
-  const touch = renderTouch(t, [
-    {t: s0.start + 4.8, x: 430, y: 315, tap: true},
-    {t: s1.start - 0.3, x: 380, y: 520, tap: true},
-    {t: s1.start + 9.9, x: 380, y: 1320, tap: true},
-  ]);
+  const touchPts = [
+    {t: s0.start + 4.8, target: 'ep6-filter14', tap: true},
+    {t: s1.start - 0.3, target: 'ep6-busari', tap: true},
+    {t: s1.start + 9.9, target: 'ep6-cicil', tap: true},
+  ];
 
-  return { stepLabel, tabs: renderTopTabs(2, 2, 1), body: layer22 + modal23 + touch };
+  return { stepLabel, tabs: renderTopTabs(2, 2, 1), body: layer22 + modal23, touchPts };
 }
 """,
 
@@ -1252,7 +1294,7 @@ function renderFrame(t, S) {
           </div>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-          <div class="card" style="background:var(--teal-soft);${pressStyle(t, s0.start+7.8)}"><div class="bold teal" style="font-size:17px;">PALING LAKU &rsaquo;</div><div class="h3" style="margin-top:4px;">Beras 5 kg</div><div class="muted">28 pcs &middot; Rp1,9jt</div></div>
+          <div data-tap="ep7-top5" class="card" style="background:var(--teal-soft);${pressStyle(t, s0.start+7.8)}"><div class="bold teal" style="font-size:17px;">PALING LAKU &rsaquo;</div><div class="h3" style="margin-top:4px;">Beras 5 kg</div><div class="muted">28 pcs &middot; Rp1,9jt</div></div>
           <div class="card" style="background:var(--amber-soft);"><div class="bold amber" style="font-size:17px;">KURANG LAKU &rsaquo;</div><div class="h3" style="margin-top:4px;">Saus Tiram</div><div class="muted">1 pcs / 14 hari</div></div>
           <div class="card" style="background:var(--danger-soft);"><div class="bold danger" style="font-size:17px;">KERUGIAN BASI</div><div class="h2 danger num">-Rp16.000</div></div>
           <div class="card" style="background:var(--sky-soft);"><div class="bold sky" style="font-size:17px;">LABA BERSIH</div><div class="h2 sky num">Rp199.000</div></div>
@@ -1299,7 +1341,7 @@ function renderFrame(t, S) {
           <div class="between"><span class="muted">Selisih Kas</span><span class="h2 teal num">${t>=s2.start+11.2?'Rp0 (Cocok)':'Menghitung...'}</span></div>
         </div>
         <div class="row g12">
-          <div class="btn-act amber" style="flex:1;background:var(--amber-soft);${pressStyle(t, s2.start+4.5)}">+ Kas Ops / Setor &rsaquo;</div>
+          <div data-tap="ep7-kasops" class="btn-act amber" style="flex:1;background:var(--amber-soft);${pressStyle(t, s2.start+4.5)}">+ Kas Ops / Setor &rsaquo;</div>
           <div class="btn-act teal" style="flex:1;background:var(--teal-soft);">${IC.wa} Ringkasan WA &rsaquo;</div>
         </div>
       </div>
@@ -1346,18 +1388,18 @@ function renderFrame(t, S) {
             <div style="width:${bkPct}%;height:100%;background:var(--teal);"></div>
           </div>
           <div class="muted num">POS-Syifa_Backup_20261227.zip (1.4 MB)</div>
-          <div class="btn-solid" style="background:var(--teal);width:100%;margin-top:18px;${pressStyle(t, s3.start+11.8)}">${IC.wa} Kirim File Backup ke WhatsApp</div>
+          <div data-tap="ep7-backupwa" class="btn-solid" style="background:var(--teal);width:100%;margin-top:18px;${pressStyle(t, s3.start+11.8)}">${IC.wa} Kirim File Backup ke WhatsApp</div>
         </div>
       </div>
     </div>` : '';
 
-  const touch = renderTouch(t, [
-    {t: s0.start + 7.8, x: 200, y: 740, tap: true},
-    {t: s2.start + 4.5, x: 200, y: 775, tap: true},
-    {t: s3.start + 11.8, x: 380, y: 520, tap: true},
-  ]);
+  const touchPts = [
+    {t: s0.start + 7.8, target: 'ep7-top5', tap: true},
+    {t: s2.start + 4.5, target: 'ep7-kasops', tap: true},
+    {t: s3.start + 11.8, target: 'ep7-backupwa', tap: true},
+  ];
 
-  return { stepLabel, tabs: renderTopTabs(3, 3, 1), body: layer24 + layer25 + layer26_27 + layer28 + modal29 + layer30 + layer33 + touch };
+  return { stepLabel, tabs: renderTopTabs(3, 3, 1), body: layer24 + layer25 + layer26_27 + layer28 + modal29 + layer30 + layer33, touchPts };
 }
 """,
 }
@@ -1386,7 +1428,8 @@ def build_html(ep_key, fname, ep_badge, ep_short):
     <div class="statusbar"><span>09:15</span><div class="notch"></div><span>5G 98%</span></div>
     <div id="tabsHost"></div>
     <div class="viewport" id="vp"></div>
-    <div class="intro-card" id="introCard">
+    <div id="touchLayer" style="position:absolute;inset:0;pointer-events:none;z-index:95;overflow:hidden;"></div>
+    <div class="intro-card" id="introCard" style="pointer-events:none;">
       <div class="intro-badge">{ep_badge} &middot; HYBRID 08+05</div>
       <div class="intro-title">{cfg['title'].split(': ', 1)[1]}</div>
       <div class="intro-sub">Toko Syifa &middot; Offline-First POS &middot; 33 Layar Terpadu</div>
@@ -1410,10 +1453,41 @@ window.__HYPERFRAMES_DURATION__ = DURATION;
 const progEl = document.getElementById('prog');
 const stepEl = document.getElementById('stepPill');
 const tabsHost = document.getElementById('tabsHost');
+const phoneEl = document.querySelector('.phone');
 const vp = document.getElementById('vp');
+const touchLayer = document.getElementById('touchLayer');
 const introEl = document.getElementById('introCard');
 const outroEl = document.getElementById('outroCard');
 const capBox = document.getElementById('capBox');
+
+let RESOLVED_TOUCH_PTS = [];
+window.__TOUCH_AUDIT__ = [];
+
+function resolveTouchTargets() {{
+  const sample = renderFrame(0, SCENES);
+  const rawPts = sample.touchPts || [];
+  const hostRect = touchLayer.getBoundingClientRect();
+  RESOLVED_TOUCH_PTS = rawPts.map(pt => {{
+    if (!pt.target) return pt;
+    const probeT = Math.max(0, pt.t - 0.02);
+    const probeRes = renderFrame(probeT, SCENES);
+    tabsHost.innerHTML = probeRes.tabs;
+    vp.innerHTML = probeRes.body;
+    const el = phoneEl.querySelector('[data-tap="' + pt.target + '"]');
+    if (!el) {{
+      window.__TOUCH_AUDIT__.push({{target: pt.target, t: pt.t, ok: false, reason: 'NOT_FOUND'}});
+      return {{...pt, x: hostRect.width / 2, y: hostRect.height / 2}};
+    }}
+    const r = el.getBoundingClientRect();
+    const cx = (r.left - hostRect.left) + r.width / 2;
+    const cy = (r.top - hostRect.top) + r.height / 2;
+    const inBounds = r.width > 4 && r.height > 4 && cx >= 0 && cx <= hostRect.width && cy >= 0 && cy <= hostRect.height;
+    window.__TOUCH_AUDIT__.push({{target: pt.target, t: pt.t, ok: inBounds, x: +cx.toFixed(1), y: +cy.toFixed(1), w: +r.width.toFixed(1), h: +r.height.toFixed(1)}});
+    return {{...pt, x: cx, y: cy}};
+  }});
+}}
+
+resolveTouchTargets();
 
 window.__HYPERFRAMES_SEEK__ = function(t) {{
   progEl.style.width = (clamp(t / DURATION) * 100).toFixed(2) + '%';
@@ -1427,6 +1501,7 @@ window.__HYPERFRAMES_SEEK__ = function(t) {{
   stepEl.textContent = res.stepLabel;
   tabsHost.innerHTML = res.tabs;
   vp.innerHTML = res.body;
+  touchLayer.innerHTML = renderTouch(t, RESOLVED_TOUCH_PTS);
   capBox.innerHTML = renderCaptions(t, WORDS);
 }};
 

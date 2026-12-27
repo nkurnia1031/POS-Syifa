@@ -192,20 +192,22 @@ html, body {
 /* Tactile Touch Ring & Tap Ripple */
 .touch-cursor {
   position: absolute; z-index: 90; pointer-events: none;
-  width: 66px; height: 66px; margin-left: -33px; margin-top: -33px;
+  width: 78px; height: 78px; margin-left: -39px; margin-top: -39px;
   border-radius: 50%;
-  background: rgba(45, 212, 191, 0.28);
-  border: 4px solid #0F766E;
-  box-shadow: 0 0 0 6px rgba(255,255,255,0.65), 0 8px 20px rgba(15,23,42,0.28);
+  background: rgba(37, 99, 235, 0.34);
+  border: 5px solid #2563EB;
+  box-shadow: 0 0 0 6px #FFFFFF, 0 10px 26px rgba(15, 23, 42, 0.45);
   display: flex; align-items: center; justify-content: center;
 }
 .touch-dot {
-  width: 16px; height: 16px; border-radius: 50%; background: #0F766E;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: #1D4ED8; border: 3px solid #FFFFFF;
 }
 .touch-ripple {
   position: absolute; z-index: 89; pointer-events: none;
-  width: 72px; height: 72px; margin-left: -36px; margin-top: -36px;
-  border-radius: 50%; border: 5px solid #0F766E;
+  width: 84px; height: 84px; margin-left: -42px; margin-top: -42px;
+  border-radius: 50%; border: 6px solid #2563EB;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.85);
   opacity: 0;
 }
 
@@ -231,10 +233,11 @@ html, body {
   padding: 18px 28px; border-radius: 26px;
   background: rgba(15, 23, 42, 0.88);
   border: 2.5px solid rgba(45, 212, 191, 0.35);
-  display: flex; align-items: center; justify-content: center; text-align: center;
-  color: #F8FAFC; font-size: 30px; font-weight: 800; line-height: 1.38;
+  display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; text-align: center;
+  gap: 4px 10px; overflow: hidden;
+  color: #F8FAFC; font-size: 29px; font-weight: 800; line-height: 1.35;
 }
-.cap-word { display: inline-block; margin: 0 5px; color: #CBD5E1; }
+.cap-word { display: inline-block; color: #CBD5E1; }
 .cap-word.active { color: #2DD4BF; transform: scale(1.06); }
 .cap-word.past { color: #FFFFFF; }
 </style>
@@ -250,7 +253,8 @@ html, body {
     <div class="statusbar"><span>09:15</span><div class="notch"></div><span>5G 98%</span></div>
     <div id="tabsHost"></div>
     <div class="viewport" id="vp"></div>
-    <div class="intro-card" id="introCard">
+    <div id="touchLayer" style="position:absolute;inset:0;pointer-events:none;z-index:95;overflow:hidden;"></div>
+    <div class="intro-card" id="introCard" style="pointer-events:none;">
       <div class="intro-badge">EP 5 / 7 &middot; HYBRID 08+05</div>
       <div class="intro-title">Jasa Saldo Agen, Kelola Sumber & Transfer Internal</div>
       <div class="intro-sub">Toko Syifa &middot; Offline-First POS &middot; 33 Layar Terpadu</div>
@@ -264,9 +268,9 @@ html, body {
   <div class="caption-box" id="capBox"></div>
 </div>
 <script>
-const DURATION = 42.86;
-const SCENES = [{"idx": 0, "start": 1.3, "end": 13.11, "text": "Untuk usaha top-up dan tarik tunai, pindah ke tab Saldo. Lewat tombol Kelola, pemilik bisa memantau semua rekening agen seperti DANA dan BRI, atau menambahkan rekening baru kapan saja."}, {"idx": 1, "start": 13.11, "end": 26.18, "text": "Saat melayani top-up DANA lima puluh ribu plus admin dua ribu, aplikasi langsung menunjukkan dampaknya ke uang laci dan saldo DANA sebelum disimpan. Begitu juga saat tarik tunai, kas dan saldo selalu sinkron."}, {"idx": 2, "start": 26.18, "end": 40.66, "text": "Nah, kalau saldo DANA mulai tipis dan harus diisi dari BRI, gunakan fitur Transfer Internal. Pindah lima ratus ribu dengan biaya bank dua ribu lima ratus, saldo kedua rekening langsung akurat, biaya bank tercatat, dan tidak salah hitung jadi omzet."}];
-const WORDS = [{"w": "Untuk", "s": 1.3, "e": 1.679}, {"w": "usaha", "s": 1.679, "e": 2.057}, {"w": "top-up", "s": 2.057, "e": 2.511}, {"w": "dan", "s": 2.511, "e": 2.738}, {"w": "tarik", "s": 2.738, "e": 3.117}, {"w": "tunai,", "s": 3.117, "e": 3.571}, {"w": "pindah", "s": 3.571, "e": 4.025}, {"w": "ke", "s": 4.025, "e": 4.177}, {"w": "tab", "s": 4.177, "e": 4.404}, {"w": "Saldo.", "s": 4.404, "e": 4.858}, {"w": "Lewat", "s": 4.858, "e": 5.237}, {"w": "tombol", "s": 5.237, "e": 5.691}, {"w": "Kelola,", "s": 5.691, "e": 6.221}, {"w": "pemilik", "s": 6.221, "e": 6.751}, {"w": "bisa", "s": 6.751, "e": 7.054}, {"w": "memantau", "s": 7.054, "e": 7.659}, {"w": "semua", "s": 7.659, "e": 8.038}, {"w": "rekening", "s": 8.038, "e": 8.643}, {"w": "agen", "s": 8.643, "e": 8.946}, {"w": "seperti", "s": 8.946, "e": 9.476}, {"w": "DANA", "s": 9.476, "e": 9.779}, {"w": "dan", "s": 9.779, "e": 10.006}, {"w": "BRI,", "s": 10.006, "e": 10.309}, {"w": "atau", "s": 10.309, "e": 10.612}, {"w": "menambahkan", "s": 10.612, "e": 11.444}, {"w": "rekening", "s": 11.444, "e": 12.05}, {"w": "baru", "s": 12.05, "e": 12.353}, {"w": "kapan", "s": 12.353, "e": 12.731}, {"w": "saja.", "s": 12.731, "e": 13.11}, {"w": "Saat", "s": 13.11, "e": 13.407}, {"w": "melayani", "s": 13.407, "e": 14.001}, {"w": "top-up", "s": 14.001, "e": 14.447}, {"w": "DANA", "s": 14.447, "e": 14.744}, {"w": "lima", "s": 14.744, "e": 15.041}, {"w": "puluh", "s": 15.041, "e": 15.412}, {"w": "ribu", "s": 15.412, "e": 15.709}, {"w": "plus", "s": 15.709, "e": 16.006}, {"w": "admin", "s": 16.006, "e": 16.377}, {"w": "dua", "s": 16.377, "e": 16.6}, {"w": "ribu,", "s": 16.6, "e": 16.972}, {"w": "aplikasi", "s": 16.972, "e": 17.566}, {"w": "langsung", "s": 17.566, "e": 18.16}, {"w": "menunjukkan", "s": 18.16, "e": 18.977}, {"w": "dampaknya", "s": 18.977, "e": 19.645}, {"w": "ke", "s": 19.645, "e": 19.794}, {"w": "uang", "s": 19.794, "e": 20.091}, {"w": "laci", "s": 20.091, "e": 20.388}, {"w": "dan", "s": 20.388, "e": 20.61}, {"w": "saldo", "s": 20.61, "e": 20.982}, {"w": "DANA", "s": 20.982, "e": 21.279}, {"w": "sebelum", "s": 21.279, "e": 21.799}, {"w": "disimpan.", "s": 21.799, "e": 22.467}, {"w": "Begitu", "s": 22.467, "e": 22.912}, {"w": "juga", "s": 22.912, "e": 23.21}, {"w": "saat", "s": 23.21, "e": 23.507}, {"w": "tarik", "s": 23.507, "e": 23.878}, {"w": "tunai,", "s": 23.878, "e": 24.323}, {"w": "kas", "s": 24.323, "e": 24.546}, {"w": "dan", "s": 24.546, "e": 24.769}, {"w": "saldo", "s": 24.769, "e": 25.14}, {"w": "selalu", "s": 25.14, "e": 25.586}, {"w": "sinkron.", "s": 25.586, "e": 26.18}, {"w": "Nah,", "s": 26.18, "e": 26.457}, {"w": "kalau", "s": 26.457, "e": 26.804}, {"w": "saldo", "s": 26.804, "e": 27.15}, {"w": "DANA", "s": 27.15, "e": 27.427}, {"w": "mulai", "s": 27.427, "e": 27.773}, {"w": "tipis", "s": 27.773, "e": 28.12}, {"w": "dan", "s": 28.12, "e": 28.328}, {"w": "harus", "s": 28.328, "e": 28.674}, {"w": "diisi", "s": 28.674, "e": 29.021}, {"w": "dari", "s": 29.021, "e": 29.298}, {"w": "BRI,", "s": 29.298, "e": 29.575}, {"w": "gunakan", "s": 29.575, "e": 30.06}, {"w": "fitur", "s": 30.06, "e": 30.406}, {"w": "Transfer", "s": 30.406, "e": 30.96}, {"w": "Internal.", "s": 30.96, "e": 31.584}, {"w": "Pindah", "s": 31.584, "e": 32.0}, {"w": "lima", "s": 32.0, "e": 32.277}, {"w": "ratus", "s": 32.277, "e": 32.623}, {"w": "ribu", "s": 32.623, "e": 32.9}, {"w": "dengan", "s": 32.9, "e": 33.316}, {"w": "biaya", "s": 33.316, "e": 33.662}, {"w": "bank", "s": 33.662, "e": 33.94}, {"w": "dua", "s": 33.94, "e": 34.147}, {"w": "ribu", "s": 34.147, "e": 34.425}, {"w": "lima", "s": 34.425, "e": 34.702}, {"w": "ratus,", "s": 34.702, "e": 35.117}, {"w": "saldo", "s": 35.117, "e": 35.464}, {"w": "kedua", "s": 35.464, "e": 35.81}, {"w": "rekening", "s": 35.81, "e": 36.364}, {"w": "langsung", "s": 36.364, "e": 36.919}, {"w": "akurat,", "s": 36.919, "e": 37.404}, {"w": "biaya", "s": 37.404, "e": 37.75}, {"w": "bank", "s": 37.75, "e": 38.027}, {"w": "tercatat,", "s": 38.027, "e": 38.651}, {"w": "dan", "s": 38.651, "e": 38.859}, {"w": "tidak", "s": 38.859, "e": 39.205}, {"w": "salah", "s": 39.205, "e": 39.551}, {"w": "hitung", "s": 39.551, "e": 39.967}, {"w": "jadi", "s": 39.967, "e": 40.244}, {"w": "omzet.", "s": 40.244, "e": 40.66}];
+const DURATION = 46.48;
+const SCENES = [{"idx": 0, "start": 1.3, "end": 13.3, "text": "Untuk layanan top-up dan tarik tunai, pindah ke bagian Saldo. Pemilik bisa memantau semua rekening agen seperti DANA dan BRI, atau menambahkan rekening baru kapan saja."}, {"idx": 1, "start": 13.3, "end": 28.34, "text": "Saat melayani top-up DANA lima puluh ribu plus biaya admin dua ribu, aplikasi langsung memperlihatkan perubahan uang laci dan saldo DANA sebelum disimpan. Begitu juga saat tarik tunai, kas dan saldo selalu sejalan."}, {"idx": 2, "start": 28.34, "end": 44.28, "text": "Kalau saldo DANA mulai menipis dan perlu diisi dari BRI, catat lewat Transfer Internal. Pindah lima ratus ribu dengan biaya bank dua ribu lima ratus, saldo kedua rekening tetap akurat, biaya bank tercatat, dan tidak ikut terhitung sebagai omzet."}];
+const WORDS = [{"w": "Untuk", "s": 1.3, "e": 1.72}, {"w": "layanan", "s": 1.72, "e": 2.307}, {"w": "top-up", "s": 2.307, "e": 2.81}, {"w": "dan", "s": 2.81, "e": 3.062}, {"w": "tarik", "s": 3.062, "e": 3.482}, {"w": "tunai,", "s": 3.482, "e": 3.985}, {"w": "pindah", "s": 3.985, "e": 4.489}, {"w": "ke", "s": 4.489, "e": 4.657}, {"w": "bagian", "s": 4.657, "e": 5.16}, {"w": "Saldo.", "s": 5.16, "e": 5.664}, {"w": "Pemilik", "s": 5.664, "e": 6.251}, {"w": "bisa", "s": 6.251, "e": 6.587}, {"w": "memantau", "s": 6.587, "e": 7.258}, {"w": "semua", "s": 7.258, "e": 7.678}, {"w": "rekening", "s": 7.678, "e": 8.349}, {"w": "agen", "s": 8.349, "e": 8.685}, {"w": "seperti", "s": 8.685, "e": 9.272}, {"w": "DANA", "s": 9.272, "e": 9.608}, {"w": "dan", "s": 9.608, "e": 9.859}, {"w": "BRI,", "s": 9.859, "e": 10.195}, {"w": "atau", "s": 10.195, "e": 10.531}, {"w": "menambahkan", "s": 10.531, "e": 11.454}, {"w": "rekening", "s": 11.454, "e": 12.125}, {"w": "baru", "s": 12.125, "e": 12.461}, {"w": "kapan", "s": 12.461, "e": 12.88}, {"w": "saja.", "s": 12.88, "e": 13.3}, {"w": "Saat", "s": 13.3, "e": 13.631}, {"w": "melayani", "s": 13.631, "e": 14.292}, {"w": "top-up", "s": 14.292, "e": 14.787}, {"w": "DANA", "s": 14.787, "e": 15.118}, {"w": "lima", "s": 15.118, "e": 15.449}, {"w": "puluh", "s": 15.449, "e": 15.862}, {"w": "ribu", "s": 15.862, "e": 16.192}, {"w": "plus", "s": 16.192, "e": 16.523}, {"w": "biaya", "s": 16.523, "e": 16.936}, {"w": "admin", "s": 16.936, "e": 17.349}, {"w": "dua", "s": 17.349, "e": 17.597}, {"w": "ribu,", "s": 17.597, "e": 18.01}, {"w": "aplikasi", "s": 18.01, "e": 18.671}, {"w": "langsung", "s": 18.671, "e": 19.333}, {"w": "memperlihatkan", "s": 19.333, "e": 20.489}, {"w": "perubahan", "s": 20.489, "e": 21.233}, {"w": "uang", "s": 21.233, "e": 21.564}, {"w": "laci", "s": 21.564, "e": 21.894}, {"w": "dan", "s": 21.894, "e": 22.142}, {"w": "saldo", "s": 22.142, "e": 22.555}, {"w": "DANA", "s": 22.555, "e": 22.886}, {"w": "sebelum", "s": 22.886, "e": 23.464}, {"w": "disimpan.", "s": 23.464, "e": 24.208}, {"w": "Begitu", "s": 24.208, "e": 24.704}, {"w": "juga", "s": 24.704, "e": 25.035}, {"w": "saat", "s": 25.035, "e": 25.365}, {"w": "tarik", "s": 25.365, "e": 25.778}, {"w": "tunai,", "s": 25.778, "e": 26.274}, {"w": "kas", "s": 26.274, "e": 26.522}, {"w": "dan", "s": 26.522, "e": 26.77}, {"w": "saldo", "s": 26.77, "e": 27.183}, {"w": "selalu", "s": 27.183, "e": 27.679}, {"w": "sejalan.", "s": 27.679, "e": 28.34}, {"w": "Kalau", "s": 28.34, "e": 28.725}, {"w": "saldo", "s": 28.725, "e": 29.11}, {"w": "DANA", "s": 29.11, "e": 29.418}, {"w": "mulai", "s": 29.418, "e": 29.803}, {"w": "menipis", "s": 29.803, "e": 30.342}, {"w": "dan", "s": 30.342, "e": 30.573}, {"w": "perlu", "s": 30.573, "e": 30.958}, {"w": "diisi", "s": 30.958, "e": 31.343}, {"w": "dari", "s": 31.343, "e": 31.651}, {"w": "BRI,", "s": 31.651, "e": 31.959}, {"w": "catat", "s": 31.959, "e": 32.344}, {"w": "lewat", "s": 32.344, "e": 32.729}, {"w": "Transfer", "s": 32.729, "e": 33.345}, {"w": "Internal.", "s": 33.345, "e": 34.038}, {"w": "Pindah", "s": 34.038, "e": 34.5}, {"w": "lima", "s": 34.5, "e": 34.808}, {"w": "ratus", "s": 34.808, "e": 35.193}, {"w": "ribu", "s": 35.193, "e": 35.501}, {"w": "dengan", "s": 35.501, "e": 35.963}, {"w": "biaya", "s": 35.963, "e": 36.349}, {"w": "bank", "s": 36.349, "e": 36.657}, {"w": "dua", "s": 36.657, "e": 36.888}, {"w": "ribu", "s": 36.888, "e": 37.196}, {"w": "lima", "s": 37.196, "e": 37.504}, {"w": "ratus,", "s": 37.504, "e": 37.966}, {"w": "saldo", "s": 37.966, "e": 38.351}, {"w": "kedua", "s": 38.351, "e": 38.736}, {"w": "rekening", "s": 38.736, "e": 39.352}, {"w": "tetap", "s": 39.352, "e": 39.737}, {"w": "akurat,", "s": 39.737, "e": 40.276}, {"w": "biaya", "s": 40.276, "e": 40.661}, {"w": "bank", "s": 40.661, "e": 40.969}, {"w": "tercatat,", "s": 40.969, "e": 41.662}, {"w": "dan", "s": 41.662, "e": 41.893}, {"w": "tidak", "s": 41.893, "e": 42.278}, {"w": "ikut", "s": 42.278, "e": 42.586}, {"w": "terhitung", "s": 42.586, "e": 43.279}, {"w": "sebagai", "s": 43.279, "e": 43.818}, {"w": "omzet.", "s": 43.818, "e": 44.28}];
 window.__HYPERFRAMES_DURATION__ = DURATION;
 
 const IC = {
@@ -354,43 +358,80 @@ function renderTokoSub(active) {
 }
 
 function renderTouch(t, pts) {
-  // pts: [{t, x, y, tap}]
+  // Blue cursor: hidden while idle/stationary, fades in right before next tap & while gliding between nearby taps
   if (!pts || !pts.length) return '';
-  if (t < pts[0].t - 0.5 || t > pts[pts.length-1].t + 1.1) return '';
-  let x = pts[0].x, y = pts[0].y, tapAge = 99;
+  const PRE = 0.85, POST = 0.65, GLIDE_MAX = 2.6;
+  let x = 0, y = 0, op = 0, tapAge = 99, active = false;
+
   for (let i = 0; i < pts.length; i++) {
-    if (pts[i].tap && t >= pts[i].t && t - pts[i].t < tapAge) tapAge = t - pts[i].t;
-    if (i < pts.length - 1 && t >= pts[i].t && t <= pts[i+1].t) {
-      const dur = pts[i+1].t - pts[i].t;
-      const moveStart = Math.max(pts[i].t + 0.25, pts[i+1].t - 0.55);
-      const u = easeInOut(invLerp(t, moveStart, pts[i+1].t));
-      x = pts[i].x + (pts[i+1].x - pts[i].x) * u;
-      y = pts[i].y + (pts[i+1].y - pts[i].y) * u;
+    const cur = pts[i];
+    const prev = i > 0 ? pts[i - 1] : null;
+    const next = i < pts.length - 1 ? pts[i + 1] : null;
+    const glideFromPrev = prev && (cur.t - prev.t <= GLIDE_MAX);
+    const glideToNext = next && (next.t - cur.t <= GLIDE_MAX);
+
+    if (glideToNext && t >= cur.t && t <= next.t) {
+      const moveStart = Math.max(cur.t + 0.35, next.t - 0.85);
+      const u = easeInOut(invLerp(t, moveStart, next.t));
+      x = cur.x + (next.x - cur.x) * u;
+      y = cur.y + (next.y - cur.y) * u;
+      op = 1;
+      if (cur.tap && t >= cur.t) tapAge = Math.min(tapAge, t - cur.t);
+      if (next.tap && t >= next.t) tapAge = Math.min(tapAge, t - next.t);
+      active = true;
       break;
-    } else if (t > pts[pts.length-1].t) {
-      x = pts[pts.length-1].x; y = pts[pts.length-1].y;
+    }
+
+    const winStart = glideFromPrev ? cur.t : cur.t - PRE;
+    const winEnd = glideToNext ? cur.t : cur.t + POST;
+    if (t >= winStart && t <= winEnd) {
+      if (t < cur.t) {
+        const u = easeOut(invLerp(t, cur.t - PRE, cur.t));
+        // Approach glide from previous position direction (or bottom-right for first tap)
+        let dx = 64, dy = 88;
+        if (prev) {
+          const vx = prev.x - cur.x, vy = prev.y - cur.y;
+          const len = Math.hypot(vx, vy) || 1;
+          dx = (vx / len) * Math.min(115, len);
+          dy = (vy / len) * Math.min(115, len);
+        }
+        x = cur.x + dx * (1 - u);
+        y = cur.y + dy * (1 - u);
+        op = easeOut(invLerp(t, cur.t - PRE, cur.t - PRE + 0.24));
+      } else {
+        x = cur.x;
+        y = cur.y;
+        op = 1 - easeInOut(invLerp(t, cur.t + 0.36, cur.t + POST));
+        if (cur.tap) tapAge = Math.min(tapAge, t - cur.t);
+      }
+      active = true;
+      break;
     }
   }
-  const tapScale = tapAge < 0.22 ? (1 - 0.22 * Math.sin((tapAge / 0.22) * Math.PI)) : 1;
+  if (!active || op <= 0.01) return '';
+  const tapScale = tapAge < 0.24 ? (1 - 0.25 * Math.sin((tapAge / 0.24) * Math.PI)) : 1;
   let ripple = '';
-  if (tapAge < 0.45) {
-    const ru = tapAge / 0.45;
-    ripple = `<div class="touch-ripple" style="left:${x}px;top:${y}px;transform:scale(${(0.5 + 1.6*easeOut(ru)).toFixed(2)});opacity:${(0.85*(1-ru)).toFixed(2)};"></div>`;
+  if (tapAge < 0.50) {
+    const ru = tapAge / 0.50;
+    ripple = `<div class="touch-ripple" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;transform:scale(${(0.55 + 1.75*easeOut(ru)).toFixed(2)});opacity:${(0.92*(1-ru)).toFixed(2)};"></div>`;
   }
-  return ripple + `<div class="touch-cursor" style="left:${x}px;top:${y}px;transform:scale(${tapScale.toFixed(3)});"><div class="touch-dot"></div></div>`;
+  return ripple + `<div class="touch-cursor" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;opacity:${clamp(op).toFixed(3)};transform:scale(${tapScale.toFixed(3)});"><div class="touch-dot"></div></div>`;
 }
 
 function renderCaptions(t, words) {
   if (!words || !words.length) return '';
   let activeIdx = -1;
   for (let i = 0; i < words.length; i++) {
-    if (t >= words[i].start && t <= words[i].end + 0.15) activeIdx = i;
+    const ws = words[i].s ?? words[i].start;
+    const we = words[i].e ?? words[i].end;
+    if (t >= ws && t <= we + 0.65) activeIdx = i;
   }
+  const firstS = words[0].s ?? words[0].start;
   if (activeIdx === -1) {
-    if (t < words[0].start) return `<span style="color:#94A3B8;font-size:26px;">POS-Syifa &middot; Hybrid 08+05</span>`;
+    if (t < firstS) return `<span style="color:#94A3B8;font-size:26px;">POS-Syifa &middot; Hybrid 08+05</span>`;
     return `<span style="color:#2DD4BF;font-size:26px;">Toko Syifa &middot; Offline-First POS</span>`;
   }
-  const winSize = 11;
+  const winSize = 9;
   const page = Math.floor(activeIdx / winSize);
   const slice = words.slice(page * winSize, (page + 1) * winSize);
   return slice.map((w, idx) => {
@@ -427,11 +468,11 @@ function renderFrame(t, S) {
         <div class="between">
           <div class="row g8">
             <span class="pill" style="${!isTarik?'background:var(--sky);color:#fff;':''}">Top-Up</span>
-            <span class="pill" style="${isTarik?'background:var(--sky);color:#fff;':''}">Tarik Tunai</span>
+            <span data-tap="ep5-tarik" class="pill" style="${isTarik?'background:var(--sky);color:#fff;':''}">Tarik Tunai</span>
           </div>
           <div class="row g8">
-            <div class="btn-act sky" style="background:var(--sky-soft);${pressStyle(t, s0.start+4.3)}">Kelola</div>
-            <div class="btn-act" style="${pressStyle(t, s2.start-0.3)}">Transfer &rsaquo;</div>
+            <div data-tap="ep5-kelola" class="btn-act sky" style="background:var(--sky-soft);${pressStyle(t, s0.start+4.3)}">Kelola</div>
+            <div data-tap="ep5-transfer" class="btn-act" style="${pressStyle(t, s2.start-0.3)}">Transfer &rsaquo;</div>
           </div>
         </div>
         <div class="inp between" style="border-color:var(--sky);">
@@ -481,23 +522,54 @@ function renderFrame(t, S) {
       <div class="thumb-dock"><div class="btn-solid" style="flex:1;background:var(--sky);">Simpan Transfer Internal</div></div>
     </div>` : '';
 
-  const touch = renderTouch(t, [
-    {t: s0.start + 4.3, x: 470, y: 185, tap: true},
-    {t: s1.start + 6.6, x: 250, y: 185, tap: true},
-    {t: s2.start - 0.3, x: 640, y: 185, tap: true},
-  ]);
+  const touchPts = [
+    {t: s0.start + 4.3, target: 'ep5-kelola', tap: true},
+    {t: s1.start + 6.6, target: 'ep5-tarik', tap: true},
+    {t: s2.start - 0.3, target: 'ep5-transfer', tap: true},
+  ];
 
-  return { stepLabel, tabs: renderTopTabs(1, 1, 1), body: layer19 + modal20 + layer21 + touch };
+  return { stepLabel, tabs: renderTopTabs(1, 1, 1), body: layer19 + modal20 + layer21, touchPts };
 }
 
 
 const progEl = document.getElementById('prog');
 const stepEl = document.getElementById('stepPill');
 const tabsHost = document.getElementById('tabsHost');
+const phoneEl = document.querySelector('.phone');
 const vp = document.getElementById('vp');
+const touchLayer = document.getElementById('touchLayer');
 const introEl = document.getElementById('introCard');
 const outroEl = document.getElementById('outroCard');
 const capBox = document.getElementById('capBox');
+
+let RESOLVED_TOUCH_PTS = [];
+window.__TOUCH_AUDIT__ = [];
+
+function resolveTouchTargets() {
+  const sample = renderFrame(0, SCENES);
+  const rawPts = sample.touchPts || [];
+  const hostRect = touchLayer.getBoundingClientRect();
+  RESOLVED_TOUCH_PTS = rawPts.map(pt => {
+    if (!pt.target) return pt;
+    const probeT = Math.max(0, pt.t - 0.02);
+    const probeRes = renderFrame(probeT, SCENES);
+    tabsHost.innerHTML = probeRes.tabs;
+    vp.innerHTML = probeRes.body;
+    const el = phoneEl.querySelector('[data-tap="' + pt.target + '"]');
+    if (!el) {
+      window.__TOUCH_AUDIT__.push({target: pt.target, t: pt.t, ok: false, reason: 'NOT_FOUND'});
+      return {...pt, x: hostRect.width / 2, y: hostRect.height / 2};
+    }
+    const r = el.getBoundingClientRect();
+    const cx = (r.left - hostRect.left) + r.width / 2;
+    const cy = (r.top - hostRect.top) + r.height / 2;
+    const inBounds = r.width > 4 && r.height > 4 && cx >= 0 && cx <= hostRect.width && cy >= 0 && cy <= hostRect.height;
+    window.__TOUCH_AUDIT__.push({target: pt.target, t: pt.t, ok: inBounds, x: +cx.toFixed(1), y: +cy.toFixed(1), w: +r.width.toFixed(1), h: +r.height.toFixed(1)});
+    return {...pt, x: cx, y: cy};
+  });
+}
+
+resolveTouchTargets();
 
 window.__HYPERFRAMES_SEEK__ = function(t) {
   progEl.style.width = (clamp(t / DURATION) * 100).toFixed(2) + '%';
@@ -511,6 +583,7 @@ window.__HYPERFRAMES_SEEK__ = function(t) {
   stepEl.textContent = res.stepLabel;
   tabsHost.innerHTML = res.tabs;
   vp.innerHTML = res.body;
+  touchLayer.innerHTML = renderTouch(t, RESOLVED_TOUCH_PTS);
   capBox.innerHTML = renderCaptions(t, WORDS);
 };
 

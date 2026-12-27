@@ -16,7 +16,7 @@ from pathlib import Path
 
 import websockets
 
-BASE_DIR = Path(__file__).resolve().parent.parent
+BASE_DIR = Path("/working_dir/c_c0433bea886374e9/POS-Syifa/video-demo")
 COMP_DIR = BASE_DIR / "compositions"
 AUDIO_DIR = BASE_DIR / "assets" / "audio"
 OUT_DIR = BASE_DIR / "output"
@@ -68,14 +68,7 @@ VIDEOS = [
 
 def start_chromium(port: int, user_data_dir: Path) -> subprocess.Popen:
     user_data_dir.mkdir(parents=True, exist_ok=True)
-    chrome_bin = (
-        shutil.which("chromium")
-        or shutil.which("chromium-browser")
-        or shutil.which("google-chrome")
-        or shutil.which("google-chrome-stable")
-    )
-    if not chrome_bin:
-        raise RuntimeError("Chromium / Google Chrome binary not found in PATH")
+    chrome_bin = shutil.which("chromium") or shutil.which("google-chrome")
     cmd = [
         chrome_bin,
         "--headless=new",
@@ -201,7 +194,7 @@ async def capture_previews_for_video(cfg: dict):
 
 async def render_mp4_for_video(cfg: dict, capture_fps: int, output_fps: int, sem: asyncio.Semaphore):
     async with sem:
-        Path(cfg["out"]).parent.mkdir(parents=True, exist_ok=True)
+        OUT_DIR.mkdir(parents=True, exist_ok=True)
         profile_dir = Path(f"/tmp/chrome_hf_v3_{cfg['key']}")
         proc = start_chromium(cfg["port"], profile_dir)
         ffmpeg_proc = None
@@ -214,12 +207,6 @@ async def render_mp4_for_video(cfg: dict, capture_fps: int, output_fps: int, sem
                 duration = await prepare_page(cdp, cfg["html"])
                 total_frames = int(round(duration * capture_fps))
 
-                audio_path = Path(cfg["audio"])
-                if audio_path.is_file() and audio_path.stat().st_size > 0:
-                    audio_input = ["-i", str(audio_path)]
-                else:
-                    audio_input = ["-f", "lavfi", "-t", f"{duration:.3f}", "-i", "anullsrc=channel_layout=stereo:sample_rate=48000"]
-
                 ffmpeg_cmd = [
                     "ffmpeg",
                     "-y",
@@ -227,7 +214,7 @@ async def render_mp4_for_video(cfg: dict, capture_fps: int, output_fps: int, sem
                     "-vcodec", "mjpeg",
                     "-r", str(capture_fps),
                     "-i", "-",
-                    *audio_input,
+                    "-i", str(cfg["audio"]),
                     "-map", "0:v:0",
                     "-map", "1:a:0",
                     "-c:v", "libx264",

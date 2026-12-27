@@ -24,9 +24,9 @@ EPISODES = {
         "title": "Ep 1: Buka Toko, Notifikasi Pagi, Pengaturan & Pengguna",
         "vo": "vo_v7_ep1.wav",
         "scenes": [
-            "Pagi di Toko Syifa dimulai lebih tenang. Jam tujuh tiga puluh, aplikasi otomatis kasih pengingat offline barang mana yang mendekati kedaluwarsa dan stok mana yang mulai menipis, bahkan sebelum toko buka.",
-            "Dari menu Pengaturan di tab Laporan, semua kontrol utama berkumpul rapi. Kasir aktif Syifa di HP satu utama langsung terkunci buat jejak transaksi, dan printer struk lima puluh delapan milimeter sudah tersambung lewat Bluetooth.",
-            "Kalau toko dijaga karyawan, tinggal buka Manajemen Pengguna. Akun pemilik punya akses penuh, sementara kasir shift sore otomatis dibatasi. Aksi sensitif seperti membatalkan nota atau mengubah harga wajib izin PIN pemilik, jadi pembukuan tetap aman.",
+            "Pagi di Toko Syifa dimulai lebih tenang. Jam tujuh tiga puluh, aplikasi otomatis memberi pengingat offline soal barang yang mendekati kedaluwarsa dan stok yang mulai menipis, bahkan sebelum toko buka.",
+            "Di pengaturan toko, kasir aktif Syifa pada HP satu utama langsung tercatat untuk setiap transaksi, dan printer struk lima puluh delapan milimeter sudah tersambung lewat Bluetooth.",
+            "Kalau toko dijaga karyawan, atur peran lewat Manajemen Pengguna. Pemilik punya akses penuh, sementara kasir shift sore dibatasi. Aksi sensitif seperti membatalkan nota atau mengubah harga wajib izin PIN pemilik, jadi pembukuan tetap aman.",
         ],
         "sfx_events": [
             (0, 0.08, "pop", 0.72),
@@ -42,10 +42,10 @@ EPISODES = {
         "title": "Ep 2: Produk, Label 58mm, Riwayat Harga & Belanja Stok",
         "vo": "vo_v7_ep2.wav",
         "scenes": [
-            "Sekarang kita cek inventaris di tab Toko, sub-tab Produk. Tampilannya bisa diganti grid atau daftar, dan barang yang mendekati kedaluwarsa langsung kelihatan. Tambah sayur baru seperti Kangkung lima belas ikat cukup isi harga dan tanggal kedaluwarsanya, langsung siap dijual.",
-            "Di Detail Produk, info margin dan mode curah tampil bersih, sementara tombol aksinya langsung terasa bisa diklik. Buat sayur atau curah tanpa barcode pabrik, tinggal cetak label harga dan barcode internal lima puluh delapan milimeter. Riwayat perubahan harga modal dan jual juga tercatat rapi.",
-            "Waktu belanja stok eceran seperti Minyak Goreng delapan belas liter, tinggal buka Tambah Stok. Pilih sumber Dana Pribadi sebagai bawaan supaya uang laci kasir tidak ikut terpotong, lalu stok langsung bertambah dari enam jadi dua puluh empat liter.",
-            "Kalau belanjanya dalam dus atau karung, cukup tekan tombol Satuan Beli. Masukkan dua dus Indomie dua ratus tiga puluh dua ribu, sistem langsung mengonversi otomatis jadi delapan puluh bungkus dengan harga modal dua ribu sembilan ratus per bungkus. Praktis tanpa hitung kalkulator lagi.",
+            "Di menu Produk, seluruh stok toko dan barang yang mendekati kedaluwarsa langsung terlihat jelas. Tambah sayur baru seperti Kangkung lima belas ikat cukup isi harga dan tanggal kedaluwarsanya, langsung siap dijual.",
+            "Masuk ke detail Bawang Merah, keuntungan per kilo dan aturan timbangan curahnya langsung terbaca. Untuk sayur atau barang curah tanpa barcode pabrik, tinggal cetak label harga dan barcode lima puluh delapan milimeter, sementara riwayat perubahan harga modal dan jual tetap tersimpan.",
+            "Saat belanja stok eceran seperti Minyak Goreng delapan belas liter, catat lewat Tambah Stok. Sumber Dana Pribadi terpilih otomatis agar uang laci kasir tidak terpotong, lalu stok bertambah dari enam jadi dua puluh empat liter.",
+            "Kalau belanja dalam dus atau karung, cukup pilih Satuan Beli. Masukkan dua dus Indomie dua ratus tiga puluh dua ribu, stok otomatis dikonversi jadi delapan puluh bungkus dengan harga modal dua ribu sembilan ratus per bungkus, tanpa perlu hitung kalkulator lagi.",
         ],
         "sfx_events": [
             (0, 0.12, "pop", 0.68),
@@ -67,11 +67,11 @@ EPISODES = {
         "title": "Ep 3: Kasir Cepat, Curah Desimal, Tahan Nota, Struk & PIN",
         "vo": "vo_v7_ep3.wav",
         "scenes": [
-            "Saat melayani pembeli, tombol Scan di bagian bawah langsung membuka kamera. Arahkan ke barcode Beras dan Minyak, bunyi bip, barang otomatis masuk keranjang dan totalnya langsung terhitung.",
-            "Untuk barang curah seperti Bawang Merah, ada tombol timbangan cepat seperempat, setengah, atau satu kilo. Kalau beratnya tanggung, cukup ketik angka desimal misalnya nol koma tiga lima kilo, harganya terhitung otomatis sesuai katalog tanpa merusak harga satuan.",
-            "Pembeli masih ambil barang tambahan? Klik Tahan Nota. Keranjangnya disimpan sementara tanpa memotong stok, jadi kasir bisa langsung melayani pembeli di belakangnya tanpa antrean macet.",
-            "Kalau ada tawar-menawar, potongan masuk rapi ke kolom Diskon tiga ribu, total jadi seratus lima ribu. Begitu dibayar, pratinjau struk lima puluh delapan milimeter langsung muncul untuk dicetak, atau tekan Kirim WA kalau pembeli mau struk digital.",
-            "Semua transaksi terekam di Riwayat lengkap dengan nama kasir dan perangkatnya. Dan kalau kasir mencoba membatalkan nota, sistem langsung meminta PIN pemilik dulu supaya tidak ada celah kecurangan.",
+            "Saat melayani pembeli, buka pemindai barcode langsung dari layar kasir. Arahkan ke kemasan Beras dan Minyak, bunyi bip, barang langsung masuk keranjang dan totalnya terhitung otomatis.",
+            "Untuk barang curah seperti Bawang Merah, tinggal pilih berat cepat seperempat, setengah, atau satu kilo. Kalau beratnya tanggung, cukup ketik angka desimal misalnya nol koma tiga lima kilo, harganya langsung mengikuti harga per kilo.",
+            "Pembeli masih ambil barang tambahan? Tahan notanya dulu. Keranjang tersimpan sementara tanpa memotong stok, jadi kasir bisa langsung melayani pembeli berikutnya tanpa antrean macet.",
+            "Kalau ada tawar-menawar, potongan masuk rapi ke kolom Diskon tiga ribu sehingga total jadi seratus lima ribu. Begitu dibayar, struk lima puluh delapan milimeter siap dicetak, atau langsung dikirim lewat WhatsApp jika pembeli ingin struk digital.",
+            "Semua transaksi tersimpan di Riwayat lengkap dengan nama kasir dan perangkatnya. Jika kasir mencoba membatalkan nota, aplikasi langsung meminta PIN pemilik lebih dulu agar pembukuan tetap terjaga.",
         ],
         "sfx_events": [
             (0, 0.25, "beep_scan", 0.80),
@@ -98,9 +98,9 @@ EPISODES = {
         "title": "Ep 4: Catat Basi, Stok Opname & Daftar Belanja WA",
         "vo": "vo_v7_ep4.wav",
         "scenes": [
-            "Sayur atau bumbu ada yang layu? Jangan dibiarkan jadi stok hantu. Catat lewat tombol Catat Basi, masukkan setengah kilo Bawang Merah. Stok langsung terpotong jadi empat koma lima kilo dan kerugian modal enam belas ribu otomatis tercatat di riwayat produk.",
-            "Untuk cek fisik berkala, buka Stok Opname langsung dari layar Produk. Masukkan berat timbangan asli Bawang Merah empat koma dua kilo. Selisih susut nol koma tiga kilo langsung dihitung dan masuk otomatis ke Log Audit.",
-            "Mau belanja ke pasar atau agen? Buka Daftar Belanja di layar yang sama. Sistem sudah menggabungkan stok yang menipis dan barang paling laku lengkap dengan perkiraan dananya. Tinggal centang lalu kirim daftarnya ke WhatsApp.",
+            "Ada sayur atau bumbu yang layu? Langsung catat di Catat Basi agar tidak jadi stok selisih. Masukkan setengah kilo Bawang Merah, stok otomatis terpotong jadi empat koma lima kilo dan kerugian modal enam belas ribu tercatat di riwayat produk.",
+            "Untuk pemeriksaan fisik berkala, buka Stok Opname. Masukkan hasil timbangan asli Bawang Merah empat koma dua kilo, selisih susut nol koma tiga kilo langsung dihitung dan masuk ke catatan audit.",
+            "Mau belanja ke pasar atau agen? Buka Daftar Belanja. Aplikasi sudah menggabungkan stok menipis dan barang paling laku lengkap dengan perkiraan dananya, tinggal centang lalu kirim daftarnya ke WhatsApp.",
         ],
         "sfx_events": [
             (0, 0.15, "whoosh", 0.68),
@@ -118,9 +118,9 @@ EPISODES = {
         "title": "Ep 5: Jasa Saldo Agen, Kelola Sumber & Transfer Internal",
         "vo": "vo_v7_ep5.wav",
         "scenes": [
-            "Untuk usaha top-up dan tarik tunai, pindah ke tab Saldo. Lewat tombol Kelola, pemilik bisa memantau semua rekening agen seperti DANA dan BRI, atau menambahkan rekening baru kapan saja.",
-            "Saat melayani top-up DANA lima puluh ribu plus admin dua ribu, aplikasi langsung menunjukkan dampaknya ke uang laci dan saldo DANA sebelum disimpan. Begitu juga saat tarik tunai, kas dan saldo selalu sinkron.",
-            "Nah, kalau saldo DANA mulai tipis dan harus diisi dari BRI, gunakan fitur Transfer Internal. Pindah lima ratus ribu dengan biaya bank dua ribu lima ratus, saldo kedua rekening langsung akurat, biaya bank tercatat, dan tidak salah hitung jadi omzet.",
+            "Untuk layanan top-up dan tarik tunai, pindah ke bagian Saldo. Pemilik bisa memantau semua rekening agen seperti DANA dan BRI, atau menambahkan rekening baru kapan saja.",
+            "Saat melayani top-up DANA lima puluh ribu plus biaya admin dua ribu, aplikasi langsung memperlihatkan perubahan uang laci dan saldo DANA sebelum disimpan. Begitu juga saat tarik tunai, kas dan saldo selalu sejalan.",
+            "Kalau saldo DANA mulai menipis dan perlu diisi dari BRI, catat lewat Transfer Internal. Pindah lima ratus ribu dengan biaya bank dua ribu lima ratus, saldo kedua rekening tetap akurat, biaya bank tercatat, dan tidak ikut terhitung sebagai omzet.",
         ],
         "sfx_events": [
             (0, 0.12, "whoosh", 0.68),
@@ -137,8 +137,8 @@ EPISODES = {
         "title": "Ep 6: Kasbon Hybrid, Filter Umur Piutang, Plafon & Cicil",
         "vo": "vo_v7_ep6.wav",
         "scenes": [
-            "Di tab Kasbon, semua kontrol piutang digabung dalam satu layar tanpa perlu buka sub-menu lagi. Cukup ketuk filter lebih dari empat belas hari, langsung terlihat piutang Bu Sari yang sudah enam belas hari dan hampir menyentuh batas plafon dua ratus ribu.",
-            "Ketuk namanya untuk melihat rincian gabungan belanja toko dan jasa saldo. Bisa langsung kirim pengingat sopan ke WhatsApp, lalu saat Bu Sari mencicil tunai delapan puluh lima ribu, sisa piutang langsung turun ke seratus ribu dan batas plafonnya kembali aman.",
+            "Semua catatan kasbon berkumpul dalam satu layar. Cukup saring piutang lebih dari empat belas hari, langsung terlihat tagihan Bu Sari yang sudah enam belas hari dan hampir menyentuh batas plafon dua ratus ribu.",
+            "Buka rinciannya untuk melihat gabungan belanja toko dan jasa saldo. Pengingat sopan bisa langsung dikirim lewat WhatsApp, dan saat Bu Sari mencicil tunai delapan puluh lima ribu, sisa piutangnya turun ke seratus ribu sehingga batas plafonnya kembali aman.",
         ],
         "sfx_events": [
             (0, 0.10, "whoosh", 0.68),
@@ -153,10 +153,10 @@ EPISODES = {
         "title": "Ep 7: Tutup Hari, Laporan, Audit, Kas Ops, Ekspor & Backup WA",
         "vo": "vo_v7_ep7.wav",
         "scenes": [
-            "Menjelang tutup toko, buka tab Laporan. Grafik omzet tujuh hari, rugi barang basi, dan laba bersih langsung terbaca jelas. Ketuk kartu Paling Laku atau Kurang Laku untuk melihat daftar lima produk teratas sebagai panduan belanja.",
-            "Di sub-tab Rekap, setiap transaksi jelas tercatat dari kasir dan HP mana. Sementara di sub-tab Audit, seluruh kejadian penting mulai dari ubah harga, stok opname, sampai auto-sync ke cloud tersimpan utuh.",
-            "Saat Tutup Kas, ada uang laci yang disetor ke pemilik dua ratus ribu dan beli plastik lima belas ribu? Catat lewat tombol Kas Operasional dan Setor Laci. Saldo sistem otomatis menyesuaikan jadi lima ratus lima puluh ribu, cocok dengan uang fisik tanpa selisih.",
-            "Terakhir, pembukuan bisa diekspor ke Excel atau PDF secara offline dan ringkasan tutup kas langsung dikirim ke WhatsApp pemilik. Tutup hari dengan Backup Terenkripsi yang bisa langsung dikirim ke WhatsApp juga. Data Toko Syifa aman, rapi, dan selalu siap untuk besok.",
+            "Menjelang tutup toko, buka Laporan. Grafik omzet tujuh hari, kerugian barang basi, dan laba bersih langsung terbaca jelas. Buka daftar Paling Laku atau Kurang Laku untuk melihat lima produk teratas sebagai acuan belanja berikutnya.",
+            "Di bagian Rekap, setiap transaksi tercatat lengkap dengan kasir dan perangkat penginputnya. Sementara di bagian Audit, seluruh kejadian penting mulai dari ubah harga, stok opname, sampai sinkronisasi otomatis ke cloud tersimpan utuh.",
+            "Saat Tutup Kas, ada uang laci yang disetor ke pemilik dua ratus ribu dan beli plastik lima belas ribu? Catat di Kas Operasional dan Setor Laci. Saldo kas otomatis menyesuaikan jadi lima ratus lima puluh ribu, cocok dengan uang fisik tanpa selisih.",
+            "Terakhir, pembukuan bisa diekspor ke Excel atau PDF secara offline dan ringkasan tutup kas langsung dikirim ke WhatsApp pemilik. Tutup hari dengan Backup Terenkripsi yang juga bisa langsung dikirim ke WhatsApp. Data Toko Syifa aman, rapi, dan siap untuk besok.",
         ],
         "sfx_events": [
             (0, 0.12, "whoosh", 0.68),

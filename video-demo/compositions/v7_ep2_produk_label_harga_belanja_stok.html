@@ -192,20 +192,22 @@ html, body {
 /* Tactile Touch Ring & Tap Ripple */
 .touch-cursor {
   position: absolute; z-index: 90; pointer-events: none;
-  width: 66px; height: 66px; margin-left: -33px; margin-top: -33px;
+  width: 78px; height: 78px; margin-left: -39px; margin-top: -39px;
   border-radius: 50%;
-  background: rgba(45, 212, 191, 0.28);
-  border: 4px solid #0F766E;
-  box-shadow: 0 0 0 6px rgba(255,255,255,0.65), 0 8px 20px rgba(15,23,42,0.28);
+  background: rgba(37, 99, 235, 0.34);
+  border: 5px solid #2563EB;
+  box-shadow: 0 0 0 6px #FFFFFF, 0 10px 26px rgba(15, 23, 42, 0.45);
   display: flex; align-items: center; justify-content: center;
 }
 .touch-dot {
-  width: 16px; height: 16px; border-radius: 50%; background: #0F766E;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: #1D4ED8; border: 3px solid #FFFFFF;
 }
 .touch-ripple {
   position: absolute; z-index: 89; pointer-events: none;
-  width: 72px; height: 72px; margin-left: -36px; margin-top: -36px;
-  border-radius: 50%; border: 5px solid #0F766E;
+  width: 84px; height: 84px; margin-left: -42px; margin-top: -42px;
+  border-radius: 50%; border: 6px solid #2563EB;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.85);
   opacity: 0;
 }
 
@@ -231,10 +233,11 @@ html, body {
   padding: 18px 28px; border-radius: 26px;
   background: rgba(15, 23, 42, 0.88);
   border: 2.5px solid rgba(45, 212, 191, 0.35);
-  display: flex; align-items: center; justify-content: center; text-align: center;
-  color: #F8FAFC; font-size: 30px; font-weight: 800; line-height: 1.38;
+  display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; text-align: center;
+  gap: 4px 10px; overflow: hidden;
+  color: #F8FAFC; font-size: 29px; font-weight: 800; line-height: 1.35;
 }
-.cap-word { display: inline-block; margin: 0 5px; color: #CBD5E1; }
+.cap-word { display: inline-block; color: #CBD5E1; }
 .cap-word.active { color: #2DD4BF; transform: scale(1.06); }
 .cap-word.past { color: #FFFFFF; }
 </style>
@@ -250,7 +253,8 @@ html, body {
     <div class="statusbar"><span>09:15</span><div class="notch"></div><span>5G 98%</span></div>
     <div id="tabsHost"></div>
     <div class="viewport" id="vp"></div>
-    <div class="intro-card" id="introCard">
+    <div id="touchLayer" style="position:absolute;inset:0;pointer-events:none;z-index:95;overflow:hidden;"></div>
+    <div class="intro-card" id="introCard" style="pointer-events:none;">
       <div class="intro-badge">EP 2 / 7 &middot; HYBRID 08+05</div>
       <div class="intro-title">Produk, Label 58mm, Riwayat Harga & Belanja Stok</div>
       <div class="intro-sub">Toko Syifa &middot; Offline-First POS &middot; 33 Layar Terpadu</div>
@@ -264,9 +268,9 @@ html, body {
   <div class="caption-box" id="capBox"></div>
 </div>
 <script>
-const DURATION = 71.47;
-const SCENES = [{"idx": 0, "start": 1.3, "end": 19.28, "text": "Sekarang kita cek inventaris di tab Toko, sub-tab Produk. Tampilannya bisa diganti grid atau daftar, dan barang yang mendekati kedaluwarsa langsung kelihatan. Tambah sayur baru seperti Kangkung lima belas ikat cukup isi harga dan tanggal kedaluwarsanya, langsung siap dijual."}, {"idx": 1, "start": 19.28, "end": 37.0, "text": "Di Detail Produk, info margin dan mode curah tampil bersih, sementara tombol aksinya langsung terasa bisa diklik. Buat sayur atau curah tanpa barcode pabrik, tinggal cetak label harga dan barcode internal lima puluh delapan milimeter. Riwayat perubahan harga modal dan jual juga tercatat rapi."}, {"idx": 2, "start": 37.0, "end": 52.21, "text": "Waktu belanja stok eceran seperti Minyak Goreng delapan belas liter, tinggal buka Tambah Stok. Pilih sumber Dana Pribadi sebagai bawaan supaya uang laci kasir tidak ikut terpotong, lalu stok langsung bertambah dari enam jadi dua puluh empat liter."}, {"idx": 3, "start": 52.21, "end": 69.27, "text": "Kalau belanjanya dalam dus atau karung, cukup tekan tombol Satuan Beli. Masukkan dua dus Indomie dua ratus tiga puluh dua ribu, sistem langsung mengonversi otomatis jadi delapan puluh bungkus dengan harga modal dua ribu sembilan ratus per bungkus. Praktis tanpa hitung kalkulator lagi."}];
-const WORDS = [{"w": "Sekarang", "s": 1.3, "e": 1.907}, {"w": "kita", "s": 1.907, "e": 2.21}, {"w": "cek", "s": 2.21, "e": 2.438}, {"w": "inventaris", "s": 2.438, "e": 3.197}, {"w": "di", "s": 3.197, "e": 3.348}, {"w": "tab", "s": 3.348, "e": 3.576}, {"w": "Toko,", "s": 3.576, "e": 3.955}, {"w": "sub-tab", "s": 3.955, "e": 4.486}, {"w": "Produk.", "s": 4.486, "e": 5.017}, {"w": "Tampilannya", "s": 5.017, "e": 5.852}, {"w": "bisa", "s": 5.852, "e": 6.155}, {"w": "diganti", "s": 6.155, "e": 6.686}, {"w": "grid", "s": 6.686, "e": 6.99}, {"w": "atau", "s": 6.99, "e": 7.293}, {"w": "daftar,", "s": 7.293, "e": 7.824}, {"w": "dan", "s": 7.824, "e": 8.052}, {"w": "barang", "s": 8.052, "e": 8.507}, {"w": "yang", "s": 8.507, "e": 8.811}, {"w": "mendekati", "s": 8.811, "e": 9.493}, {"w": "kedaluwarsa", "s": 9.493, "e": 10.328}, {"w": "langsung", "s": 10.328, "e": 10.935}, {"w": "kelihatan.", "s": 10.935, "e": 11.694}, {"w": "Tambah", "s": 11.694, "e": 12.149}, {"w": "sayur", "s": 12.149, "e": 12.528}, {"w": "baru", "s": 12.528, "e": 12.831}, {"w": "seperti", "s": 12.831, "e": 13.363}, {"w": "Kangkung", "s": 13.363, "e": 13.969}, {"w": "lima", "s": 13.969, "e": 14.273}, {"w": "belas", "s": 14.273, "e": 14.652}, {"w": "ikat", "s": 14.652, "e": 14.956}, {"w": "cukup", "s": 14.956, "e": 15.335}, {"w": "isi", "s": 15.335, "e": 15.563}, {"w": "harga", "s": 15.563, "e": 15.942}, {"w": "dan", "s": 15.942, "e": 16.17}, {"w": "tanggal", "s": 16.17, "e": 16.701}, {"w": "kedaluwarsanya,", "s": 16.701, "e": 17.839}, {"w": "langsung", "s": 17.839, "e": 18.445}, {"w": "siap", "s": 18.445, "e": 18.749}, {"w": "dijual.", "s": 18.749, "e": 19.28}, {"w": "Di", "s": 19.28, "e": 19.422}, {"w": "Detail", "s": 19.422, "e": 19.847}, {"w": "Produk,", "s": 19.847, "e": 20.343}, {"w": "info", "s": 20.343, "e": 20.627}, {"w": "margin", "s": 20.627, "e": 21.052}, {"w": "dan", "s": 21.052, "e": 21.265}, {"w": "mode", "s": 21.265, "e": 21.548}, {"w": "curah", "s": 21.548, "e": 21.903}, {"w": "tampil", "s": 21.903, "e": 22.328}, {"w": "bersih,", "s": 22.328, "e": 22.824}, {"w": "sementara", "s": 22.824, "e": 23.462}, {"w": "tombol", "s": 23.462, "e": 23.887}, {"w": "aksinya", "s": 23.887, "e": 24.383}, {"w": "langsung", "s": 24.383, "e": 24.95}, {"w": "terasa", "s": 24.95, "e": 25.376}, {"w": "bisa", "s": 25.376, "e": 25.659}, {"w": "diklik.", "s": 25.659, "e": 26.155}, {"w": "Buat", "s": 26.155, "e": 26.439}, {"w": "sayur", "s": 26.439, "e": 26.793}, {"w": "atau", "s": 26.793, "e": 27.077}, {"w": "curah", "s": 27.077, "e": 27.431}, {"w": "tanpa", "s": 27.431, "e": 27.786}, {"w": "barcode", "s": 27.786, "e": 28.282}, {"w": "pabrik,", "s": 28.282, "e": 28.778}, {"w": "tinggal", "s": 28.778, "e": 29.274}, {"w": "cetak", "s": 29.274, "e": 29.628}, {"w": "label", "s": 29.628, "e": 29.983}, {"w": "harga", "s": 29.983, "e": 30.337}, {"w": "dan", "s": 30.337, "e": 30.55}, {"w": "barcode", "s": 30.55, "e": 31.046}, {"w": "internal", "s": 31.046, "e": 31.613}, {"w": "lima", "s": 31.613, "e": 31.897}, {"w": "puluh", "s": 31.897, "e": 32.251}, {"w": "delapan", "s": 32.251, "e": 32.747}, {"w": "milimeter.", "s": 32.747, "e": 33.456}, {"w": "Riwayat", "s": 33.456, "e": 33.952}, {"w": "perubahan", "s": 33.952, "e": 34.59}, {"w": "harga", "s": 34.59, "e": 34.944}, {"w": "modal", "s": 34.944, "e": 35.299}, {"w": "dan", "s": 35.299, "e": 35.512}, {"w": "jual", "s": 35.512, "e": 35.795}, {"w": "juga", "s": 35.795, "e": 36.079}, {"w": "tercatat", "s": 36.079, "e": 36.646}, {"w": "rapi.", "s": 36.646, "e": 37.0}, {"w": "Waktu", "s": 37.0, "e": 37.362}, {"w": "belanja", "s": 37.362, "e": 37.869}, {"w": "stok", "s": 37.869, "e": 38.159}, {"w": "eceran", "s": 38.159, "e": 38.593}, {"w": "seperti", "s": 38.593, "e": 39.1}, {"w": "Minyak", "s": 39.1, "e": 39.535}, {"w": "Goreng", "s": 39.535, "e": 39.97}, {"w": "delapan", "s": 39.97, "e": 40.477}, {"w": "belas", "s": 40.477, "e": 40.839}, {"w": "liter,", "s": 40.839, "e": 41.273}, {"w": "tinggal", "s": 41.273, "e": 41.78}, {"w": "buka", "s": 41.78, "e": 42.07}, {"w": "Tambah", "s": 42.07, "e": 42.505}, {"w": "Stok.", "s": 42.505, "e": 42.867}, {"w": "Pilih", "s": 42.867, "e": 43.229}, {"w": "sumber", "s": 43.229, "e": 43.663}, {"w": "Dana", "s": 43.663, "e": 43.953}, {"w": "Pribadi", "s": 43.953, "e": 44.46}, {"w": "sebagai", "s": 44.46, "e": 44.967}, {"w": "bawaan", "s": 44.967, "e": 45.402}, {"w": "supaya", "s": 45.402, "e": 45.836}, {"w": "uang", "s": 45.836, "e": 46.126}, {"w": "laci", "s": 46.126, "e": 46.416}, {"w": "kasir", "s": 46.416, "e": 46.778}, {"w": "tidak", "s": 46.778, "e": 47.14}, {"w": "ikut", "s": 47.14, "e": 47.43}, {"w": "terpotong,", "s": 47.43, "e": 48.154}, {"w": "lalu", "s": 48.154, "e": 48.444}, {"w": "stok", "s": 48.444, "e": 48.733}, {"w": "langsung", "s": 48.733, "e": 49.313}, {"w": "bertambah", "s": 49.313, "e": 49.965}, {"w": "dari", "s": 49.965, "e": 50.254}, {"w": "enam", "s": 50.254, "e": 50.544}, {"w": "jadi", "s": 50.544, "e": 50.834}, {"w": "dua", "s": 50.834, "e": 51.051}, {"w": "puluh", "s": 51.051, "e": 51.413}, {"w": "empat", "s": 51.413, "e": 51.775}, {"w": "liter.", "s": 51.775, "e": 52.21}, {"w": "Kalau", "s": 52.21, "e": 52.561}, {"w": "belanjanya", "s": 52.561, "e": 53.263}, {"w": "dalam", "s": 53.263, "e": 53.614}, {"w": "dus", "s": 53.614, "e": 53.825}, {"w": "atau", "s": 53.825, "e": 54.106}, {"w": "karung,", "s": 54.106, "e": 54.597}, {"w": "cukup", "s": 54.597, "e": 54.948}, {"w": "tekan", "s": 54.948, "e": 55.299}, {"w": "tombol", "s": 55.299, "e": 55.72}, {"w": "Satuan", "s": 55.72, "e": 56.142}, {"w": "Beli.", "s": 56.142, "e": 56.493}, {"w": "Masukkan", "s": 56.493, "e": 57.054}, {"w": "dua", "s": 57.054, "e": 57.265}, {"w": "dus", "s": 57.265, "e": 57.475}, {"w": "Indomie", "s": 57.475, "e": 57.967}, {"w": "dua", "s": 57.967, "e": 58.177}, {"w": "ratus", "s": 58.177, "e": 58.529}, {"w": "tiga", "s": 58.529, "e": 58.809}, {"w": "puluh", "s": 58.809, "e": 59.16}, {"w": "dua", "s": 59.16, "e": 59.371}, {"w": "ribu,", "s": 59.371, "e": 59.722}, {"w": "sistem", "s": 59.722, "e": 60.143}, {"w": "langsung", "s": 60.143, "e": 60.705}, {"w": "mengonversi", "s": 60.705, "e": 61.477}, {"w": "otomatis", "s": 61.477, "e": 62.039}, {"w": "jadi", "s": 62.039, "e": 62.32}, {"w": "delapan", "s": 62.32, "e": 62.811}, {"w": "puluh", "s": 62.811, "e": 63.162}, {"w": "bungkus", "s": 63.162, "e": 63.654}, {"w": "dengan", "s": 63.654, "e": 64.075}, {"w": "harga", "s": 64.075, "e": 64.426}, {"w": "modal", "s": 64.426, "e": 64.777}, {"w": "dua", "s": 64.777, "e": 64.987}, {"w": "ribu", "s": 64.987, "e": 65.268}, {"w": "sembilan", "s": 65.268, "e": 65.83}, {"w": "ratus", "s": 65.83, "e": 66.181}, {"w": "per", "s": 66.181, "e": 66.392}, {"w": "bungkus.", "s": 66.392, "e": 66.953}, {"w": "Praktis", "s": 66.953, "e": 67.445}, {"w": "tanpa", "s": 67.445, "e": 67.796}, {"w": "hitung", "s": 67.796, "e": 68.217}, {"w": "kalkulator", "s": 68.217, "e": 68.919}, {"w": "lagi.", "s": 68.919, "e": 69.27}];
+const DURATION = 65.91;
+const SCENES = [{"idx": 0, "start": 1.3, "end": 15.38, "text": "Di menu Produk, seluruh stok toko dan barang yang mendekati kedaluwarsa langsung terlihat jelas. Tambah sayur baru seperti Kangkung lima belas ikat cukup isi harga dan tanggal kedaluwarsanya, langsung siap dijual."}, {"idx": 1, "start": 15.38, "end": 33.41, "text": "Masuk ke detail Bawang Merah, keuntungan per kilo dan aturan timbangan curahnya langsung terbaca. Untuk sayur atau barang curah tanpa barcode pabrik, tinggal cetak label harga dan barcode lima puluh delapan milimeter, sementara riwayat perubahan harga modal dan jual tetap tersimpan."}, {"idx": 2, "start": 33.41, "end": 48.19, "text": "Saat belanja stok eceran seperti Minyak Goreng delapan belas liter, catat lewat Tambah Stok. Sumber Dana Pribadi terpilih otomatis agar uang laci kasir tidak terpotong, lalu stok bertambah dari enam jadi dua puluh empat liter."}, {"idx": 3, "start": 48.19, "end": 63.71, "text": "Kalau belanja dalam dus atau karung, cukup pilih Satuan Beli. Masukkan dua dus Indomie dua ratus tiga puluh dua ribu, stok otomatis dikonversi jadi delapan puluh bungkus dengan harga modal dua ribu sembilan ratus per bungkus, tanpa perlu hitung kalkulator lagi."}];
+const WORDS = [{"w": "Di", "s": 1.3, "e": 1.454}, {"w": "menu", "s": 1.454, "e": 1.762}, {"w": "Produk,", "s": 1.762, "e": 2.3}, {"w": "seluruh", "s": 2.3, "e": 2.839}, {"w": "stok", "s": 2.839, "e": 3.147}, {"w": "toko", "s": 3.147, "e": 3.454}, {"w": "dan", "s": 3.454, "e": 3.685}, {"w": "barang", "s": 3.685, "e": 4.147}, {"w": "yang", "s": 4.147, "e": 4.455}, {"w": "mendekati", "s": 4.455, "e": 5.147}, {"w": "kedaluwarsa", "s": 5.147, "e": 5.993}, {"w": "langsung", "s": 5.993, "e": 6.609}, {"w": "terlihat", "s": 6.609, "e": 7.224}, {"w": "jelas.", "s": 7.224, "e": 7.686}, {"w": "Tambah", "s": 7.686, "e": 8.148}, {"w": "sayur", "s": 8.148, "e": 8.532}, {"w": "baru", "s": 8.532, "e": 8.84}, {"w": "seperti", "s": 8.84, "e": 9.379}, {"w": "Kangkung", "s": 9.379, "e": 9.994}, {"w": "lima", "s": 9.994, "e": 10.302}, {"w": "belas", "s": 10.302, "e": 10.687}, {"w": "ikat", "s": 10.687, "e": 10.994}, {"w": "cukup", "s": 10.994, "e": 11.379}, {"w": "isi", "s": 11.379, "e": 11.61}, {"w": "harga", "s": 11.61, "e": 11.995}, {"w": "dan", "s": 11.995, "e": 12.225}, {"w": "tanggal", "s": 12.225, "e": 12.764}, {"w": "kedaluwarsanya,", "s": 12.764, "e": 13.918}, {"w": "langsung", "s": 13.918, "e": 14.534}, {"w": "siap", "s": 14.534, "e": 14.841}, {"w": "dijual.", "s": 14.841, "e": 15.38}, {"w": "Masuk", "s": 15.38, "e": 15.751}, {"w": "ke", "s": 15.751, "e": 15.899}, {"w": "detail", "s": 15.899, "e": 16.345}, {"w": "Bawang", "s": 16.345, "e": 16.79}, {"w": "Merah,", "s": 16.79, "e": 17.235}, {"w": "keuntungan", "s": 17.235, "e": 17.977}, {"w": "per", "s": 17.977, "e": 18.2}, {"w": "kilo", "s": 18.2, "e": 18.496}, {"w": "dan", "s": 18.496, "e": 18.719}, {"w": "aturan", "s": 18.719, "e": 19.164}, {"w": "timbangan", "s": 19.164, "e": 19.832}, {"w": "curahnya", "s": 19.832, "e": 20.425}, {"w": "langsung", "s": 20.425, "e": 21.019}, {"w": "terbaca.", "s": 21.019, "e": 21.613}, {"w": "Untuk", "s": 21.613, "e": 21.984}, {"w": "sayur", "s": 21.984, "e": 22.355}, {"w": "atau", "s": 22.355, "e": 22.651}, {"w": "barang", "s": 22.651, "e": 23.097}, {"w": "curah", "s": 23.097, "e": 23.468}, {"w": "tanpa", "s": 23.468, "e": 23.839}, {"w": "barcode", "s": 23.839, "e": 24.358}, {"w": "pabrik,", "s": 24.358, "e": 24.877}, {"w": "tinggal", "s": 24.877, "e": 25.397}, {"w": "cetak", "s": 25.397, "e": 25.768}, {"w": "label", "s": 25.768, "e": 26.139}, {"w": "harga", "s": 26.139, "e": 26.51}, {"w": "dan", "s": 26.51, "e": 26.732}, {"w": "barcode", "s": 26.732, "e": 27.252}, {"w": "lima", "s": 27.252, "e": 27.548}, {"w": "puluh", "s": 27.548, "e": 27.919}, {"w": "delapan", "s": 27.919, "e": 28.439}, {"w": "milimeter,", "s": 28.439, "e": 29.181}, {"w": "sementara", "s": 29.181, "e": 29.849}, {"w": "riwayat", "s": 29.849, "e": 30.368}, {"w": "perubahan", "s": 30.368, "e": 31.036}, {"w": "harga", "s": 31.036, "e": 31.407}, {"w": "modal", "s": 31.407, "e": 31.778}, {"w": "dan", "s": 31.778, "e": 32.0}, {"w": "jual", "s": 32.0, "e": 32.297}, {"w": "tetap", "s": 32.297, "e": 32.668}, {"w": "tersimpan.", "s": 32.668, "e": 33.41}, {"w": "Saat", "s": 33.41, "e": 33.718}, {"w": "belanja", "s": 33.718, "e": 34.257}, {"w": "stok", "s": 34.257, "e": 34.565}, {"w": "eceran", "s": 34.565, "e": 35.027}, {"w": "seperti", "s": 35.027, "e": 35.565}, {"w": "Minyak", "s": 35.565, "e": 36.027}, {"w": "Goreng", "s": 36.027, "e": 36.489}, {"w": "delapan", "s": 36.489, "e": 37.028}, {"w": "belas", "s": 37.028, "e": 37.413}, {"w": "liter,", "s": 37.413, "e": 37.875}, {"w": "catat", "s": 37.875, "e": 38.26}, {"w": "lewat", "s": 38.26, "e": 38.645}, {"w": "Tambah", "s": 38.645, "e": 39.106}, {"w": "Stok.", "s": 39.106, "e": 39.491}, {"w": "Sumber", "s": 39.491, "e": 39.953}, {"w": "Dana", "s": 39.953, "e": 40.261}, {"w": "Pribadi", "s": 40.261, "e": 40.8}, {"w": "terpilih", "s": 40.8, "e": 41.416}, {"w": "otomatis", "s": 41.416, "e": 42.032}, {"w": "agar", "s": 42.032, "e": 42.34}, {"w": "uang", "s": 42.34, "e": 42.647}, {"w": "laci", "s": 42.647, "e": 42.955}, {"w": "kasir", "s": 42.955, "e": 43.34}, {"w": "tidak", "s": 43.34, "e": 43.725}, {"w": "terpotong,", "s": 43.725, "e": 44.495}, {"w": "lalu", "s": 44.495, "e": 44.803}, {"w": "stok", "s": 44.803, "e": 45.111}, {"w": "bertambah", "s": 45.111, "e": 45.804}, {"w": "dari", "s": 45.804, "e": 46.112}, {"w": "enam", "s": 46.112, "e": 46.419}, {"w": "jadi", "s": 46.419, "e": 46.727}, {"w": "dua", "s": 46.727, "e": 46.958}, {"w": "puluh", "s": 46.958, "e": 47.343}, {"w": "empat", "s": 47.343, "e": 47.728}, {"w": "liter.", "s": 47.728, "e": 48.19}, {"w": "Kalau", "s": 48.19, "e": 48.541}, {"w": "belanja", "s": 48.541, "e": 49.033}, {"w": "dalam", "s": 49.033, "e": 49.384}, {"w": "dus", "s": 49.384, "e": 49.595}, {"w": "atau", "s": 49.595, "e": 49.875}, {"w": "karung,", "s": 49.875, "e": 50.367}, {"w": "cukup", "s": 50.367, "e": 50.718}, {"w": "pilih", "s": 50.718, "e": 51.069}, {"w": "Satuan", "s": 51.069, "e": 51.491}, {"w": "Beli.", "s": 51.491, "e": 51.842}, {"w": "Masukkan", "s": 51.842, "e": 52.404}, {"w": "dua", "s": 52.404, "e": 52.614}, {"w": "dus", "s": 52.614, "e": 52.825}, {"w": "Indomie", "s": 52.825, "e": 53.317}, {"w": "dua", "s": 53.317, "e": 53.527}, {"w": "ratus", "s": 53.527, "e": 53.878}, {"w": "tiga", "s": 53.878, "e": 54.159}, {"w": "puluh", "s": 54.159, "e": 54.51}, {"w": "dua", "s": 54.51, "e": 54.721}, {"w": "ribu,", "s": 54.721, "e": 55.072}, {"w": "stok", "s": 55.072, "e": 55.353}, {"w": "otomatis", "s": 55.353, "e": 55.915}, {"w": "dikonversi", "s": 55.915, "e": 56.617}, {"w": "jadi", "s": 56.617, "e": 56.898}, {"w": "delapan", "s": 56.898, "e": 57.39}, {"w": "puluh", "s": 57.39, "e": 57.741}, {"w": "bungkus", "s": 57.741, "e": 58.232}, {"w": "dengan", "s": 58.232, "e": 58.654}, {"w": "harga", "s": 58.654, "e": 59.005}, {"w": "modal", "s": 59.005, "e": 59.356}, {"w": "dua", "s": 59.356, "e": 59.567}, {"w": "ribu", "s": 59.567, "e": 59.848}, {"w": "sembilan", "s": 59.848, "e": 60.409}, {"w": "ratus", "s": 60.409, "e": 60.76}, {"w": "per", "s": 60.76, "e": 60.971}, {"w": "bungkus,", "s": 60.971, "e": 61.533}, {"w": "tanpa", "s": 61.533, "e": 61.884}, {"w": "perlu", "s": 61.884, "e": 62.235}, {"w": "hitung", "s": 62.235, "e": 62.657}, {"w": "kalkulator", "s": 62.657, "e": 63.359}, {"w": "lagi.", "s": 63.359, "e": 63.71}];
 window.__HYPERFRAMES_DURATION__ = DURATION;
 
 const IC = {
@@ -354,43 +358,80 @@ function renderTokoSub(active) {
 }
 
 function renderTouch(t, pts) {
-  // pts: [{t, x, y, tap}]
+  // Blue cursor: hidden while idle/stationary, fades in right before next tap & while gliding between nearby taps
   if (!pts || !pts.length) return '';
-  if (t < pts[0].t - 0.5 || t > pts[pts.length-1].t + 1.1) return '';
-  let x = pts[0].x, y = pts[0].y, tapAge = 99;
+  const PRE = 0.85, POST = 0.65, GLIDE_MAX = 2.6;
+  let x = 0, y = 0, op = 0, tapAge = 99, active = false;
+
   for (let i = 0; i < pts.length; i++) {
-    if (pts[i].tap && t >= pts[i].t && t - pts[i].t < tapAge) tapAge = t - pts[i].t;
-    if (i < pts.length - 1 && t >= pts[i].t && t <= pts[i+1].t) {
-      const dur = pts[i+1].t - pts[i].t;
-      const moveStart = Math.max(pts[i].t + 0.25, pts[i+1].t - 0.55);
-      const u = easeInOut(invLerp(t, moveStart, pts[i+1].t));
-      x = pts[i].x + (pts[i+1].x - pts[i].x) * u;
-      y = pts[i].y + (pts[i+1].y - pts[i].y) * u;
+    const cur = pts[i];
+    const prev = i > 0 ? pts[i - 1] : null;
+    const next = i < pts.length - 1 ? pts[i + 1] : null;
+    const glideFromPrev = prev && (cur.t - prev.t <= GLIDE_MAX);
+    const glideToNext = next && (next.t - cur.t <= GLIDE_MAX);
+
+    if (glideToNext && t >= cur.t && t <= next.t) {
+      const moveStart = Math.max(cur.t + 0.35, next.t - 0.85);
+      const u = easeInOut(invLerp(t, moveStart, next.t));
+      x = cur.x + (next.x - cur.x) * u;
+      y = cur.y + (next.y - cur.y) * u;
+      op = 1;
+      if (cur.tap && t >= cur.t) tapAge = Math.min(tapAge, t - cur.t);
+      if (next.tap && t >= next.t) tapAge = Math.min(tapAge, t - next.t);
+      active = true;
       break;
-    } else if (t > pts[pts.length-1].t) {
-      x = pts[pts.length-1].x; y = pts[pts.length-1].y;
+    }
+
+    const winStart = glideFromPrev ? cur.t : cur.t - PRE;
+    const winEnd = glideToNext ? cur.t : cur.t + POST;
+    if (t >= winStart && t <= winEnd) {
+      if (t < cur.t) {
+        const u = easeOut(invLerp(t, cur.t - PRE, cur.t));
+        // Approach glide from previous position direction (or bottom-right for first tap)
+        let dx = 64, dy = 88;
+        if (prev) {
+          const vx = prev.x - cur.x, vy = prev.y - cur.y;
+          const len = Math.hypot(vx, vy) || 1;
+          dx = (vx / len) * Math.min(115, len);
+          dy = (vy / len) * Math.min(115, len);
+        }
+        x = cur.x + dx * (1 - u);
+        y = cur.y + dy * (1 - u);
+        op = easeOut(invLerp(t, cur.t - PRE, cur.t - PRE + 0.24));
+      } else {
+        x = cur.x;
+        y = cur.y;
+        op = 1 - easeInOut(invLerp(t, cur.t + 0.36, cur.t + POST));
+        if (cur.tap) tapAge = Math.min(tapAge, t - cur.t);
+      }
+      active = true;
+      break;
     }
   }
-  const tapScale = tapAge < 0.22 ? (1 - 0.22 * Math.sin((tapAge / 0.22) * Math.PI)) : 1;
+  if (!active || op <= 0.01) return '';
+  const tapScale = tapAge < 0.24 ? (1 - 0.25 * Math.sin((tapAge / 0.24) * Math.PI)) : 1;
   let ripple = '';
-  if (tapAge < 0.45) {
-    const ru = tapAge / 0.45;
-    ripple = `<div class="touch-ripple" style="left:${x}px;top:${y}px;transform:scale(${(0.5 + 1.6*easeOut(ru)).toFixed(2)});opacity:${(0.85*(1-ru)).toFixed(2)};"></div>`;
+  if (tapAge < 0.50) {
+    const ru = tapAge / 0.50;
+    ripple = `<div class="touch-ripple" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;transform:scale(${(0.55 + 1.75*easeOut(ru)).toFixed(2)});opacity:${(0.92*(1-ru)).toFixed(2)};"></div>`;
   }
-  return ripple + `<div class="touch-cursor" style="left:${x}px;top:${y}px;transform:scale(${tapScale.toFixed(3)});"><div class="touch-dot"></div></div>`;
+  return ripple + `<div class="touch-cursor" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;opacity:${clamp(op).toFixed(3)};transform:scale(${tapScale.toFixed(3)});"><div class="touch-dot"></div></div>`;
 }
 
 function renderCaptions(t, words) {
   if (!words || !words.length) return '';
   let activeIdx = -1;
   for (let i = 0; i < words.length; i++) {
-    if (t >= words[i].start && t <= words[i].end + 0.15) activeIdx = i;
+    const ws = words[i].s ?? words[i].start;
+    const we = words[i].e ?? words[i].end;
+    if (t >= ws && t <= we + 0.65) activeIdx = i;
   }
+  const firstS = words[0].s ?? words[0].start;
   if (activeIdx === -1) {
-    if (t < words[0].start) return `<span style="color:#94A3B8;font-size:26px;">POS-Syifa &middot; Hybrid 08+05</span>`;
+    if (t < firstS) return `<span style="color:#94A3B8;font-size:26px;">POS-Syifa &middot; Hybrid 08+05</span>`;
     return `<span style="color:#2DD4BF;font-size:26px;">Toko Syifa &middot; Offline-First POS</span>`;
   }
-  const winSize = 11;
+  const winSize = 9;
   const page = Math.floor(activeIdx / winSize);
   const slice = words.slice(page * winSize, (page + 1) * winSize);
   return slice.map((w, idx) => {
@@ -436,7 +477,7 @@ function renderFrame(t, S) {
   const layer09 = `
     <div class="layer" style="transform:scale(${(1-0.05*pushDetail).toFixed(3)});">
       <div class="scroll-area">
-        <div class="between">${renderTokoSub('produk')}<span class="pill" style="background:${isList?'var(--teal)':'#fff'};color:${isList?'#fff':'var(--ink)'};">${isList?'List':'Grid'}</span></div>
+        <div class="between">${renderTokoSub('produk')}<span data-tap="ep2-toggle" class="pill" style="background:${isList?'var(--teal)':'#fff'};color:${isList?'#fff':'var(--ink)'};">${isList?'List':'Grid'}</span></div>
         <div class="row g12">
           <div class="btn-act sky" style="flex:1;background:var(--sky-soft);">Stok Opname &rsaquo;</div>
           <div class="btn-act amber" style="flex:1;background:var(--amber-soft);">Daftar Belanja (3) &rsaquo;</div>
@@ -448,7 +489,7 @@ function renderFrame(t, S) {
         </div>
         <div style="display:grid;grid-template-columns:${isList?'1fr':'1fr 1fr'};gap:12px;">
           ${items.map((it, idx) => `
-            <div class="card" style="${idx===3?popStyle(t, s0.end-2.2):''}">
+            <div ${idx===1?'data-tap="ep2-bawang"':''} class="card" style="${idx===3?popStyle(t, s0.end-2.2):''}">
               <span class="info-tag" style="background:${it.bg};color:${it.fg};">${it.tag}</span>
               <div class="h3" style="margin-top:8px;">${it.n}</div>
               <div class="h3 teal num">${it.p}</div>
@@ -459,7 +500,7 @@ function renderFrame(t, S) {
       </div>
       <div class="thumb-dock">
         <div class="btn-solid" style="background:var(--danger);">${IC.trash} Basi</div>
-        <div class="btn-solid" style="flex:1;background:var(--teal);${pressStyle(t, s0.start+7.0)}">+ Tambah Produk Baru</div>
+        <div data-tap="ep2-add" class="btn-solid" style="flex:1;background:var(--teal);${pressStyle(t, s0.start+7.0)}">+ Tambah Produk Baru</div>
       </div>
     </div>`;
 
@@ -477,7 +518,7 @@ function renderFrame(t, S) {
           <div class="between"><span class="h3 sky">Stok Awal &amp; Kedaluwarsa</span><span class="info-tag sky" style="background:#fff;">+15 ikat</span></div>
           <div class="muted" style="margin-top:6px;">Tanggal Kedaluwarsa: <strong>29 Des 2026</strong></div>
         </div>
-        <div class="btn-solid" style="background:var(--teal);width:100%;">Simpan Produk &amp; Stok Awal</div>
+        <div data-tap="ep2-save-prod" class="btn-solid" style="background:var(--teal);width:100%;${pressStyle(t, s0.end-2.3)}">Simpan Produk &amp; Stok Awal</div>
       </div>
     </div>` : '';
 
@@ -495,8 +536,8 @@ function renderFrame(t, S) {
             <span class="info-tag">Curah: Preset + Desimal</span>
           </div>
           <div class="row g12" style="margin-top:16px;">
-            <div class="btn-act sky" style="flex:1;background:var(--sky-soft);${pressStyle(t, s1.start+11.6)}">Riwayat Harga &rsaquo;</div>
-            <div class="btn-act" style="flex:1;${pressStyle(t, s1.start+5.0)}">${IC.printer} Cetak Label 58mm</div>
+            <div data-tap="ep2-harga" class="btn-act sky" style="flex:1;background:var(--sky-soft);${pressStyle(t, s1.start+11.6)}">Riwayat Harga &rsaquo;</div>
+            <div data-tap="ep2-label" class="btn-act" style="flex:1;${pressStyle(t, s1.start+5.0)}">${IC.printer} Cetak Label 58mm</div>
           </div>
         </div>
         <div class="card">
@@ -528,7 +569,7 @@ function renderFrame(t, S) {
           <div style="margin:10px auto;height:52px;width:82%;background:repeating-linear-gradient(90deg,#0F172A 0 4px,#fff 4px 8px,#0F172A 8px 14px,#fff 14px 18px);"></div>
           <div class="muted num">2001045000018 &middot; TOKO SYIFA</div>
         </div>
-        <div class="btn-solid" style="background:var(--teal);width:100%;">${IC.printer} Cetak 5 Label (58mm)</div>
+        <div data-tap="ep2-print-label" class="btn-solid" style="background:var(--teal);width:100%;${pressStyle(t, s1.start+10.6)}">${IC.printer} Cetak 5 Label (58mm)</div>
       </div>
     </div>` : '';
 
@@ -557,7 +598,7 @@ function renderFrame(t, S) {
         <div class="inp between"><span class="h3">Minyak Goreng 1L</span><span class="h3 teal num">Stok: ${minyakQty} L</span></div>
         <div class="row g12">
           <span class="pill" style="background:var(--teal);color:#fff;flex:1;justify-content:center;">Satuan Eceran (L)</span>
-          <div class="btn-act sky" style="flex:1;background:var(--sky-soft);${pressStyle(t, s3.start-0.3)}">Satuan Beli (Dus) &rsaquo;</div>
+          <div data-tap="ep2-dus" class="btn-act sky" style="flex:1;background:var(--sky-soft);${pressStyle(t, s3.start-0.3)}">Satuan Beli (Dus) &rsaquo;</div>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
           <div class="inp"><div class="lbl">Qty Masuk</div><div class="h2 teal num">+18 Liter</div></div>
@@ -571,7 +612,7 @@ function renderFrame(t, S) {
           </div>
           <div class="muted" style="margin-top:8px;color:var(--sky);">Kas laci tidak terpotong &middot; Tutup Kas tetap cocok</div>
         </div>
-        <div class="btn-solid" style="background:var(--teal);width:100%;">Simpan Stok Masuk (6 L &rarr; ${minyakQty} L)</div>
+        <div data-tap="ep2-save-stok" class="btn-solid" style="background:var(--teal);width:100%;${pressStyle(t, s2.start+9.2)}">Simpan Stok Masuk (6 L &rarr; ${minyakQty} L)</div>
       </div>
     </div>` : '';
 
@@ -593,30 +634,65 @@ function renderFrame(t, S) {
           <div class="between"><span class="h3 sky">Konversi Otomatis</span><span class="big sky num">+${Math.round(80*multiConv)} pcs</span></div>
           <div class="muted" style="margin-top:8px;color:var(--ink);">Harga modal baru: <strong>${rollRp(3100, 2900, multiConv)} / pcs</strong> &middot; Dana Pribadi</div>
         </div>
-        <div class="btn-solid" style="background:var(--teal);width:100%;">Simpan Belanja Stok (+80 pcs)</div>
+        <div data-tap="ep2-save-multi" class="btn-solid" style="background:var(--teal);width:100%;${pressStyle(t, s3.start+9.2)}">Simpan Belanja Stok (+80 pcs)</div>
       </div>
     </div>` : '';
 
-  const touch = renderTouch(t, [
-    {t: s0.start + 3.1, x: 640, y: 185, tap: true},
-    {t: s0.start + 7.0, x: 520, y: 1365, tap: true},
-    {t: s1.start - 0.3, x: 560, y: 540, tap: true},
-    {t: s1.start + 5.0, x: 550, y: 470, tap: true},
-    {t: s1.start + 11.6, x: 220, y: 470, tap: true},
-    {t: s3.start - 0.3, x: 540, y: 760, tap: true},
-  ]);
+  const touchPts = [
+    {t: s0.start + 3.1, target: 'ep2-toggle', tap: true},
+    {t: s0.start + 7.0, target: 'ep2-add', tap: true},
+    {t: s0.end - 2.3, target: 'ep2-save-prod', tap: true},
+    {t: s1.start - 0.3, target: 'ep2-bawang', tap: true},
+    {t: s1.start + 5.0, target: 'ep2-label', tap: true},
+    {t: s1.start + 10.6, target: 'ep2-print-label', tap: true},
+    {t: s1.start + 11.6, target: 'ep2-harga', tap: true},
+    {t: s2.start + 9.2, target: 'ep2-save-stok', tap: true},
+    {t: s3.start - 0.3, target: 'ep2-dus', tap: true},
+    {t: s3.start + 9.2, target: 'ep2-save-multi', tap: true},
+  ];
 
-  return { stepLabel, tabs: renderTopTabs(0, 0, 1), body: layer09 + modal15 + layer10 + modal12 + layer11 + modal13 + modal14 + touch };
+  return { stepLabel, tabs: renderTopTabs(0, 0, 1), body: layer09 + modal15 + layer10 + modal12 + layer11 + modal13 + modal14, touchPts };
 }
 
 
 const progEl = document.getElementById('prog');
 const stepEl = document.getElementById('stepPill');
 const tabsHost = document.getElementById('tabsHost');
+const phoneEl = document.querySelector('.phone');
 const vp = document.getElementById('vp');
+const touchLayer = document.getElementById('touchLayer');
 const introEl = document.getElementById('introCard');
 const outroEl = document.getElementById('outroCard');
 const capBox = document.getElementById('capBox');
+
+let RESOLVED_TOUCH_PTS = [];
+window.__TOUCH_AUDIT__ = [];
+
+function resolveTouchTargets() {
+  const sample = renderFrame(0, SCENES);
+  const rawPts = sample.touchPts || [];
+  const hostRect = touchLayer.getBoundingClientRect();
+  RESOLVED_TOUCH_PTS = rawPts.map(pt => {
+    if (!pt.target) return pt;
+    const probeT = Math.max(0, pt.t - 0.02);
+    const probeRes = renderFrame(probeT, SCENES);
+    tabsHost.innerHTML = probeRes.tabs;
+    vp.innerHTML = probeRes.body;
+    const el = phoneEl.querySelector('[data-tap="' + pt.target + '"]');
+    if (!el) {
+      window.__TOUCH_AUDIT__.push({target: pt.target, t: pt.t, ok: false, reason: 'NOT_FOUND'});
+      return {...pt, x: hostRect.width / 2, y: hostRect.height / 2};
+    }
+    const r = el.getBoundingClientRect();
+    const cx = (r.left - hostRect.left) + r.width / 2;
+    const cy = (r.top - hostRect.top) + r.height / 2;
+    const inBounds = r.width > 4 && r.height > 4 && cx >= 0 && cx <= hostRect.width && cy >= 0 && cy <= hostRect.height;
+    window.__TOUCH_AUDIT__.push({target: pt.target, t: pt.t, ok: inBounds, x: +cx.toFixed(1), y: +cy.toFixed(1), w: +r.width.toFixed(1), h: +r.height.toFixed(1)});
+    return {...pt, x: cx, y: cy};
+  });
+}
+
+resolveTouchTargets();
 
 window.__HYPERFRAMES_SEEK__ = function(t) {
   progEl.style.width = (clamp(t / DURATION) * 100).toFixed(2) + '%';
@@ -630,6 +706,7 @@ window.__HYPERFRAMES_SEEK__ = function(t) {
   stepEl.textContent = res.stepLabel;
   tabsHost.innerHTML = res.tabs;
   vp.innerHTML = res.body;
+  touchLayer.innerHTML = renderTouch(t, RESOLVED_TOUCH_PTS);
   capBox.innerHTML = renderCaptions(t, WORDS);
 };
 

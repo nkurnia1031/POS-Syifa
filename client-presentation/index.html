@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>POS-Syifa: Contact Sheet Final Hybrid 08+05 (22 Layar & Form)</title>
+<title>POS-Syifa · Toko Syifa</title>
 <style>
   :root {
     --teal: #0F766E;
@@ -163,7 +163,7 @@
     display: flex; flex-direction: column; gap: 6.5px;
   }
 
-  /* Hybrid 08+05 Design System Primitives */
+  /* POS-Syifa Design System Primitives */
   .top-tabs {
     display: grid; grid-template-columns: repeat(4, 1fr);
     background: var(--white); border-bottom: 2px solid var(--slate);
@@ -587,18 +587,14 @@
 <header class="topbar">
   <div class="topbar-inner">
     <div class="title-block">
-      <h1>POS-Syifa V7: Presentasi Klien (Video Demo &amp; Contact Sheet)</h1>
+      <h1>POS-Syifa</h1>
       <div class="pbadge">
-        <span class="pdot" style="background:#0F766E"></span>
-        <span class="pdot" style="background:#0369A1"></span>
-        <span class="pdot" style="background:#92400E"></span>
-        <span class="pdot" style="background:#0F172A"></span>
-        <span>Hybrid 08+05 &middot; Top-Tab Berikon + Neo-Brutalism Lite</span>
+        <span>Aplikasi Kasir, Stok, Jasa Saldo &amp; Pembukuan &middot; Toko Syifa</span>
       </div>
     </div>
-    <nav class="nav-links" aria-label="Navigasi presentasi">
-      <a class="nav-link" href="#video-demo">Video Demo (7 Ep)</a>
-      <a class="nav-link" href="#contact-sheet">Contact Sheet (33 Layar)</a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a class="nav-link" href="#video-demo">Alur Penggunaan</a>
+      <a class="nav-link" href="#contact-sheet">Jelajah Layar</a>
     </nav>
   </div>
 </header>
@@ -607,10 +603,10 @@
   <section id="video-demo" aria-labelledby="video-demo-heading">
     <div class="section-head">
       <div>
-        <h2 id="video-demo-heading">Seri 7 Video Demo Lengkap 33 Layar (V7 Tactile 60fps)</h2>
-        <p>Format vertikal 9:16 (60fps, VO ramah + BGM Lo-Fi + SFX). Pilih episode di kanan untuk memutar.</p>
+        <h2 id="video-demo-heading">Alur Penggunaan Harian</h2>
+        <p>Pilih bagian di sebelah kanan untuk melihat cara kerja aplikasi dari buka toko sampai tutup kas.</p>
       </div>
-      <a class="nav-link" href="https://drive.google.com/drive/folders/1G1_G2R2V_6rcR9C-FdYdzuIvo0HKneFa" target="_blank" rel="noopener">Folder Video Google Drive</a>
+      <a class="nav-link" href="https://drive.google.com/drive/folders/1G1_G2R2V_6rcR9C-FdYdzuIvo0HKneFa" target="_blank" rel="noopener">Semua Video di Drive</a>
     </div>
 
     <div class="video-theater">
@@ -618,11 +614,11 @@
         <div class="video-shell">
           <video id="demoPlayer" controls playsinline preload="metadata" width="320" height="568"></video>
           <div id="videoFallback" class="video-fallback">
-            <p><strong>Pratinjau lokal tidak ditemukan</strong><br>Buka file ini dari folder hasil ekstrak ZIP agar video MP4 lokal terputar offline, atau tonton langsung di Google Drive.</p>
-            <a id="fallbackDriveLink" class="btn-drive" href="https://drive.google.com/file/d/1thRDyLOAHy4ZVigdmS82UZSB7bJslE7a/view" target="_blank" rel="noopener">Tonton Episode di Google Drive</a>
+            <p><strong>Putar video lewat Google Drive</strong><br>Buka tautan di bawah untuk memutar video langsung di peramban.</p>
+            <a id="fallbackDriveLink" class="btn-drive" href="https://drive.google.com/file/d/1m7MApPZT8sOZcLZaOGJZSqcq3IHX-hM-/view" target="_blank" rel="noopener">Putar di Google Drive</a>
           </div>
         </div>
-        <a id="activeDriveLink" class="btn-drive-outline" href="https://drive.google.com/file/d/1thRDyLOAHy4ZVigdmS82UZSB7bJslE7a/view" target="_blank" rel="noopener">Buka Episode 1 di Google Drive</a>
+        <a id="activeDriveLink" class="btn-drive-outline" href="https://drive.google.com/file/d/1m7MApPZT8sOZcLZaOGJZSqcq3IHX-hM-/view" target="_blank" rel="noopener">Buka Bagian 1 di Google Drive</a>
       </div>
 
       <div class="playlist-col">
@@ -635,35 +631,27 @@
   <section id="contact-sheet" aria-labelledby="cs-heading">
     <div class="section-head">
       <div>
-        <h2 id="cs-heading">Contact Sheet Interaktif Hybrid 08+05 (33 Layar &middot; Urut per Domain &amp; Induk Akses)</h2>
-        <p>Klik tombol, tab, atau kartu di dalam layar ponsel mana pun untuk langsung melompat ke layar tujuannya. Urutan mengikuti domain dan induk akses.</p>
+        <h2 id="cs-heading">Jelajah Layar Aplikasi</h2>
+        <p>Ketuk tombol, tab, atau kartu di dalam tampilan ponsel untuk berpindah antar layar.</p>
       </div>
     </div>
   <div class="filter-bar">
     <div class="filter-pills" id="catFilters">
       <button class="fpill active" data-cat="all" type="button">Semua (33)</button>
-      <button class="fpill" data-cat="toko-kasir" type="button">Toko: Kasir &amp; Struk (8)</button>
-      <button class="fpill" data-cat="toko-produk" type="button">Toko: Produk, Stok &amp; Basi (10)</button>
+      <button class="fpill" data-cat="toko-kasir" type="button">Kasir &amp; Struk (8)</button>
+      <button class="fpill" data-cat="toko-produk" type="button">Produk &amp; Stok (10)</button>
       <button class="fpill" data-cat="jasa" type="button">Jasa Saldo (3)</button>
-      <button class="fpill" data-cat="kasbon" type="button">Kasbon Hybrid (2)</button>
-      <button class="fpill" data-cat="laporan" type="button">Laporan, Audit &amp; Atur (10)</button>
+      <button class="fpill" data-cat="kasbon" type="button">Kasbon (2)</button>
+      <button class="fpill" data-cat="laporan" type="button">Laporan &amp; Pengaturan (10)</button>
     </div>
-  </div>
-
-  <div class="summary-strip">
-    <span><strong>Tab Toko:</strong> Katalog | Riwayat | Produk (dipindah ke sini)</span>
-    <span><strong>Barang Curah &amp; Diskon:</strong> Preset timbangan (1/4, 1/2, 1 kg) + input custom desimal; tawar-menawar masuk ke Diskon Checkout</span>
-    <span><strong>Preview Cetak 58mm:</strong> Otomatis muncul saat transaksi penjualan selesai</span>
-    <span><strong>Cloud Auto-Sync:</strong> Otomatis saat online + info terakhir &amp; tombol manual</span>
-    <span><strong>Laporan &amp; Audit:</strong> Grafik tren, Drill-down Top 5 Laku/Tidak Laku, Log Audit, &amp; Riwayat Perubahan Harga</span>
   </div>
 
   <div id="grid" class="sheet-grid"></div>
   </section>
 </main>
 <footer class="site-footer">
-  <span><strong>POS-Syifa V7 (33 Layar + 7 Video)</strong> &middot; Toko Syifa (Syifa Poetri Banjar)</span>
-  <span>Offline-First Android POS &middot; Hybrid 08+05 &middot; Siap Presentasi Klien</span>
+  <span><strong>POS-Syifa</strong> &middot; Toko Syifa (Syifa Poetri Banjar)</span>
+  <span>Aplikasi Kasir, Stok, Jasa Saldo &amp; Pembukuan</span>
 </footer>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -733,7 +721,7 @@ const SCREENS = [
   {
     id: '01', cat: 'toko-kasir', badge: 'Induk: Top-Tab Toko > Katalog',
     title: '01. Katalog Kasir & Keranjang Expand',
-    sub: 'Induk kasir. Klik produk curah (03), Tertahan/Tahan (04), SCAN (02), Bayar (05), atau sub-tab Riwayat (08) & Produk (09).',
+    sub: 'kasir. Klik produk curah (03), Tertahan/Tahan (04), SCAN (02), Bayar (05), atau sub-tab Riwayat (08) & Produk (09).',
     render() {
       return `
         ${topTabs('toko')}
@@ -977,7 +965,7 @@ const SCREENS = [
     }
   },
   {
-    id: '08', cat: 'toko-kasir', badge: 'Induk Sub-Tab: 01 Toko > [Riwayat]',
+    id: '08', cat: 'toko-kasir', badge: 'Sub-Tab: 01 Toko > [Riwayat]',
     title: '08. Toko > Riwayat Transaksi + Filter',
     sub: 'Akses dari sub-tab Riwayat. Bisa Cetak Ulang (06), Kirim WA (07), atau Batalkan (PIN Owner 32).',
     render() {
@@ -1026,9 +1014,9 @@ const SCREENS = [
 
   /* ===== GRUP 2: TOKO > PRODUK, STOK & BASI (09..18, URUT PER INDUK) ===== */
   {
-    id: '09', cat: 'toko-produk', badge: 'Induk Sub-Tab: Top-Tab Toko > [Produk]',
-    title: '09. Toko > Produk (Induk Inventaris)',
-    sub: 'Induk semua fitur produk: klik Kartu Produk (10), Stok Opname (17), Daftar Belanja (18), Catat Basi (16), atau + Tambah Produk (15).',
+    id: '09', cat: 'toko-produk', badge: 'Sub-Tab: Top-Tab Toko > [Produk]',
+    title: '09. Toko > Produk (Inventaris)',
+    sub: 'semua fitur produk: klik Kartu Produk (10), Stok Opname (17), Daftar Belanja (18), Catat Basi (16), atau + Tambah Produk (15).',
     render() {
       const items = [
         { n: 'Beras 5 kg', p: 'Rp68.000', s: '12 pcs', tag: 'Terlaris', bg: 'var(--teal-soft)', fg: 'var(--teal)' },
@@ -1136,7 +1124,7 @@ const SCREENS = [
   {
     id: '11', cat: 'toko-produk', badge: 'Akses: 10 Detail Produk > [Riwayat Harga] / 27 Audit',
     title: '11. Riwayat Perubahan Harga Produk',
-    sub: 'Anak langsung dari Detail Produk (10) & Log Audit (27). Pantau kronologi kenaikan/penurunan harga modal & jual.',
+    sub: 'Diakses dari Detail Produk (10) & Log Audit (27). Pantau kronologi kenaikan/penurunan harga modal & jual.',
     render() {
       return `
         ${topTabs('toko')}
@@ -1177,7 +1165,7 @@ const SCREENS = [
   {
     id: '12', cat: 'toko-produk', badge: 'Akses: 10 Detail Produk > [Cetak Label 58mm]',
     title: '12. Cetak Label Harga & Barcode Internal 58mm',
-    sub: 'Anak langsung dari Detail Produk (10). Cetak label harga rak & barcode internal (Code-128) ke printer 58mm.',
+    sub: 'Diakses dari Detail Produk (10). Cetak label harga rak & barcode internal (Code-128) ke printer 58mm.',
     render() {
       return `
         ${topTabs('toko')}
@@ -1247,7 +1235,7 @@ const SCREENS = [
   {
     id: '14', cat: 'toko-produk', badge: 'Akses: 13 Tambah Stok > [Satuan Beli (Dus)]',
     title: '14. Multi-Satuan Belanja Stok (Dus &rarr; Eceran)',
-    sub: 'Anak langsung dari Form Tambah Stok (13). Input belanja dalam dus/karung otomatis mengonversi stok & modal eceran.',
+    sub: 'Diakses dari Form Tambah Stok (13). Input belanja dalam dus/karung otomatis mengonversi stok & modal eceran.',
     render() {
       return `
         ${topTabs('toko')}
@@ -1415,7 +1403,7 @@ const SCREENS = [
   {
     id: '19', cat: 'jasa', badge: 'Induk: Top-Tab Saldo',
     title: '19. Jasa Saldo (Dropdown + Filter)',
-    sub: 'Induk Jasa Saldo. Klik tombol Kelola (20) untuk atur rekening atau Transfer › (21) untuk pindah modal antar-sumber.',
+    sub: 'Pencatatan top-up dan tarik tunai dengan pratinjau langsung perubahan uang laci dan saldo agen.',
     render() {
       return `
         ${topTabs('jasa')}
@@ -1504,7 +1492,7 @@ const SCREENS = [
 
   /* ===== GRUP 4: KASBON HYBRID (22..23) ===== */
   {
-    id: '22', cat: 'kasbon', badge: 'Induk Hybrid: Top-Tab Kasbon',
+    id: '22', cat: 'kasbon', badge: 'Hybrid: Top-Tab Kasbon',
     title: '22. Kasbon Terpadu (Aging, Plafon & Pagination)',
     sub: 'Gabungan langsung tanpa sub-menu: quick filter umur piutang (>7h, >14h), bar plafon kredit, pagination 3/hal, dan aktivitas harian. Klik kartu pelanggan ke 23.',
     render() {
@@ -1633,7 +1621,7 @@ const SCREENS = [
   {
     id: '25', cat: 'laporan', badge: 'Akses: 24 Ringkasan > Tap Kartu Laku/Kurang',
     title: '25. Detail Peringkat Laku & Kurang Laku',
-    sub: 'Anak langsung dari kartu Paling Laku / Kurang Laku di Layar 24. Menampilkan daftar mendalam 5+ produk + saran aksi.',
+    sub: 'Diakses dari kartu Paling Laku / Kurang Laku di Layar 24. Menampilkan daftar mendalam 5+ produk + saran aksi.',
     render() {
       return `
         ${topTabs('laporan')}
@@ -1673,7 +1661,7 @@ const SCREENS = [
     }
   },
   {
-    id: '26', cat: 'laporan', badge: 'Induk Sub-Tab: Laporan > [Rekap]',
+    id: '26', cat: 'laporan', badge: 'Sub-Tab: Laporan > [Rekap]',
     title: '26. Laporan > Rekap Transaksi (Kasir & HP)',
     sub: 'Semua transaksi (Toko, Jasa Saldo, Cicilan, Basi) menampilkan penginput & HP, plus tombol Sync Cloud manual.',
     render() {
@@ -1717,7 +1705,7 @@ const SCREENS = [
     }
   },
   {
-    id: '27', cat: 'laporan', badge: 'Induk Sub-Tab: Laporan > [Audit]',
+    id: '27', cat: 'laporan', badge: 'Sub-Tab: Laporan > [Audit]',
     title: '27. Laporan > Log Audit Aktivitas',
     sub: 'Jejak audit kronologis (ubah harga, batal nota, opname, basi, sync). Klik kartu Ubah Harga ke 11 atau Ekspor ke 30.',
     render() {
@@ -1754,7 +1742,7 @@ const SCREENS = [
     }
   },
   {
-    id: '28', cat: 'laporan', badge: 'Induk Sub-Tab: Laporan > [Tutup Kas]',
+    id: '28', cat: 'laporan', badge: 'Sub-Tab: Laporan > [Tutup Kas]',
     title: '28. Laporan > Tutup Kas Harian',
     sub: 'Rekonsiliasi fisik kas laci. Tombol [+ Kas Ops / Setor Laci ›] langsung ke 29 dan [Kirim WA Owner ›] ke 30.',
     render() {
@@ -1793,7 +1781,7 @@ const SCREENS = [
   {
     id: '29', cat: 'laporan', badge: 'Akses: 28 Tutup Kas > [+ Kas Ops / Setor ›]',
     title: '29. Kas Operasional & Setor Laci (Cash Drop)',
-    sub: 'Anak langsung dari Tutup Kas (28). Catat biaya plastik/listrik/bensin atau setor kas ke pemilik agar saldo laci cocok.',
+    sub: 'Diakses dari Tutup Kas (28). Catat biaya plastik/listrik/bensin atau setor kas ke pemilik agar saldo laci cocok.',
     render() {
       return `
         ${topTabs('laporan')}
@@ -1849,7 +1837,7 @@ const SCREENS = [
     }
   },
   {
-    id: '31', cat: 'laporan', badge: 'Induk Sub-Tab: Laporan > [⚙ Atur]',
+    id: '31', cat: 'laporan', badge: 'Sub-Tab: Laporan > [⚙ Atur]',
     title: '31. Pengaturan Kasir, Device, Printer & Sistem',
     sub: 'Diakses jelas dari sub-tab [⚙ Atur] di Laporan. Berisi tombol masuk langsung ke Manajemen Pengguna (32) dan Notifikasi & Backup WA (33).',
     render() {
@@ -1888,7 +1876,7 @@ const SCREENS = [
   {
     id: '32', cat: 'laporan', badge: 'Akses: 31 Pengaturan > [Manajemen Pengguna]',
     title: '32. Menu Manajemen Pengguna & PIN Otorisasi',
-    sub: 'Anak langsung dari Pengaturan (31). Kelola akun Owner/Kasir, matriks izin peran, dan modal PIN Owner untuk aksi sensitif.',
+    sub: 'Diakses dari Pengaturan (31). Kelola akun Owner/Kasir, matriks izin peran, dan modal PIN Owner untuk aksi sensitif.',
     render() {
       return `
         ${topTabs('laporan')}
@@ -1917,7 +1905,7 @@ const SCREENS = [
   {
     id: '33', cat: 'laporan', badge: 'Akses: 31 Pengaturan > [Notifikasi & Backup WA]',
     title: '33. Notifikasi Pagi & Backup Terenkripsi + WA',
-    sub: 'Anak langsung dari Pengaturan (31). Pengingat lokal 07:30 WIB dan Backup terenkripsi dengan tombol langsung Kirim ke WA.',
+    sub: 'Diakses dari Pengaturan (31). Pengingat lokal 07:30 WIB dan Backup terenkripsi dengan tombol langsung Kirim ke WA.',
     render() {
       return `
         ${topTabs('laporan')}
@@ -2033,56 +2021,55 @@ grid.addEventListener('click', e => {
 
 render();
 
-const VIDEO_BASE = window.location.protocol === 'file:' ? '../video-demo/output/' : 'videos/';
 const EPISODES = [
   {
-    id: 1, dur: '0:48',
-    title: 'Ep 1: Buka Toko, Notifikasi Pagi, Pengaturan & Pengguna',
-    desc: 'Pengingat pagi 07:30 WIB, sub-tab Laporan > Atur (Syifa HP 1 & printer 58mm), serta Menu Manajemen Pengguna & batas PIN Owner.',
-    localSrc: VIDEO_BASE + 'POS-Syifa_V7_Ep1_Buka_Toko_Notif_Pengaturan_Pengguna.mp4',
-    driveUrl: 'https://drive.google.com/file/d/1lj3ZYdJsap7AVTh1XtEnQmcqvPQzAEVd/view'
+    id: 1, dur: '0:47',
+    title: 'Buka Toko, Pengingat Pagi & Pengaturan',
+    desc: 'Pengingat pagi pukul 07:30 untuk stok menipis dan mendekati kedaluwarsa, profil kasir & printer 58mm, serta batas akses akun kasir dengan PIN pemilik.',
+    localSrc: '../video-demo/output/POS-Syifa_V7_Ep1_Buka_Toko_Notif_Pengaturan_Pengguna.mp4',
+    driveUrl: 'https://drive.google.com/file/d/1m7MApPZT8sOZcLZaOGJZSqcq3IHX-hM-/view'
   },
   {
-    id: 2, dur: '1:11',
-    title: 'Ep 2: Produk, Label 58mm, Riwayat Harga & Belanja Stok',
-    desc: 'Toko > Produk (Grid/List & Hampir Basi), tambah Kangkung +15 ikat, Detail Produk, cetak Label Barcode 58mm, Riwayat Harga, Belanja Stok Eceran (+18L) & Multi-Satuan (2 Dus -> +80 pcs).',
-    localSrc: VIDEO_BASE + 'POS-Syifa_V7_Ep2_Produk_Label_Harga_Belanja_Stok.mp4',
-    driveUrl: 'https://drive.google.com/file/d/1U8WFiqan-nSYYWgH6eojBO_PQbgF_XNS/view'
+    id: 2, dur: '1:06',
+    title: 'Produk, Label Barcode 58mm & Belanja Stok',
+    desc: 'Tambah produk baru beserta kedaluwarsa, cetak label harga 58mm untuk sayur dan barang curah, pantau riwayat harga, serta catat belanja eceran maupun dus.',
+    localSrc: '../video-demo/output/POS-Syifa_V7_Ep2_Produk_Label_Harga_Belanja_Stok.mp4',
+    driveUrl: 'https://drive.google.com/file/d/12lVuyr9QA3OGRdsZYJ-Zx05XBvmMRq4F/view'
   },
   {
-    id: 3, dur: '1:07',
-    title: 'Ep 3: Kasir Cepat, Curah Desimal, Tahan Nota, Struk & PIN',
-    desc: 'Scan barcode Beras & Minyak, Bawang Merah curah (preset + custom desimal 0.35 kg), Tahan Nota, Diskon Rp3.000, Struk 58mm otomatis, Kirim WA, dan PIN Owner saat batal nota.',
-    localSrc: VIDEO_BASE + 'POS-Syifa_V7_Ep3_Kasir_Scan_Curah_Tahan_Struk_PIN.mp4',
-    driveUrl: 'https://drive.google.com/file/d/1oKAA4BqZh2Ra-d8AdVb-szkTubAfbizv/view'
+    id: 3, dur: '1:08',
+    title: 'Kasir Cepat, Barang Curah, Tahan Nota & Struk',
+    desc: 'Pindai barcode kemasan, timbang barang curah dengan pilihan cepat atau desimal, tahan nota antrean, catat diskon tawar-menawar, cetak struk 58mm atau kirim WhatsApp, dan kunci batal nota dengan PIN pemilik.',
+    localSrc: '../video-demo/output/POS-Syifa_V7_Ep3_Kasir_Scan_Curah_Tahan_Struk_PIN.mp4',
+    driveUrl: 'https://drive.google.com/file/d/1tHM_SwhbcVqL_3CH9CcKAa9B-ouruQ6g/view'
   },
   {
     id: 4, dur: '0:44',
-    title: 'Ep 4: Catat Basi, Stok Opname & Daftar Belanja WA',
-    desc: 'Catat Bawang Merah basi -0.5 kg (rugi -Rp16.000), jejak transaksi produk, Stok Opname cepat (4.5 -> 4.2 kg, selisih masuk Audit), dan Daftar Belanja Stok kirim ke WA.',
-    localSrc: VIDEO_BASE + 'POS-Syifa_V7_Ep4_Catat_Basi_Opname_Daftar_Belanja.mp4',
-    driveUrl: 'https://drive.google.com/file/d/1YKTSf3gV0eSB_K2Ml_k7f8X3456TLSOz/view'
+    title: 'Catat Basi, Stok Opname & Daftar Belanja',
+    desc: 'Catat barang layu atau rusak agar stok dan kerugian modal tetap akurat, periksa selisih timbangan lewat stok opname, lalu kirim daftar belanja ke WhatsApp.',
+    localSrc: '../video-demo/output/POS-Syifa_V7_Ep4_Catat_Basi_Opname_Daftar_Belanja.mp4',
+    driveUrl: 'https://drive.google.com/file/d/1U_3gSJonhtl6K_MxrezgpSEDCj_b2O_D/view'
   },
   {
-    id: 5, dur: '0:43',
-    title: 'Ep 5: Jasa Saldo Agen, Kelola Sumber & Transfer Internal',
-    desc: 'Dropdown DANA/BRI, modal Kelola Sumber, Top-Up & Tarik Tunai dengan pratinjau dampak kas/saldo, serta Transfer Internal BRI -> DANA + biaya bank Rp2.500 (omzet Rp0).',
-    localSrc: VIDEO_BASE + 'POS-Syifa_V7_Ep5_Jasa_Saldo_Kelola_Transfer_Internal.mp4',
-    driveUrl: 'https://drive.google.com/file/d/1C-fbDQWJWdJm3yI977zkVOQqMJMQs8j6/view'
+    id: 5, dur: '0:46',
+    title: 'Jasa Saldo Agen & Transfer Antar Rekening',
+    desc: 'Kelola rekening DANA dan BRI, catat top-up dan tarik tunai dengan pratinjau uang laci dan saldo, serta pindahkan modal antar rekening tanpa terhitung sebagai omzet.',
+    localSrc: '../video-demo/output/POS-Syifa_V7_Ep5_Jasa_Saldo_Kelola_Transfer_Internal.mp4',
+    driveUrl: 'https://drive.google.com/file/d/13kNFB7TaU8Yl7jY7T1VhRE5dkFxS8cOl/view'
   },
   {
-    id: 6, dur: '0:35',
-    title: 'Ep 6: Kasbon Hybrid, Filter Umur Piutang, Plafon & Cicil',
-    desc: 'Satu layar Kasbon tanpa sub-menu: filter cepat >14 Hari, bar plafon Bu Sari (92% merah -> 50% aman), pengingat WA, dan cicil tunai Rp85.000 (sisa Rp100.000).',
-    localSrc: VIDEO_BASE + 'POS-Syifa_V7_Ep6_Kasbon_Hybrid_Aging_Plafon_Cicil.mp4',
-    driveUrl: 'https://drive.google.com/file/d/17VJ2p6oHAV9GJRDA_RhgnzhfJjPn05XP/view'
+    id: 6, dur: '0:32',
+    title: 'Kasbon, Batas Plafon & Cicilan Tunai',
+    desc: 'Saring piutang yang lewat jatuh tempo, pantau batas plafon pelanggan, kirim pengingat sopan ke WhatsApp, dan catat cicilan tunai langsung masuk ke kas laci.',
+    localSrc: '../video-demo/output/POS-Syifa_V7_Ep6_Kasbon_Hybrid_Aging_Plafon_Cicil.mp4',
+    driveUrl: 'https://drive.google.com/file/d/1FjpjmQn8u0rqa0Yp6nJKo3bGilQRsIyc/view'
   },
   {
-    id: 7, dur: '1:02',
-    title: 'Ep 7: Tutup Hari, Laporan, Audit, Kas Ops, Ekspor & Backup WA',
-    desc: 'Grafik omzet 7 hari, Top 5, Rekap HP 1/2, Audit & Auto-Sync, Tutup Kas + Kas Ops/Setor Laci (-Rp215rb, selisih Rp0), Ekspor Excel/PDF, WA Owner, & Backup Terenkripsi + WA.',
-    localSrc: VIDEO_BASE + 'POS-Syifa_V7_Ep7_Tutup_Hari_Laporan_Audit_Kas_Backup.mp4',
-    driveUrl: 'https://drive.google.com/file/d/1F9bzi_MgBelag_UpowcKbPSqKr0rbhqR/view'
+    id: 7, dur: '1:07',
+    title: 'Tutup Hari, Laporan, Kas Operasional & Backup',
+    desc: 'Pantau grafik omzet 7 hari, produk paling laku, rekap kasir dan catatan audit, rekonsiliasi tutup kas beserta setor laci, ekspor Excel atau PDF, dan kirim backup terenkripsi ke WhatsApp.',
+    localSrc: '../video-demo/output/POS-Syifa_V7_Ep7_Tutup_Hari_Laporan_Audit_Kas_Backup.mp4',
+    driveUrl: 'https://drive.google.com/file/d/1qT7DB71EHCXjpSLILauAcZjC18HhG5uZ/view'
   }
 ];
 
@@ -2105,7 +2092,7 @@ function selectEpisode(id, shouldPlay) {
   }
   fallbackDriveLink.href = ep.driveUrl;
   activeDriveLink.href = ep.driveUrl;
-  activeDriveLink.textContent = 'Buka Episode ' + ep.id + ' di Google Drive';
+  activeDriveLink.textContent = 'Buka Bagian ' + ep.id + ' di Google Drive';
   activeEpDetail.innerHTML = '<strong>' + ep.title + ' (' + ep.dur + ')</strong><br>' + ep.desc;
   renderPlaylist();
 }
@@ -2113,8 +2100,8 @@ function selectEpisode(id, shouldPlay) {
 function renderPlaylist() {
   epListEl.innerHTML = EPISODES.map(ep => `
     <button type="button" class="ep-btn ${ep.id === currentEpId ? 'active' : ''}" data-ep="${ep.id}" aria-pressed="${ep.id === currentEpId}">
-      <div class="ep-meta"><span>EPISODE ${ep.id} / 7</span><span>${ep.dur}</span></div>
-      <div class="ep-title">${ep.title.replace(/^Ep \d+: /, '')}</div>
+      <div class="ep-meta"><span>BAGIAN ${ep.id} / 7</span><span>${ep.dur}</span></div>
+      <div class="ep-title">${ep.title}</div>
       <div class="ep-desc">${ep.desc}</div>
     </button>
   `).join('');
