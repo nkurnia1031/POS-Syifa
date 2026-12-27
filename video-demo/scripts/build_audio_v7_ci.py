@@ -12,7 +12,7 @@ TIMINGS_PATH = BASE_DIR / "assets" / "timings_v7.json"
 VOICE = "id-ID-GadisNeural"
 VOICE_RATE = "+4%"
 TTS_MAX_RETRIES = 3
-SILENCE_FILTER = SILENCE_FILTER
+SILENCE_FILTER = "anullsrc=channel_layout=stereo:sample_rate=48000"
 
 
 async def _synth_scene_mp3(text: str, out_mp3: Path) -> bool:
