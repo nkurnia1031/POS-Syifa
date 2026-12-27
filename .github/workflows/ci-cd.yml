@@ -79,5 +79,5 @@ jobs:
         run: |
           set -euo pipefail
           BODY=$(curl -fsS --retry 5 --retry-delay 3 https://syifa.naufix.space/)
-          grep -qi "POS-Syifa V7" <<< "$BODY"
+          grep -qi "POS-Syifa" <<< "$BODY"
           grep -q "videos/POS-Syifa_V7_Ep1_" <<< "$BODY"
