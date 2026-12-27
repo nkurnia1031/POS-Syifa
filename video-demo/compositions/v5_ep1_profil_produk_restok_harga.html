@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>POS-Syifa V5 ep1</title>
+<style>
+:root {
+  --teal: #0F766E;
+  --teal-soft: #E6F4F2;
+  --sky: #0369A1;
+  --sky-soft: #E0F2FE;
+  --amber: #92400E;
+  --amber-soft: #FEF3C7;
+  --slate: #0F172A;
+  --ink: #0F172A;
+  --muted: #64748B;
+  --canvas: #F8FAFC;
+  --white: #FFFFFF;
+  --line: #E2E8F0;
+  --danger: #DC2626;
+  --danger-soft: #FEE2E2;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 1080px; height: 1920px; overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(circle at 20% 10%, #132A2E 0%, #0B141A 55%, #070C10 100%);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+.stage {
+  width: 1080px; height: 1920px; position: relative;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 36px 40px 44px;
+}
+.progress-track {
+  position: absolute; top: 0; left: 0; right: 0; height: 8px;
+  background: rgba(255,255,255,0.10);
+}
+.progress-fill { height: 100%; width: 0%; background: #2DD4BF; }
+
+.hud-top {
+  width: 960px; display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 22px;
+}
+.ep-pill {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 12px 24px; border-radius: 999px;
+  background: rgba(15, 23, 42, 0.78);
+  border: 2px solid rgba(45, 212, 191, 0.45);
+  color: #F8FAFC; font-size: 24px; font-weight: 800; letter-spacing: 0.04em;
+}
+.ep-dot { width: 14px; height: 14px; border-radius: 50%; background: #2DD4BF; }
+.step-pill {
+  padding: 12px 24px; border-radius: 999px;
+  background: rgba(15, 23, 42, 0.78);
+  border: 2px solid rgba(255,255,255,0.22);
+  color: #E2E8F0; font-size: 23px; font-weight: 700;
+}
+
+/* Phone Frame (760 x 1460 crisp 9:16 inner device) */
+.phone {
+  width: 760px; height: 1460px;
+  background: var(--canvas);
+  border-radius: 62px;
+  border: 14px solid #0F172A;
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(255,255,255,0.12);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  position: relative;
+}
+.statusbar {
+  height: 54px; padding: 12px 34px 0;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 22px; font-weight: 800; background: var(--white);
+  flex-shrink: 0; z-index: 30;
+}
+.notch { width: 140px; height: 28px; border-radius: 999px; background: #0F172A; }
+
+/* Top-Tab Hybrid 08+05 with sliding indicator */
+.top-tabs {
+  position: relative;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  background: var(--white); border-bottom: 3.5px solid var(--slate);
+  padding: 10px 14px 0; flex-shrink: 0; z-index: 25;
+}
+.ttab {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  padding: 14px 6px 16px; font-size: 23px; font-weight: 800; color: var(--muted);
+}
+.ttab svg { width: 25px; height: 25px; flex-shrink: 0; }
+.ttab.act-teal { color: var(--teal); }
+.ttab.act-sky { color: var(--sky); }
+.ttab.act-amber { color: var(--amber); }
+.ttab.act-slate { color: var(--slate); }
+.tab-slider {
+  position: absolute; bottom: 0; left: 14px;
+  width: calc((100% - 28px) / 4); height: 6px;
+  border-radius: 6px 6px 0 0; background: var(--teal);
+}
+
+/* Viewport layers for smooth push/pop & modal tweens */
+.viewport {
+  flex: 1; position: relative; overflow: hidden;
+  background: var(--canvas);
+}
+.layer {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  background: var(--canvas);
+  will-change: transform, opacity;
+}
+.scroll-area {
+  flex: 1; padding: 20px 24px;
+  display: flex; flex-direction: column; gap: 16px;
+  overflow: hidden;
+}
+.thumb-dock {
+  background: var(--white); border-top: 3.5px solid var(--slate);
+  padding: 16px 22px 22px; display: flex; gap: 14px; align-items: center;
+  flex-shrink: 0;
+}
+
+/* Hybrid 08+05 Neo-Brutalism Lite Primitives */
+.card {
+  background: var(--white); border: 3.5px solid var(--slate);
+  border-radius: 24px; padding: 18px 20px;
+  box-shadow: 6px 6px 0 var(--slate);
+}
+.card-flat {
+  background: var(--white); border: 3px solid var(--slate);
+  border-radius: 20px; padding: 14px 18px;
+}
+.inp {
+  background: var(--white); border: 3.5px solid var(--slate);
+  border-radius: 18px; padding: 13px 18px;
+}
+.pill {
+  border: 3px solid var(--slate); background: var(--white);
+  border-radius: 999px; padding: 7px 16px;
+  font-size: 20px; font-weight: 800; color: var(--ink);
+  box-shadow: 3px 3px 0 var(--slate);
+  display: inline-flex; align-items: center; gap: 7px;
+  white-space: nowrap; flex-shrink: 0;
+}
+.pill svg { width: 20px; height: 20px; flex-shrink: 0; }
+.btn-solid {
+  border: 3.5px solid var(--slate); border-radius: 20px;
+  padding: 16px 22px; font-weight: 800; font-size: 22px;
+  color: var(--white); text-align: center;
+  box-shadow: 5px 5px 0 var(--slate);
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  white-space: nowrap;
+}
+.btn-solid svg { width: 24px; height: 24px; flex-shrink: 0; }
+.step {
+  width: 44px; height: 44px; border-radius: 13px;
+  border: 3px solid var(--slate); background: var(--white);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 26px; font-weight: 800;
+  box-shadow: 3px 3px 0 var(--slate);
+}
+.step.plus { background: var(--teal); color: var(--white); }
+
+/* Bottom Sheet Modal Layer */
+.modal-scrim {
+  position: absolute; inset: 0; z-index: 40;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  pointer-events: none;
+}
+.sheet-modal {
+  background: var(--white); border-top: 4.5px solid var(--slate);
+  border-radius: 38px 38px 0 0; padding: 20px 26px 28px;
+  display: flex; flex-direction: column; gap: 15px;
+  box-shadow: 0 -16px 40px rgba(15, 23, 42, 0.22);
+}
+.drag-bar { width: 82px; height: 9px; border-radius: 999px; background: #94A3B8; margin: 0 auto 4px; }
+
+/* Utilities */
+.ic { width: 24px; height: 24px; display: inline-block; flex-shrink: 0; }
+.ic-sm { width: 20px; height: 20px; display: inline-block; flex-shrink: 0; }
+.row { display: flex; align-items: center; }
+.between { display: flex; align-items: center; justify-content: space-between; }
+.gap8 { gap: 8px; }
+.gap12 { gap: 12px; }
+.bold { font-weight: 800; }
+.semi { font-weight: 700; }
+.muted { color: var(--muted); font-size: 20px; }
+.num { font-variant-numeric: tabular-nums; }
+.teal { color: var(--teal); }
+.sky { color: var(--sky); }
+.amber { color: var(--amber); }
+.danger { color: var(--danger); }
+
+.receipt-paper {
+  background: #FFFFFF; border: 3.5px dashed var(--slate);
+  border-radius: 20px; padding: 18px 22px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 20px; line-height: 1.5;
+}
+
+/* Bottom synced captions */
+.caption-wrap {
+  width: 960px; margin-top: 26px; min-height: 112px;
+  display: flex; align-items: center; justify-content: center;
+}
+.caption-box {
+  background: rgba(15, 23, 42, 0.90);
+  border: 2.5px solid rgba(255,255,255,0.16);
+  border-radius: 26px; padding: 18px 30px;
+  color: #F8FAFC; font-size: 31px; font-weight: 800;
+  text-align: center; line-height: 1.35;
+  box-shadow: 0 14px 36px rgba(0,0,0,0.35);
+}
+.caption-box .hi { color: #FACC15; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="progress-track"><div id="progFill" class="progress-fill"></div></div>
+  <div class="hud-top">
+    <div class="ep-pill"><span class="ep-dot"></span><span>EP 1 / 6</span></div>
+    <div id="stepPill" class="step-pill">Ep 1: Profil Kasir, Produk & Restok FEFO</div>
+  </div>
+  <div class="phone">
+    <div class="statusbar"><span>09:15</span><div class="notch"></div><span>5G &middot; 98%</span></div>
+    <div class="top-tabs">
+      <div class="ttab act-teal" data-t="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l2-5h14l2 5"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/></svg><span>Toko</span></div>
+      <div class="ttab" data-t="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M16 12h4"/></svg><span>Saldo</span></div>
+      <div class="ttab" data-t="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>Kasbon</span></div>
+      <div class="ttab" data-t="3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Laporan</span></div>
+      <div id="tabSlider" class="tab-slider"></div>
+    </div>
+    <div id="viewport" class="viewport"></div>
+  </div>
+  <div class="caption-wrap"><div id="captionBox" class="caption-box"></div></div>
+</div>
+<script>
+const DATA = {"title": "Ep 1: Profil Kasir, Produk & Restok FEFO", "duration": 67.0, "lead_in": 1.4, "audio": "assets/audio/mix_v5_ep1.wav", "scenes": [{"idx": 0, "start": 1.4, "end": 13.17, "text": "Mulai dari menu Pengaturan di tab Laporan. Pilih akun kasir Syifa, beri nama perangkat hape satu utama, lalu cek printer lima puluh delapan milimeter sudah terhubung."}, {"idx": 1, "start": 13.17, "end": 25.64, "text": "Menu kelola produk sekarang ada di dalam tab Toko, sejajar dengan Katalog dan Riwayat. Saring barang yang hampir basi lewat chip filter, atau ganti tampilan antara grid dan list."}, {"idx": 2, "start": 25.64, "end": 36.97, "text": "Masukkan sayuran seperti Kangkung ke katalog. Isi harga modal tiga ribu, harga jual lima ribu per ikat, atur satuan ikat, lalu simpan bersama stok awal lima belas ikat."}, {"idx": 3, "start": 36.97, "end": 51.24, "text": "Saat barang kulakan datang, buka detail Minyak Goreng satu liter lalu ketuk restok. Isi delapan belas liter, tanggal kedaluwarsa, dan biarkan sumber dana di pilihan Dana Pribadi supaya uang di laci kasir tidak ikut terpotong."}, {"idx": 4, "start": 51.24, "end": 64.6, "text": "Karena harga modal kulakan naik, ubah harga jual Minyak Goreng satu liter dari tujuh belas ribu menjadi delapan belas ribu rupiah. Sistem langsung mencatat selisih, alasan, dan nama kasir pengubah di halaman Riwayat Perubahan Harga."}], "words": [{"w": "Mulai", "s": 1.4, "e": 1.817}, {"w": "dari", "s": 1.817, "e": 2.151}, {"w": "menu", "s": 2.151, "e": 2.485}, {"w": "Pengaturan", "s": 2.485, "e": 3.32}, {"w": "di", "s": 3.32, "e": 3.487}, {"w": "tab", "s": 3.487, "e": 3.737}, {"w": "Laporan.", "s": 3.737, "e": 4.405}, {"w": "Pilih", "s": 4.405, "e": 4.822}, {"w": "akun", "s": 4.822, "e": 5.156}, {"w": "kasir", "s": 5.156, "e": 5.574}, {"w": "Syifa,", "s": 5.574, "e": 6.075}, {"w": "beri", "s": 6.075, "e": 6.409}, {"w": "nama", "s": 6.409, "e": 6.742}, {"w": "perangkat", "s": 6.742, "e": 7.494}, {"w": "hape", "s": 7.494, "e": 7.828}, {"w": "satu", "s": 7.828, "e": 8.161}, {"w": "utama,", "s": 8.161, "e": 8.662}, {"w": "lalu", "s": 8.662, "e": 8.996}, {"w": "cek", "s": 8.996, "e": 9.247}, {"w": "printer", "s": 9.247, "e": 9.831}, {"w": "lima", "s": 9.831, "e": 10.165}, {"w": "puluh", "s": 10.165, "e": 10.582}, {"w": "delapan", "s": 10.582, "e": 11.167}, {"w": "milimeter", "s": 11.167, "e": 11.918}, {"w": "sudah", "s": 11.918, "e": 12.335}, {"w": "terhubung.", "s": 12.335, "e": 13.17}, {"w": "Menu", "s": 13.17, "e": 13.503}, {"w": "kelola", "s": 13.503, "e": 14.001}, {"w": "produk", "s": 14.001, "e": 14.5}, {"w": "sekarang", "s": 14.5, "e": 15.165}, {"w": "ada", "s": 15.165, "e": 15.415}, {"w": "di", "s": 15.415, "e": 15.581}, {"w": "dalam", "s": 15.581, "e": 15.997}, {"w": "tab", "s": 15.997, "e": 16.246}, {"w": "Toko,", "s": 16.246, "e": 16.662}, {"w": "sejajar", "s": 16.662, "e": 17.244}, {"w": "dengan", "s": 17.244, "e": 17.742}, {"w": "Katalog", "s": 17.742, "e": 18.324}, {"w": "dan", "s": 18.324, "e": 18.574}, {"w": "Riwayat.", "s": 18.574, "e": 19.239}, {"w": "Saring", "s": 19.239, "e": 19.738}, {"w": "barang", "s": 19.738, "e": 20.236}, {"w": "yang", "s": 20.236, "e": 20.569}, {"w": "hampir", "s": 20.569, "e": 21.068}, {"w": "basi", "s": 21.068, "e": 21.4}, {"w": "lewat", "s": 21.4, "e": 21.816}, {"w": "chip", "s": 21.816, "e": 22.148}, {"w": "filter,", "s": 22.148, "e": 22.73}, {"w": "atau", "s": 22.73, "e": 23.063}, {"w": "ganti", "s": 23.063, "e": 23.479}, {"w": "tampilan", "s": 23.479, "e": 24.144}, {"w": "antara", "s": 24.144, "e": 24.642}, {"w": "grid", "s": 24.642, "e": 24.975}, {"w": "dan", "s": 24.975, "e": 25.224}, {"w": "list.", "s": 25.224, "e": 25.64}, {"w": "Masukkan", "s": 25.64, "e": 26.283}, {"w": "sayuran", "s": 26.283, "e": 26.845}, {"w": "seperti", "s": 26.845, "e": 27.408}, {"w": "Kangkung", "s": 27.408, "e": 28.051}, {"w": "ke", "s": 28.051, "e": 28.211}, {"w": "katalog.", "s": 28.211, "e": 28.854}, {"w": "Isi", "s": 28.854, "e": 29.095}, {"w": "harga", "s": 29.095, "e": 29.497}, {"w": "modal", "s": 29.497, "e": 29.899}, {"w": "tiga", "s": 29.899, "e": 30.22}, {"w": "ribu,", "s": 30.22, "e": 30.622}, {"w": "harga", "s": 30.622, "e": 31.024}, {"w": "jual", "s": 31.024, "e": 31.345}, {"w": "lima", "s": 31.345, "e": 31.667}, {"w": "ribu", "s": 31.667, "e": 31.988}, {"w": "per", "s": 31.988, "e": 32.229}, {"w": "ikat,", "s": 32.229, "e": 32.631}, {"w": "atur", "s": 32.631, "e": 32.952}, {"w": "satuan", "s": 32.952, "e": 33.434}, {"w": "ikat,", "s": 33.434, "e": 33.836}, {"w": "lalu", "s": 33.836, "e": 34.158}, {"w": "simpan", "s": 34.158, "e": 34.64}, {"w": "bersama", "s": 34.64, "e": 35.202}, {"w": "stok", "s": 35.202, "e": 35.524}, {"w": "awal", "s": 35.524, "e": 35.845}, {"w": "lima", "s": 35.845, "e": 36.166}, {"w": "belas", "s": 36.166, "e": 36.568}, {"w": "ikat.", "s": 36.568, "e": 36.97}, {"w": "Saat", "s": 36.97, "e": 37.269}, {"w": "barang", "s": 37.269, "e": 37.717}, {"w": "kulakan", "s": 37.717, "e": 38.24}, {"w": "datang,", "s": 38.24, "e": 38.763}, {"w": "buka", "s": 38.763, "e": 39.062}, {"w": "detail", "s": 39.062, "e": 39.51}, {"w": "Minyak", "s": 39.51, "e": 39.958}, {"w": "Goreng", "s": 39.958, "e": 40.407}, {"w": "satu", "s": 40.407, "e": 40.706}, {"w": "liter", "s": 40.706, "e": 41.079}, {"w": "lalu", "s": 41.079, "e": 41.378}, {"w": "ketuk", "s": 41.378, "e": 41.752}, {"w": "restok.", "s": 41.752, "e": 42.275}, {"w": "Isi", "s": 42.275, "e": 42.499}, {"w": "delapan", "s": 42.499, "e": 43.022}, {"w": "belas", "s": 43.022, "e": 43.395}, {"w": "liter,", "s": 43.395, "e": 43.844}, {"w": "tanggal", "s": 43.844, "e": 44.366}, {"w": "kedaluwarsa,", "s": 44.366, "e": 45.263}, {"w": "dan", "s": 45.263, "e": 45.487}, {"w": "biarkan", "s": 45.487, "e": 46.01}, {"w": "sumber", "s": 46.01, "e": 46.458}, {"w": "dana", "s": 46.458, "e": 46.757}, {"w": "di", "s": 46.757, "e": 46.907}, {"w": "pilihan", "s": 46.907, "e": 47.43}, {"w": "Dana", "s": 47.43, "e": 47.729}, {"w": "Pribadi", "s": 47.729, "e": 48.252}, {"w": "supaya", "s": 48.252, "e": 48.7}, {"w": "uang", "s": 48.7, "e": 48.999}, {"w": "di", "s": 48.999, "e": 49.148}, {"w": "laci", "s": 49.148, "e": 49.447}, {"w": "kasir", "s": 49.447, "e": 49.82}, {"w": "tidak", "s": 49.82, "e": 50.194}, {"w": "ikut", "s": 50.194, "e": 50.493}, {"w": "terpotong.", "s": 50.493, "e": 51.24}, {"w": "Karena", "s": 51.24, "e": 51.645}, {"w": "harga", "s": 51.645, "e": 51.982}, {"w": "modal", "s": 51.982, "e": 52.32}, {"w": "kulakan", "s": 52.32, "e": 52.792}, {"w": "naik,", "s": 52.792, "e": 53.129}, {"w": "ubah", "s": 53.129, "e": 53.399}, {"w": "harga", "s": 53.399, "e": 53.737}, {"w": "jual", "s": 53.737, "e": 54.006}, {"w": "Minyak", "s": 54.006, "e": 54.411}, {"w": "Goreng", "s": 54.411, "e": 54.816}, {"w": "satu", "s": 54.816, "e": 55.086}, {"w": "liter", "s": 55.086, "e": 55.423}, {"w": "dari", "s": 55.423, "e": 55.693}, {"w": "tujuh", "s": 55.693, "e": 56.031}, {"w": "belas", "s": 56.031, "e": 56.368}, {"w": "ribu", "s": 56.368, "e": 56.638}, {"w": "menjadi", "s": 56.638, "e": 57.11}, {"w": "delapan", "s": 57.11, "e": 57.583}, {"w": "belas", "s": 57.583, "e": 57.92}, {"w": "ribu", "s": 57.92, "e": 58.19}, {"w": "rupiah.", "s": 58.19, "e": 58.662}, {"w": "Sistem", "s": 58.662, "e": 59.067}, {"w": "langsung", "s": 59.067, "e": 59.607}, {"w": "mencatat", "s": 59.607, "e": 60.147}, {"w": "selisih,", "s": 60.147, "e": 60.686}, {"w": "alasan,", "s": 60.686, "e": 61.159}, {"w": "dan", "s": 61.159, "e": 61.361}, {"w": "nama", "s": 61.361, "e": 61.631}, {"w": "kasir", "s": 61.631, "e": 61.968}, {"w": "pengubah", "s": 61.968, "e": 62.508}, {"w": "di", "s": 62.508, "e": 62.643}, {"w": "halaman", "s": 62.643, "e": 63.116}, {"w": "Riwayat", "s": 63.116, "e": 63.588}, {"w": "Perubahan", "s": 63.588, "e": 64.195}, {"w": "Harga.", "s": 64.195, "e": 64.6}]};
+
+const IC = {
+  store: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l2-5h14l2 5"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/></svg>',
+  wallet: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M16 12h4"/></svg>',
+  scan: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M20 7V5a1 1 0 0 0-1-1h-2M4 17v2a1 1 0 0 0 1 1h2M20 17v2a1 1 0 0 1-1 1h-2M5 12h14"/></svg>',
+  receipt: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>',
+  chart: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+  search: '<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
+  chev: '<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg>',
+  grid: '<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
+  list: '<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',
+  trash: '<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>',
+  printer: '<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>',
+  wa: '<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5z"/></svg>',
+  sliders: '<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M4 7h16M7 12h10M10 17h4"/></svg>',
+  sync: '<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 11a8 8 0 0 0-14-5M4 5v4h4M4 13a8 8 0 0 0 14 5M20 19v-4h-4"/></svg>',
+  user: '<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>',
+  phone: '<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/></svg>'
+};
+
+const clamp = (x, a=0, b=1) => Math.max(a, Math.min(b, x));
+const easeOutCubic = x => 1 - Math.pow(1 - clamp(x), 3);
+const easeInOutCubic = x => { const t = clamp(x); return t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2; };
+const easeOutBack = x => { const t = clamp(x), c1 = 1.70158, c3 = c1 + 1; return 1 + c3*Math.pow(t - 1, 3) + c1*Math.pow(t - 1, 2); };
+const prog = (t, t0, dur) => clamp((t - t0) / Math.max(0.001, dur));
+const tapScale = (t, tTap, dur=0.18) => {
+  const p = prog(t, tTap, dur);
+  if (p <= 0 || p >= 1) return 1;
+  return 1 - 0.045 * Math.sin(p * Math.PI);
+};
+
+function setTopTab(tabPos, activeName) {
+  const tabs = document.querySelectorAll('.ttab');
+  const colors = ['#0F766E', '#0369A1', '#92400E', '#0F172A'];
+  const cls = ['act-teal', 'act-sky', 'act-amber', 'act-slate'];
+  const names = ['toko', 'saldo', 'kasbon', 'laporan'];
+  tabs.forEach((el, idx) => {
+    el.classList.remove('act-teal', 'act-sky', 'act-amber', 'act-slate');
+    if (names[idx] === activeName) el.classList.add(cls[idx]);
+  });
+  const slider = document.getElementById('tabSlider');
+  if (slider) {
+    slider.style.transform = `translateX(${tabPos * 100}%)`;
+    const ci = Math.round(clamp(tabPos, 0, 3));
+    slider.style.background = colors[ci];
+  }
+}
+
+function updateCaption(t) {
+  const words = DATA.words || [];
+  const box = document.getElementById('captionBox');
+  if (!words.length) { box.style.opacity = '0'; return; }
+  let activeIdx = -1;
+  for (let i = 0; i < words.length; i++) {
+    if (t >= words[i].s && t <= words[i].e + 0.12) { activeIdx = i; break; }
+  }
+  if (activeIdx < 0) {
+    box.style.opacity = '0';
+    return;
+  }
+  box.style.opacity = '1';
+  const chunkSize = 7;
+  const start = Math.floor(activeIdx / chunkSize) * chunkSize;
+  const slice = words.slice(start, start + chunkSize);
+  box.innerHTML = slice.map((w, j) =>
+    (start + j === activeIdx) ? `<span class="hi">${w.w}</span>` : w.w
+  ).join(' ');
+}
+
+function tokoSubTabs(active) {
+  return `
+    <div class="row gap8">
+      <span class="pill" style="${active==='katalog'?'background:var(--teal);color:#fff;':''}">Katalog</span>
+      <span class="pill" style="${active==='riwayat'?'background:var(--teal);color:#fff;':''}">Riwayat</span>
+      <span class="pill" style="${active==='produk'?'background:var(--teal);color:#fff;':''}">Produk</span>
+    </div>
+  `;
+}
+
+function modalWrap(innerHtml, pOpen) {
+  const e = easeOutCubic(pOpen);
+  if (e <= 0.005) return '';
+  const y = (1 - e) * 100;
+  return `
+    <div class="modal-scrim" style="background:rgba(15,23,42,${(0.52 * e).toFixed(3)});">
+      <div class="sheet-modal" style="transform:translateY(${y.toFixed(2)}%);">
+        <div class="drag-bar"></div>
+        ${innerHtml}
+      </div>
+    </div>
+  `;
+}
+
+function pushLayerWrap(baseHtml, pushHtml, pPush) {
+  const e = easeOutCubic(pPush);
+  if (e <= 0.005) return `<div class="layer">${baseHtml}</div>`;
+  const xIn = (1 - e) * 100;
+  const xOut = -18 * e;
+  return `
+    <div class="layer" style="transform:translateX(${xOut.toFixed(2)}%);opacity:${(1 - 0.25*e).toFixed(3)};">${baseHtml}</div>
+    <div class="layer" style="transform:translateX(${xIn.toFixed(2)}%);box-shadow:-18px 0 40px rgba(15,23,42,0.25);">${pushHtml}</div>
+  `;
+}
+
+
+function renderScene(t) {
+  const S = DATA.scenes;
+  const s0 = S[0].start, s1 = S[1].start, s2 = S[2].start, s3 = S[3].start, s4 = S[4].start;
+  const vp = document.getElementById('viewport');
+  const pill = document.getElementById('stepPill');
+
+  // Helper screens
+  const settingsHtml = (pTap) => `
+    <div class="scroll-area">
+      <div class="between"><span class="bold" style="font-size:26px;">Profil Kasir &amp; Perangkat</span><span class="pill teal" style="background:var(--teal-soft);">Aktif</span></div>
+      <div class="card" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="bold" style="font-size:22px;">${IC.user} Akun Kasir Aktif</div>
+        <div class="row gap12">
+          <span class="pill" style="background:var(--teal);color:#fff;transform:scale(${tapScale(t, s0+2.4).toFixed(3)});">Syifa (Pemilik)</span>
+          <span class="pill">Kasir 2 (Shift Sore)</span>
+        </div>
+        <div class="inp between"><span class="muted">PIN Ganti Kasir</span><span class="bold num" style="font-size:24px;">&bull;&bull;&bull;&bull;</span></div>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="bold" style="font-size:22px;">${IC.phone} Identitas Device (Cloud Sync)</div>
+        <div class="inp between"><span class="bold" style="font-size:23px;">HP 1 Utama (Meja Depan)</span><span class="teal bold" style="font-size:20px;">Aktif</span></div>
+        <div class="muted">Server POS-Syifa &middot; Auto-Sync otomatis saat online</div>
+      </div>
+      <div class="card between" style="margin-top:auto;background:var(--teal-soft);">
+        <div><div class="bold" style="font-size:23px;">${IC.printer} RPP02N Thermal 58mm</div><div class="muted">Bluetooth &middot; Auto-preview pasca jual</div></div>
+        <span class="pill teal" style="background:#fff;">Terhubung</span>
+      </div>
+    </div>
+    <div class="thumb-dock"><div class="btn-solid" style="flex:1;background:var(--slate);">Pengaturan Siap Digunakan</div></div>
+  `;
+
+  const produkListHtml = (isList, filterBasi) => {
+    const items = filterBasi
+      ? [
+          { n:'Kangkung Segar', p:'Rp5.000/ikat', s:'15 ikat', tag:'Exp +2h', bg:'var(--amber-soft)', fg:'var(--amber)' },
+          { n:'Bawang Merah', p:'Rp40.000/kg', s:'5.0 kg', tag:'Exp +5h', bg:'var(--amber-soft)', fg:'var(--amber)' }
+        ]
+      : [
+          { n:'Beras 5 kg', p:'Rp68.000', s:'12 pcs', tag:'Terlaris', bg:'var(--teal-soft)', fg:'var(--teal)' },
+          { n:'Minyak Goreng 1L', p:'Rp17.000', s:'6 Liter', tag:'FEFO', bg:'var(--sky-soft)', fg:'var(--sky)' },
+          { n:'Bawang Merah', p:'Rp40.000/kg', s:'5.0 kg', tag:'Exp +5h', bg:'var(--amber-soft)', fg:'var(--amber)' },
+          { n:'Indomie Goreng', p:'Rp3.500', s:'48 pcs', tag:'Jajanan', bg:'#F1F5F9', fg:'var(--ink)' }
+        ];
+    const body = isList
+      ? `<div style="display:flex;flex-direction:column;gap:14px;">${items.map(i=>`
+          <div class="card between">
+            <div><div class="bold" style="font-size:23px;">${i.n}</div><div class="muted">Stok ${i.s} &middot; ${i.tag}</div></div>
+            <div class="bold teal num" style="font-size:23px;">${i.p}</div>
+          </div>`).join('')}</div>`
+      : `<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">${items.map(i=>`
+          <div class="card">
+            <span class="pill" style="background:${i.bg};color:${i.fg};font-size:17px;">${i.tag}</span>
+            <div class="bold" style="font-size:23px;margin-top:10px;">${i.n}</div>
+            <div class="bold teal num" style="font-size:22px;margin-top:4px;">${i.p}</div>
+            <div class="muted" style="margin-top:4px;">Stok ${i.s}</div>
+          </div>`).join('')}</div>`;
+    return `
+      <div class="scroll-area">
+        <div class="between">
+          ${tokoSubTabs('produk')}
+          <div class="row gap8">
+            <span class="pill" style="${!isList?'background:var(--teal);color:#fff;':''}">${IC.grid} Grid</span>
+            <span class="pill" style="${isList?'background:var(--teal);color:#fff;':''}">${IC.list} List</span>
+          </div>
+        </div>
+        <div class="inp row gap12">${IC.search}<span class="muted">Cari nama produk atau SKU...</span></div>
+        <div class="row gap8">
+          <span class="pill" style="${!filterBasi?'background:var(--teal);color:#fff;':''}">Semua (24)</span>
+          <span class="pill">Sembako</span>
+          <span class="pill" style="${filterBasi?'background:var(--amber);color:#fff;':'background:var(--amber-soft);color:var(--amber);'}">Hampir Basi (2)</span>
+        </div>
+        ${body}
+      </div>
+      <div class="thumb-dock">
+        <div class="btn-solid" style="background:var(--danger);">${IC.trash} Catat Basi</div>
+        <div class="btn-solid" style="flex:1;background:var(--teal);">+ Tambah Produk Baru</div>
+      </div>
+    `;
+  };
+
+  const formKangkungHtml = () => `
+    <div class="scroll-area">
+      <div class="bold" style="font-size:26px;">&lsaquo; Tambah Produk Baru</div>
+      <div class="card" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="inp"><div class="muted" style="font-size:17px;">Nama Produk</div><div class="bold" style="font-size:24px;">Kangkung Segar</div></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="inp"><div class="muted" style="font-size:17px;">Harga Modal</div><div class="bold num" style="font-size:23px;">Rp3.000</div></div>
+          <div class="inp"><div class="muted" style="font-size:17px;">Harga Jual</div><div class="bold teal num" style="font-size:23px;">Rp5.000</div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="inp"><div class="muted" style="font-size:17px;">Kategori</div><div class="bold" style="font-size:22px;">Sayuran</div></div>
+          <div class="inp"><div class="muted" style="font-size:17px;">Satuan</div><div class="bold" style="font-size:22px;">ikat</div></div>
+        </div>
+        <div class="card-flat between" style="background:var(--teal-soft);">
+          <span class="bold teal" style="font-size:21px;">Produk Segar &middot; Pantau FEFO</span>
+          <span class="pill" style="background:var(--teal);color:#fff;">2 Hari</span>
+        </div>
+      </div>
+      <div class="card" style="background:var(--sky-soft);">
+        <div class="between"><span class="bold sky" style="font-size:22px;">Batch FEFO Awal</span><span class="pill sky">+15 ikat</span></div>
+        <div class="inp between" style="margin-top:10px;"><span class="muted">Kedaluwarsa</span><span class="bold num" style="font-size:22px;">29 Des 2026</span></div>
+      </div>
+    </div>
+    <div class="thumb-dock"><div class="btn-solid" style="flex:1;background:var(--teal);">Simpan Produk &amp; Batch FEFO</div></div>
+  `;
+
+  const detailMinyakHtml = (stokL, sellPrice) => `
+    <div class="scroll-area">
+      <div class="between"><span class="bold" style="font-size:26px;">&lsaquo; Minyak Goreng 1L</span><span class="pill sky" style="background:var(--sky-soft);">FEFO Aktif</span></div>
+      <div class="card">
+        <div class="between">
+          <div><div class="muted">Harga Jual / Modal</div><div class="bold teal num" style="font-size:27px;">${sellPrice} <span class="muted">/ Rp15.800</span></div></div>
+          <div style="text-align:right;"><div class="muted">Stok Aktif</div><div class="bold num" style="font-size:28px;">${stokL}</div></div>
+        </div>
+        <div class="row gap8" style="margin-top:14px;">
+          <span class="pill teal" style="background:var(--teal-soft);">Margin +14%</span>
+          <span class="pill sky" style="background:var(--sky-soft);">Riwayat Harga &rsaquo;</span>
+        </div>
+      </div>
+      <div class="card" style="flex:1;display:flex;flex-direction:column;gap:12px;">
+        <div class="bold" style="font-size:22px;">Batch Stok FEFO</div>
+        <div class="between" style="padding-bottom:10px;border-bottom:2px solid var(--line);">
+          <div><div class="semi" style="font-size:21px;">Batch #B08 (Lama)</div><div class="muted">Exp: 12 Mar 2027</div></div>
+          <span class="bold num" style="font-size:22px;">6 Liter</span>
+        </div>
+        ${stokL === '24 Liter' ? `<div class="between" style="background:var(--teal-soft);padding:12px;border-radius:14px;">
+          <div><div class="bold teal" style="font-size:21px;">Batch #B14 (Baru Masuk)</div><div class="muted">Exp: 30 Jun 2027 &middot; Agen Jaya</div></div>
+          <span class="bold teal num" style="font-size:22px;">+18 Liter</span>
+        </div>` : ''}
+      </div>
+    </div>
+    <div class="thumb-dock">
+      <div class="btn-solid" style="background:var(--danger);">${IC.trash} Basi</div>
+      <div class="btn-solid" style="flex:1;background:var(--teal);">+ Restok Batch FEFO</div>
+    </div>
+  `;
+
+  const restokModalInner = `
+    <div class="between"><span class="bold teal" style="font-size:25px;">+ Tambah Stok / Restok FEFO</span><span class="muted">Syifa &middot; HP 1</span></div>
+    <div class="inp between"><div><div class="muted" style="font-size:17px;">Produk Dipilih</div><div class="bold" style="font-size:22px;">Minyak Goreng 1L (Stok: 6 L)</div></div>${IC.chev}</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div class="inp"><div class="muted" style="font-size:17px;">Qty Masuk</div><div class="bold teal num" style="font-size:24px;">+18 Liter</div></div>
+      <div class="inp"><div class="muted" style="font-size:17px;">Harga Modal / L</div><div class="bold num" style="font-size:24px;">Rp15.800</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div class="inp"><div class="muted" style="font-size:17px;">Kedaluwarsa</div><div class="bold num" style="font-size:22px;">30 Jun 2027</div></div>
+      <div class="inp"><div class="muted" style="font-size:17px;">Supplier</div><div class="bold" style="font-size:22px;">Agen Jaya</div></div>
+    </div>
+    <div class="card-flat" style="background:var(--sky-soft);">
+      <div class="between"><span class="sky bold" style="font-size:20px;">Total Kulakan</span><span class="bold sky num" style="font-size:23px;">Rp284.400</span></div>
+      <div class="row gap8" style="margin-top:8px;">
+        <span class="pill" style="background:var(--sky);color:#fff;">Dana Pribadi (Default)</span>
+        <span class="pill">Potong Kas Laci</span>
+      </div>
+      <div class="muted" style="margin-top:6px;color:var(--sky);font-size:18px;">Tidak memotong Kas Laci agar Tutup Kas akurat.</div>
+    </div>
+    <div class="btn-solid" style="background:var(--teal);width:100%;">Simpan Stok Masuk (+18 L &rarr; 24 L)</div>
+  `;
+
+  const priceHistoryHtml = () => `
+    <div class="scroll-area">
+      <div class="between"><span class="bold" style="font-size:26px;">&lsaquo; Riwayat Perubahan Harga</span><span class="pill sky">Otomatis</span></div>
+      <div class="card" style="background:var(--teal-soft);">
+        <div class="between"><span class="bold" style="font-size:24px;">Minyak Goreng 1L</span><span class="pill amber" style="background:var(--amber-soft);">+Rp1.000</span></div>
+        <div class="between" style="margin-top:10px;font-size:22px;">
+          <span>Jual: Rp17.000 &rarr; <strong class="teal">Rp18.000</strong></span>
+          <span class="muted">Modal Rp15.800</span>
+        </div>
+        <div class="muted" style="margin-top:8px;">Hari ini 09:05 &middot; Syifa (HP 1) &middot; Harga modal kulakan naik</div>
+      </div>
+      <div class="card">
+        <div class="between"><span class="bold" style="font-size:23px;">Bawang Merah (kg)</span><span class="pill amber" style="background:var(--amber-soft);">+Rp2.000</span></div>
+        <div class="between" style="margin-top:10px;font-size:21px;">
+          <span>Jual: Rp38.000 &rarr; <strong class="teal">Rp40.000</strong></span>
+          <span class="muted">Modal Rp32.000</span>
+        </div>
+        <div class="muted" style="margin-top:8px;">Kemarin &middot; Syifa (HP 1) &middot; Harga pasar naik</div>
+      </div>
+    </div>
+    <div class="thumb-dock"><div class="btn-solid" style="flex:1;background:var(--slate);">Tercatat Otomatis ke Log Audit</div></div>
+  `;
+
+  // Timeline routing with smooth tweens
+  if (t < s1) {
+    pill.textContent = 'Profil Kasir, Device & Printer';
+    setTopTab(3, 'laporan');
+    const e = easeOutCubic(prog(t, 0, 0.45));
+    vp.innerHTML = `<div class="layer" style="opacity:${e.toFixed(3)};transform:translateY(${((1-e)*24).toFixed(1)}px);">${settingsHtml()}</div>`;
+  } else if (t < s2) {
+    pill.textContent = 'Tab Toko > Produk (Grid / List)';
+    const pTab = easeInOutCubic(prog(t, s1, 0.35));
+    setTopTab(3 * (1 - pTab), 'toko');
+    const filterBasi = t > s1 + 4.2 && t < s1 + 7.5;
+    const isList = t >= s1 + 7.5 && t < s1 + 11.0;
+    const x = (1 - pTab) * 36;
+    vp.innerHTML = `<div class="layer" style="transform:translateX(${x.toFixed(1)}px);opacity:${(0.3+0.7*pTab).toFixed(3)};">${produkListHtml(isList, filterBasi)}</div>`;
+  } else if (t < s3) {
+    pill.textContent = 'Tambah Kangkung ke Katalog';
+    setTopTab(0, 'toko');
+    const pPush = prog(t, s2, 0.38);
+    vp.innerHTML = pushLayerWrap(produkListHtml(false, false), formKangkungHtml(), pPush);
+  } else if (t < s4) {
+    pill.textContent = 'Form Tambah Stok / Restok FEFO';
+    setTopTab(0, 'toko');
+    const pPush = prog(t, s3, 0.36);
+    const saved = t >= s4 - 2.6;
+    const pOpen = saved ? 1 - prog(t, s4 - 2.6, 0.32) : prog(t, s3 + 3.2, 0.38);
+    const base = pushLayerWrap(produkListHtml(false, false), detailMinyakHtml(saved ? '24 Liter' : '6 Liter', 'Rp17.000'), pPush);
+    vp.innerHTML = base + modalWrap(restokModalInner, pOpen);
+  } else {
+    pill.textContent = 'Ubah Harga & Riwayat Perubahan Harga';
+    setTopTab(0, 'toko');
+    const pPush = prog(t, s4 + 4.8, 0.38);
+    vp.innerHTML = pushLayerWrap(detailMinyakHtml('24 Liter', 'Rp18.000'), priceHistoryHtml(), pPush);
+  }
+}
+
+window.__renderAt = function(t) {
+  const pct = clamp(t / DATA.duration) * 100;
+  document.getElementById('progFill').style.width = pct.toFixed(2) + '%';
+  renderScene(t);
+  updateCaption(t);
+};
+window.__HYPERFRAMES_SEEK__ = window.__renderAt;
+window.__HYPERFRAMES_DURATION__ = DATA.duration;
+window.__renderAt(1.6);
+</script>
+</body>
+</html>

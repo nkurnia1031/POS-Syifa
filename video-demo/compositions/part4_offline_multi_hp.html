@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>POS-Syifa Part 4/4: Offline, Multi-HP &amp; Laporan</title>
+<style>
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('file:///usr/share/fonts/truetype/remy-style-packs/PlusJakartaSans-Regular.ttf') format('truetype');
+  font-weight: 400 600;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('file:///usr/share/fonts/truetype/remy-style-packs/PlusJakartaSans-Bold.ttf') format('truetype');
+  font-weight: 700 800;
+  font-style: normal;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: radial-gradient(circle at 50% 18%, #F8FAFC 0%, #E2E8F0 100%);
+  color: #0F172A;
+  -webkit-font-smoothing: antialiased;
+}
+.stage {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+}
+.progress-track {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 10px;
+  background: rgba(15, 23, 42, 0.08);
+  z-index: 60;
+}
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: #0F766E;
+}
+.top-pill {
+  position: absolute;
+  top: 34px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #FFFFFF;
+  border: 2px solid #E2E8F0;
+  border-radius: 999px;
+  padding: 12px 28px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 26px;
+  font-weight: 700;
+  color: #0F172A;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  z-index: 50;
+  white-space: nowrap;
+}
+.top-pill .ep-dot {
+  width: 14px; height: 14px;
+  border-radius: 999px;
+  background: #0F766E;
+}
+.camera-wrap {
+  position: absolute;
+  top: 126px;
+  left: 0;
+  width: 1080px;
+  height: 1490px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: 50% 50%;
+}
+.phone-frame {
+  position: relative;
+  width: 780px;
+  height: 1370px;
+  background: #F8FAFC;
+  border-radius: 56px;
+  border: 14px solid #0F172A;
+  box-shadow: 0 32px 72px rgba(15, 23, 42, 0.18);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.status-bar {
+  height: 44px;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #0F172A;
+}
+.app-bar {
+  height: 86px;
+  background: #FFFFFF;
+  border-bottom: 2px solid #E2E8F0;
+  padding: 0 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.app-title { font-size: 32px; font-weight: 800; color: #0F172A; }
+.conn-chip {
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 20px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.conn-online { background: rgba(16, 185, 129, 0.15); color: #0F766E; }
+.conn-offline { background: #FEF3C7; color: #92400E; }
+.conn-dot { width: 10px; height: 10px; border-radius: 999px; background: currentColor; }
+.screen-body {
+  flex: 1;
+  position: relative;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow: hidden;
+}
+.bottom-nav {
+  height: 112px;
+  background: #FFFFFF;
+  border-top: 2px solid #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 10px;
+}
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #475569;
+  width: 132px;
+}
+.nav-item.active { color: #0F766E; }
+.nav-item.active-sky { color: #0369A1; }
+.nav-item.active-amber { color: #92400E; }
+.nav-scan {
+  width: 96px; height: 70px;
+  border-radius: 18px;
+  background: #0F766E;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  letter-spacing: 0.5px;
+  font-weight: 800;
+}
+.card {
+  background: #FFFFFF;
+  border: 2px solid #E2E8F0;
+  border-radius: 20px;
+  padding: 18px 20px;
+}
+.tabular { font-variant-numeric: tabular-nums; font-weight: 800; }
+.btn-primary {
+  background: #0F766E;
+  color: #FFFFFF;
+  border-radius: 16px;
+  padding: 18px 24px;
+  font-size: 24px;
+  font-weight: 800;
+  text-align: center;
+}
+.btn-sky { background: #0369A1; color: #FFFFFF; border-radius: 16px; padding: 18px 24px; font-size: 24px; font-weight: 800; text-align: center; }
+.btn-amber { background: #92400E; color: #FFFFFF; border-radius: 16px; padding: 18px 24px; font-size: 24px; font-weight: 800; text-align: center; }
+.btn-outline {
+  background: #FFFFFF;
+  border: 2px solid #CBD5E1;
+  color: #0F172A;
+  border-radius: 16px;
+  padding: 16px 20px;
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+}
+.highlight-ring {
+  box-shadow: 0 0 0 6px rgba(15, 118, 110, 0.35), 0 10px 28px rgba(15, 118, 110, 0.18);
+  border-color: #0F766E !important;
+}
+.highlight-sky {
+  box-shadow: 0 0 0 6px rgba(2, 132, 199, 0.35), 0 10px 28px rgba(2, 132, 199, 0.18);
+  border-color: #0369A1 !important;
+}
+.highlight-amber {
+  box-shadow: 0 0 0 6px rgba(217, 119, 6, 0.35), 0 10px 28px rgba(217, 119, 6, 0.18);
+  border-color: #92400E !important;
+}
+.spotlight-dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.48);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+.sheet-overlay {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  background: #FFFFFF;
+  border-top-left-radius: 32px;
+  border-top-right-radius: 32px;
+  border-top: 3px solid #E2E8F0;
+  padding: 26px 26px 34px;
+  box-shadow: 0 -20px 50px rgba(15, 23, 42, 0.22);
+  z-index: 30;
+  transform: translateY(105%);
+}
+.tap-ripple {
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  border-radius: 999px;
+  border: 6px solid #0F766E;
+  background: rgba(16, 185, 129, 0.25);
+  transform: translate(-50%, -50%) scale(0.2);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 70;
+}
+.arrow-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 65;
+}
+.bumper {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #0F766E 0%, #0D5C56 100%);
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px;
+  text-align: center;
+  z-index: 90;
+}
+.bumper-badge {
+  background: rgba(255, 255, 255, 0.16);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  padding: 12px 30px;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  margin-bottom: 28px;
+}
+.bumper-title {
+  font-size: 74px;
+  font-weight: 800;
+  line-height: 1.12;
+  margin-bottom: 20px;
+}
+.bumper-sub {
+  font-size: 32px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 820px;
+  line-height: 1.4;
+}
+.caption-box {
+  position: absolute;
+  left: 48px;
+  right: 48px;
+  bottom: 62px;
+  min-height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 80;
+  pointer-events: none;
+}
+.caption-line {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 14px;
+  background: rgba(15, 23, 42, 0.78);
+  padding: 18px 28px;
+  border-radius: 24px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.35);
+}
+.cap-word {
+  font-size: 42px;
+  font-weight: 800;
+  color: #FFFFFF;
+  text-shadow: 0 3px 8px rgba(0,0,0,0.6);
+  display: inline-block;
+  transform-origin: center;
+}
+.cap-word.active {
+  color: #FACC15;
+  transform: scale(1.08);
+}
+.cap-word.active-em {
+  color: #10B981;
+  transform: scale(1.08);
+}
+
+.dual-stage {
+  position: absolute;
+  top: 120px; left: 40px; right: 40px; height: 1460px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+.server-node {
+  width: 640px;
+  background: #FFFFFF;
+  border: 3px solid #E2E8F0;
+  border-radius: 26px;
+  padding: 20px 26px;
+  text-align: center;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+}
+.phones-row {
+  display: flex;
+  gap: 24px;
+  width: 100%;
+  justify-content: center;
+}
+.mini-phone {
+  width: 470px;
+  height: 980px;
+  background: #F8FAFC;
+  border: 10px solid #0F172A;
+  border-radius: 40px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.16);
+}
+.mini-bar {
+  background: #FFFFFF;
+  border-bottom: 2px solid #E2E8F0;
+  padding: 16px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.mini-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+.tx-pill {
+  background: #FFFFFF;
+  border: 2px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.report-wrap {
+  position: absolute;
+  top: 112px; left: 0; width: 1080px; height: 1490px;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="progress-track"><div class="progress-bar" id="pbar"></div></div>
+  <div class="top-pill"><span class="ep-dot"></span>POS-Syifa • 4/4: Offline &amp; Multi-HP</div>
+
+  <!-- Scene 1: Split 2 HP Offline -> Online Sync -->
+  <div class="dual-stage" id="dual-stage">
+    <div class="server-node" id="server-node">
+      <div style="font-size:20px;color:#475569;font-weight:700;">Server Cloud POS-Syifa (Append-Only UUID)</div>
+      <div style="font-size:30px;font-weight:800;margin-top:4px;" id="server-status">Menunggu Koneksi Internet...</div>
+    </div>
+
+    <div class="phones-row" style="margin-top:90px;">
+      <div class="mini-phone" id="mini-hp1">
+        <div class="mini-bar">
+          <strong style="font-size:24px;">HP 1 (Kasir)</strong>
+          <span class="conn-chip conn-offline" id="hp1-conn" style="font-size:16px;padding:6px 12px;">Offline</span>
+        </div>
+        <div class="mini-body">
+          <div class="tx-pill highlight-ring" id="hp1-tx1" style="opacity:0;">
+            <div style="font-size:17px;color:#0F766E;font-weight:800;">Kasir Toko (Lokal HP 1)</div>
+            <div style="font-size:22px;font-weight:800;">Sembako</div>
+            <div class="tabular" style="font-size:28px;color:#0F766E;">Rp45.000</div>
+          </div>
+          <div class="tx-pill" id="hp1-tx2" style="opacity:0;border-color:#0369A1;background:rgba(2,132,199,0.06);">
+            <div style="font-size:17px;color:#0369A1;font-weight:800;">Tersinkron dari HP 2!</div>
+            <div style="font-size:22px;font-weight:800;">Top-Up DANA</div>
+            <div class="tabular" style="font-size:24px;color:#0369A1;">Rp50.000 (+Admin Rp2.000)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mini-phone" id="mini-hp2">
+        <div class="mini-bar">
+          <strong style="font-size:24px;">HP 2 (Pemilik)</strong>
+          <span class="conn-chip conn-offline" id="hp2-conn" style="font-size:16px;padding:6px 12px;">Offline</span>
+        </div>
+        <div class="mini-body">
+          <div class="tx-pill highlight-sky" id="hp2-tx1" style="opacity:0;">
+            <div style="font-size:17px;color:#0369A1;font-weight:800;">Jasa Saldo (Lokal HP 2)</div>
+            <div style="font-size:22px;font-weight:800;">Top-Up DANA</div>
+            <div class="tabular" style="font-size:24px;color:#0369A1;">Rp50.000 (+Admin Rp2.000)</div>
+          </div>
+          <div class="tx-pill" id="hp2-tx2" style="opacity:0;border-color:#0F766E;background:rgba(16,185,129,0.08);">
+            <div style="font-size:17px;color:#0F766E;font-weight:800;">Tersinkron dari HP 1!</div>
+            <div style="font-size:22px;font-weight:800;">Sembako</div>
+            <div class="tabular" style="font-size:28px;color:#0F766E;">Rp45.000</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sync Connector SVG -->
+  <svg class="arrow-layer" viewBox="0 0 1080 1920" id="sync-svg">
+    <defs>
+      <marker id="ah-sync" markerUnits="userSpaceOnUse" markerWidth="30" markerHeight="30" refX="22" refY="15" orient="auto">
+        <path d="M 3 5 L 25 15 L 3 25 L 8 15 Z" fill="#10B981" />
+      </marker>
+      <marker id="ah-sync-sky" markerUnits="userSpaceOnUse" markerWidth="30" markerHeight="30" refX="22" refY="15" orient="auto">
+        <path d="M 3 5 L 25 15 L 3 25 L 8 15 Z" fill="#0369A1" />
+      </marker>
+    </defs>
+    <path id="sync-left" d="M 290 385 Q 290 295 430 270" fill="none" stroke="#10B981" stroke-width="10" stroke-linecap="round" marker-end="url(#ah-sync)" stroke-dasharray="280" stroke-dashoffset="280" opacity="0" />
+    <path id="sync-right" d="M 790 385 Q 790 295 650 270" fill="none" stroke="#0369A1" stroke-width="10" stroke-linecap="round" marker-end="url(#ah-sync-sky)" stroke-dasharray="280" stroke-dashoffset="280" opacity="0" />
+  </svg>
+
+  <!-- Scene 2: Laporan Harian Pemilik + Teaser Cetak Struk -->
+  <div class="report-wrap" id="report-wrap">
+    <div class="phone-frame">
+      <div class="status-bar"><span>18:30</span><span>4G • Tersinkron</span></div>
+      <div class="app-bar">
+        <div class="app-title">Laporan Harian Pemilik</div>
+        <div class="conn-chip conn-online"><span class="conn-dot"></span>Sinkron</div>
+      </div>
+      <div class="screen-body">
+        <div class="card highlight-ring">
+          <div style="font-size:19px;color:#475569;font-weight:700;">Omzet Kasir Toko (Hari Ini)</div>
+          <div class="tabular" style="font-size:40px;color:#0F766E;">Rp153.000</div>
+        </div>
+        <div class="card">
+          <div style="font-size:19px;color:#475569;font-weight:700;">Laba Jasa Saldo (Admin Bersih)</div>
+          <div class="tabular" style="font-size:40px;color:#0369A1;">Rp7.000</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="card">
+            <div style="font-size:18px;color:#475569;font-weight:700;">Kas Tunai Laci</div>
+            <div class="tabular" style="font-size:28px;">Rp605.000</div>
+          </div>
+          <div class="card" style="background:#FEF3C7;border-color:#D97706;">
+            <div style="font-size:18px;color:#92400E;font-weight:700;">Kasbon Aktif</div>
+            <div class="tabular" style="font-size:28px;color:#92400E;">Rp15.000</div>
+          </div>
+        </div>
+        <div class="card">
+          <div style="font-size:19px;font-weight:800;margin-bottom:8px;">Rincian Saldo Digital</div>
+          <div style="display:flex;justify-content:space-between;font-size:21px;margin-bottom:6px;">
+            <span>DANA</span><span class="tabular" style="color:#0369A1;">Rp1.500.000</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:21px;">
+            <span>Bank / Transfer</span><span class="tabular" style="color:#0369A1;">Rp2.000.000</span>
+          </div>
+        </div>
+        <div class="btn-outline" id="bt-teaser" style="border-color:#0F766E;color:#0F766E;margin-top:auto;">
+          Siap Cetak Struk Thermal Bluetooth (58mm)
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item"><div>Kasir Toko</div></div>
+        <div class="nav-item"><div>Jasa Saldo</div></div>
+        <div class="nav-scan">SCAN</div>
+        <div class="nav-item"><div>Kasbon</div></div>
+        <div class="nav-item active"><div>Laporan</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bumper" id="bumper">
+    <div class="bumper-badge">POS-Syifa • Episode 4/4</div>
+    <div class="bumper-title">Offline-First,<br>Multi-HP &amp; Laporan</div>
+    <div class="bumper-sub">Tetap jualan tanpa sinyal, sinkron saling melengkapi antar HP, plus laporan harian rapi.</div>
+  </div>
+
+  <div class="caption-box" id="caption-box"></div>
+</div>
+
+<script>
+const DURATION = 45.15;
+const WORDS = [{"word": "Terakhir", "start": 2.2, "end": 2.766}, {"word": "bagian", "start": 2.766, "end": 3.19}, {"word": "empat", "start": 3.19, "end": 3.544}, {"word": "dari", "start": 3.544, "end": 3.827}, {"word": "empat,", "start": 3.827, "end": 4.357}, {"word": "keunggulan", "start": 4.357, "end": 5.064}, {"word": "offline-first", "start": 5.064, "end": 5.983}, {"word": "dan", "start": 5.983, "end": 6.196}, {"word": "multi", "start": 6.196, "end": 6.549}, {"word": "HP", "start": 6.549, "end": 6.691}, {"word": "di", "start": 6.691, "end": 6.832}, {"word": "POS-Syifa,", "start": 6.832, "end": 7.645}, {"word": "Kak", "start": 7.645, "end": 7.857}, {"word": "Syifa.", "start": 7.857, "end": 8.565}, {"word": "Saat", "start": 8.565, "end": 8.848}, {"word": "internet", "start": 8.848, "end": 9.413}, {"word": "mati,", "start": 9.413, "end": 9.873}, {"word": "HP", "start": 9.873, "end": 10.014}, {"word": "satu", "start": 10.014, "end": 10.297}, {"word": "tetap", "start": 10.297, "end": 10.651}, {"word": "lancar", "start": 10.651, "end": 11.075}, {"word": "mencatat", "start": 11.075, "end": 11.641}, {"word": "sembako", "start": 11.641, "end": 12.136}, {"word": "empat", "start": 12.136, "end": 12.49}, {"word": "puluh", "start": 12.49, "end": 12.843}, {"word": "lima", "start": 12.843, "end": 13.126}, {"word": "ribu", "start": 13.126, "end": 13.409}, {"word": "rupiah,", "start": 13.409, "end": 14.01}, {"word": "dan", "start": 14.01, "end": 14.222}, {"word": "HP", "start": 14.222, "end": 14.364}, {"word": "dua", "start": 14.364, "end": 14.576}, {"word": "tetap", "start": 14.576, "end": 14.929}, {"word": "bisa", "start": 14.929, "end": 15.212}, {"word": "catat", "start": 15.212, "end": 15.566}, {"word": "Top-Up", "start": 15.566, "end": 15.99}, {"word": "DANA", "start": 15.99, "end": 16.273}, {"word": "lima", "start": 16.273, "end": 16.556}, {"word": "puluh", "start": 16.556, "end": 16.909}, {"word": "ribu", "start": 16.909, "end": 17.192}, {"word": "dengan", "start": 17.192, "end": 17.617}, {"word": "admin", "start": 17.617, "end": 17.97}, {"word": "dua", "start": 17.97, "end": 18.182}, {"word": "ribu.", "start": 18.182, "end": 18.819}, {"word": "Begitu", "start": 18.819, "end": 19.243}, {"word": "internet", "start": 19.243, "end": 19.809}, {"word": "nyala", "start": 19.809, "end": 20.163}, {"word": "lagi,", "start": 20.163, "end": 20.622}, {"word": "kedua", "start": 20.622, "end": 20.976}, {"word": "HP", "start": 20.976, "end": 21.117}, {"word": "langsung", "start": 21.117, "end": 21.683}, {"word": "sinkron", "start": 21.683, "end": 22.178}, {"word": "otomatis", "start": 22.178, "end": 22.744}, {"word": "ke", "start": 22.744, "end": 22.885}, {"word": "server", "start": 22.885, "end": 23.31}, {"word": "dan", "start": 23.31, "end": 23.522}, {"word": "datanya", "start": 23.522, "end": 24.017}, {"word": "saling", "start": 24.017, "end": 24.441}, {"word": "melengkapi", "start": 24.441, "end": 25.148}, {"word": "tanpa", "start": 25.148, "end": 25.502}, {"word": "saling", "start": 25.502, "end": 25.926}, {"word": "menimpa.", "start": 25.926, "end": 26.775}, {"word": "Kak", "start": 26.775, "end": 26.987}, {"word": "Syifa", "start": 26.987, "end": 27.34}, {"word": "bisa", "start": 27.34, "end": 27.623}, {"word": "langsung", "start": 27.623, "end": 28.189}, {"word": "buka", "start": 28.189, "end": 28.472}, {"word": "Laporan", "start": 28.472, "end": 28.967}, {"word": "Harian", "start": 28.967, "end": 29.391}, {"word": "Pemilik", "start": 29.391, "end": 29.886}, {"word": "untuk", "start": 29.886, "end": 30.24}, {"word": "melihat", "start": 30.24, "end": 30.735}, {"word": "Omzet", "start": 30.735, "end": 31.089}, {"word": "Toko,", "start": 31.089, "end": 31.548}, {"word": "Laba", "start": 31.548, "end": 31.831}, {"word": "Jasa", "start": 31.831, "end": 32.114}, {"word": "Saldo,", "start": 32.114, "end": 32.644}, {"word": "posisi", "start": 32.644, "end": 33.069}, {"word": "Kas", "start": 33.069, "end": 33.281}, {"word": "Tunai,", "start": 33.281, "end": 33.811}, {"word": "rincian", "start": 33.811, "end": 34.306}, {"word": "Saldo", "start": 34.306, "end": 34.66}, {"word": "Digital,", "start": 34.66, "end": 35.332}, {"word": "hingga", "start": 35.332, "end": 35.756}, {"word": "total", "start": 35.756, "end": 36.11}, {"word": "Kasbon", "start": 36.11, "end": 36.534}, {"word": "aktif,", "start": 36.534, "end": 37.064}, {"word": "plus", "start": 37.064, "end": 37.347}, {"word": "siap", "start": 37.347, "end": 37.63}, {"word": "cetak", "start": 37.63, "end": 37.984}, {"word": "struk", "start": 37.984, "end": 38.337}, {"word": "Bluetooth.", "start": 38.337, "end": 39.327}, {"word": "Gimana", "start": 39.327, "end": 39.752}, {"word": "Kak", "start": 39.752, "end": 39.964}, {"word": "Syifa,", "start": 39.964, "end": 40.494}, {"word": "siap", "start": 40.494, "end": 40.777}, {"word": "kita", "start": 40.777, "end": 41.06}, {"word": "lanjut", "start": 41.06, "end": 41.484}, {"word": "ke", "start": 41.484, "end": 41.626}, {"word": "tahap", "start": 41.626, "end": 41.979}, {"word": "berikutnya?", "start": 41.979, "end": 43.04}];
+
+function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+function prog(t, t0, t1) { return clamp((t - t0) / Math.max(0.001, t1 - t0), 0, 1); }
+function easeOut(x) { return 1 - Math.pow(1 - clamp(x, 0, 1), 3); }
+function easeInOut(x) {
+  x = clamp(x, 0, 1);
+  return x < 0.5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3)/2;
+}
+function formatRp(n) {
+  const neg = n < 0 ? '-' : '';
+  const s = Math.round(Math.abs(n)).toString();
+  let out = '';
+  for (let i = 0; i < s.length; i++) {
+    const fromEnd = s.length - i;
+    out += s[i];
+    if (fromEnd > 1 && fromEnd % 3 === 1) out += '.';
+  }
+  return neg + 'Rp' + out;
+}
+function renderCaption(t, words, altEmerald) {
+  const box = document.getElementById('caption-box');
+  if (!box) return;
+  let activeIdx = -1;
+  for (let i = 0; i < words.length; i++) {
+    if (t >= words[i].start && t < words[i].end) { activeIdx = i; break; }
+  }
+  if (activeIdx < 0) {
+    box.style.opacity = '0';
+    return;
+  }
+  const chunkSize = 4;
+  const chunkStart = Math.floor(activeIdx / chunkSize) * chunkSize;
+  const chunk = words.slice(chunkStart, Math.min(words.length, chunkStart + chunkSize));
+  box.style.opacity = '1';
+  const activeCls = altEmerald ? 'active-em' : 'active';
+  box.innerHTML = '<div class="caption-line">' + chunk.map((w, j) => {
+    const isAct = (chunkStart + j) === activeIdx;
+    return `<span class="cap-word ${isAct ? activeCls : ''}">${w.word}</span>`;
+  }).join('') + '</div>';
+}
+function setDynamicArrow(el, d, ap, op) {
+  if (!el) return;
+  if (op <= 0.001) { el.style.opacity = '0'; return; }
+  el.setAttribute('d', d);
+  const len = Math.max(1, el.getTotalLength());
+  el.setAttribute('stroke-dasharray', String(len));
+  el.setAttribute('stroke-dashoffset', String(len * (1 - ap)));
+  el.style.opacity = String(op);
+}
+function renderRipple(id, t, tTap, x, y) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const p = prog(t, tTap, tTap + 0.55);
+  if (p <= 0 || p >= 1) { el.style.opacity = '0'; return; }
+  el.style.left = x + 'px';
+  el.style.top = y + 'px';
+  el.style.opacity = String((1 - p) * 0.9);
+  el.style.transform = `translate(-50%, -50%) scale(${0.3 + p * 1.15})`;
+}
+function renderBumper(t, bumperEnd) {
+  const el = document.getElementById('bumper');
+  if (!el) return;
+  if (t < bumperEnd - 0.35) {
+    el.style.opacity = '1';
+    el.style.transform = `scale(${1 + prog(t, 0, bumperEnd) * 0.04})`;
+  } else {
+    const p = easeOut(prog(t, bumperEnd - 0.35, bumperEnd));
+    el.style.opacity = String(1 - p);
+    el.style.transform = `translateY(${-p * 60}px) scale(${1.04 + p * 0.04})`;
+  }
+}
+
+
+window.__HYPERFRAMES_DURATION__ = DURATION;
+window.__HYPERFRAMES_SEEK__ = function(t) {
+  document.getElementById('pbar').style.width = (clamp(t / DURATION, 0, 1) * 100) + '%';
+  renderBumper(t, 2.2);
+  renderCaption(t, WORDS, true);
+
+  const inReport = t >= 26.5;
+  const repFade = easeOut(prog(t, 26.5, 27.2));
+  document.getElementById('dual-stage').style.opacity = String(1 - repFade);
+  document.getElementById('sync-svg').style.opacity = String(1 - repFade);
+  document.getElementById('report-wrap').style.opacity = String(repFade);
+
+  // Offline recordings
+  document.getElementById('hp1-tx1').style.opacity = String(easeOut(prog(t, 9.0, 9.6)));
+  document.getElementById('hp2-tx1').style.opacity = String(easeOut(prog(t, 13.2, 13.8)));
+
+  // Online sync (18.5s)
+  const isOnline = t >= 18.5;
+  ['hp1-conn', 'hp2-conn'].forEach(id => {
+    const el = document.getElementById(id);
+    el.textContent = isOnline ? 'Online' : 'Offline';
+    el.className = 'conn-chip ' + (isOnline ? 'conn-online' : 'conn-offline');
+  });
+
+  const srv = document.getElementById('server-node');
+  const srvTxt = document.getElementById('server-status');
+  if (t >= 20.8) {
+    srv.classList.add('highlight-ring');
+    srvTxt.textContent = 'Sinkron Selesai! Data Saling Melengkapi';
+    srvTxt.style.color = '#0F766E';
+  } else if (isOnline) {
+    srv.classList.add('highlight-ring');
+    srvTxt.textContent = 'Menyinkronkan HP 1 & HP 2...';
+    srvTxt.style.color = '#0369A1';
+  } else {
+    srv.classList.remove('highlight-ring');
+    srvTxt.textContent = 'Offline (Tersimpan Lokal di Tiap HP)';
+    srvTxt.style.color = '#92400E';
+  }
+
+  const sl = document.getElementById('sync-left');
+  const sr = document.getElementById('sync-right');
+  if (t >= 18.6 && t < 26.5) {
+    const sp = easeOut(prog(t, 18.6, 20.0));
+    const r1 = document.getElementById('mini-hp1').getBoundingClientRect();
+    const r2 = document.getElementById('mini-hp2').getBoundingClientRect();
+    const rs = srv.getBoundingClientRect();
+    const d1 = `M ${r1.left + r1.width * 0.5} ${r1.top - 8} Q ${r1.left + r1.width * 0.5} ${rs.bottom + 42} ${rs.left + rs.width * 0.30} ${rs.bottom + 14}`;
+    const d2 = `M ${r2.left + r2.width * 0.5} ${r2.top - 8} Q ${r2.left + r2.width * 0.5} ${rs.bottom + 42} ${rs.left + rs.width * 0.70} ${rs.bottom + 14}`;
+    setDynamicArrow(sl, d1, sp, 1);
+    setDynamicArrow(sr, d2, sp, 1);
+  } else {
+    sl.style.opacity = '0'; sr.style.opacity = '0';
+  }
+
+  // Complementary records appear on opposite phones
+  const compFade = easeOut(prog(t, 20.8, 21.6));
+  document.getElementById('hp1-tx2').style.opacity = String(compFade);
+  document.getElementById('hp2-tx2').style.opacity = String(compFade);
+
+  // Highlight Bluetooth teaser near end
+  const bt = document.getElementById('bt-teaser');
+  if (t >= 37.0) bt.classList.add('highlight-ring');
+  else bt.classList.remove('highlight-ring');
+};
+window.__HYPERFRAMES_SEEK__(0);
+</script>
+</body>
+</html>

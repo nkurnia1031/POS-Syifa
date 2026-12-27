@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>POS-Syifa Part 1/4: Kasir Toko</title>
+<style>
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('file:///usr/share/fonts/truetype/remy-style-packs/PlusJakartaSans-Regular.ttf') format('truetype');
+  font-weight: 400 600;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('file:///usr/share/fonts/truetype/remy-style-packs/PlusJakartaSans-Bold.ttf') format('truetype');
+  font-weight: 700 800;
+  font-style: normal;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: radial-gradient(circle at 50% 18%, #F8FAFC 0%, #E2E8F0 100%);
+  color: #0F172A;
+  -webkit-font-smoothing: antialiased;
+}
+.stage {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+}
+.progress-track {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 10px;
+  background: rgba(15, 23, 42, 0.08);
+  z-index: 60;
+}
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: #0F766E;
+}
+.top-pill {
+  position: absolute;
+  top: 34px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #FFFFFF;
+  border: 2px solid #E2E8F0;
+  border-radius: 999px;
+  padding: 12px 28px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 26px;
+  font-weight: 700;
+  color: #0F172A;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  z-index: 50;
+  white-space: nowrap;
+}
+.top-pill .ep-dot {
+  width: 14px; height: 14px;
+  border-radius: 999px;
+  background: #0F766E;
+}
+.camera-wrap {
+  position: absolute;
+  top: 126px;
+  left: 0;
+  width: 1080px;
+  height: 1490px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: 50% 50%;
+}
+.phone-frame {
+  position: relative;
+  width: 780px;
+  height: 1370px;
+  background: #F8FAFC;
+  border-radius: 56px;
+  border: 14px solid #0F172A;
+  box-shadow: 0 32px 72px rgba(15, 23, 42, 0.18);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.status-bar {
+  height: 44px;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #0F172A;
+}
+.app-bar {
+  height: 86px;
+  background: #FFFFFF;
+  border-bottom: 2px solid #E2E8F0;
+  padding: 0 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.app-title { font-size: 32px; font-weight: 800; color: #0F172A; }
+.conn-chip {
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 20px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.conn-online { background: rgba(16, 185, 129, 0.15); color: #0F766E; }
+.conn-offline { background: #FEF3C7; color: #92400E; }
+.conn-dot { width: 10px; height: 10px; border-radius: 999px; background: currentColor; }
+.screen-body {
+  flex: 1;
+  position: relative;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow: hidden;
+}
+.bottom-nav {
+  height: 112px;
+  background: #FFFFFF;
+  border-top: 2px solid #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 10px;
+}
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #475569;
+  width: 132px;
+}
+.nav-item.active { color: #0F766E; }
+.nav-item.active-sky { color: #0369A1; }
+.nav-item.active-amber { color: #92400E; }
+.nav-scan {
+  width: 96px; height: 70px;
+  border-radius: 18px;
+  background: #0F766E;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  letter-spacing: 0.5px;
+  font-weight: 800;
+}
+.card {
+  background: #FFFFFF;
+  border: 2px solid #E2E8F0;
+  border-radius: 20px;
+  padding: 18px 20px;
+}
+.tabular { font-variant-numeric: tabular-nums; font-weight: 800; }
+.btn-primary {
+  background: #0F766E;
+  color: #FFFFFF;
+  border-radius: 16px;
+  padding: 18px 24px;
+  font-size: 24px;
+  font-weight: 800;
+  text-align: center;
+}
+.btn-sky { background: #0369A1; color: #FFFFFF; border-radius: 16px; padding: 18px 24px; font-size: 24px; font-weight: 800; text-align: center; }
+.btn-amber { background: #92400E; color: #FFFFFF; border-radius: 16px; padding: 18px 24px; font-size: 24px; font-weight: 800; text-align: center; }
+.btn-outline {
+  background: #FFFFFF;
+  border: 2px solid #CBD5E1;
+  color: #0F172A;
+  border-radius: 16px;
+  padding: 16px 20px;
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+}
+.highlight-ring {
+  box-shadow: 0 0 0 6px rgba(15, 118, 110, 0.35), 0 10px 28px rgba(15, 118, 110, 0.18);
+  border-color: #0F766E !important;
+}
+.highlight-sky {
+  box-shadow: 0 0 0 6px rgba(2, 132, 199, 0.35), 0 10px 28px rgba(2, 132, 199, 0.18);
+  border-color: #0369A1 !important;
+}
+.highlight-amber {
+  box-shadow: 0 0 0 6px rgba(217, 119, 6, 0.35), 0 10px 28px rgba(217, 119, 6, 0.18);
+  border-color: #92400E !important;
+}
+.spotlight-dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.48);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+.sheet-overlay {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  background: #FFFFFF;
+  border-top-left-radius: 32px;
+  border-top-right-radius: 32px;
+  border-top: 3px solid #E2E8F0;
+  padding: 26px 26px 34px;
+  box-shadow: 0 -20px 50px rgba(15, 23, 42, 0.22);
+  z-index: 30;
+  transform: translateY(105%);
+}
+.tap-ripple {
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  border-radius: 999px;
+  border: 6px solid #0F766E;
+  background: rgba(16, 185, 129, 0.25);
+  transform: translate(-50%, -50%) scale(0.2);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 70;
+}
+.arrow-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 65;
+}
+.bumper {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #0F766E 0%, #0D5C56 100%);
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px;
+  text-align: center;
+  z-index: 90;
+}
+.bumper-badge {
+  background: rgba(255, 255, 255, 0.16);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  padding: 12px 30px;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  margin-bottom: 28px;
+}
+.bumper-title {
+  font-size: 74px;
+  font-weight: 800;
+  line-height: 1.12;
+  margin-bottom: 20px;
+}
+.bumper-sub {
+  font-size: 32px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 820px;
+  line-height: 1.4;
+}
+.caption-box {
+  position: absolute;
+  left: 48px;
+  right: 48px;
+  bottom: 62px;
+  min-height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 80;
+  pointer-events: none;
+}
+.caption-line {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 14px;
+  background: rgba(15, 23, 42, 0.78);
+  padding: 18px 28px;
+  border-radius: 24px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.35);
+}
+.cap-word {
+  font-size: 42px;
+  font-weight: 800;
+  color: #FFFFFF;
+  text-shadow: 0 3px 8px rgba(0,0,0,0.6);
+  display: inline-block;
+  transform-origin: center;
+}
+.cap-word.active {
+  color: #FACC15;
+  transform: scale(1.08);
+}
+.cap-word.active-em {
+  color: #10B981;
+  transform: scale(1.08);
+}
+
+.scanner-card {
+  position: relative;
+  height: 280px;
+  border-radius: 22px;
+  background: #0F172A;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  flex-direction: column;
+  gap: 10px;
+}
+.scan-frame {
+  width: 440px; height: 150px;
+  border: 4px solid #10B981;
+  border-radius: 18px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(16, 185, 129, 0.08);
+}
+.scan-laser {
+  position: absolute;
+  left: 16px; right: 16px;
+  height: 4px;
+  background: #10B981;
+  box-shadow: 0 0 14px #10B981;
+}
+.prod-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.prod-card {
+  background: #FFFFFF;
+  border: 2px solid #E2E8F0;
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+}
+.qty-badge {
+  position: absolute;
+  top: 12px; right: 12px;
+  background: #0F766E;
+  color: #FFFFFF;
+  font-size: 20px;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 10px;
+  opacity: 0;
+}
+.cart-bar {
+  margin-top: auto;
+  background: #FFFFFF;
+  border: 2px solid #0F766E;
+  border-radius: 20px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="progress-track"><div class="progress-bar" id="pbar"></div></div>
+  <div class="top-pill"><span class="ep-dot"></span>POS-Syifa • 1/4: Kasir Toko</div>
+
+  <div class="camera-wrap" id="camera">
+    <div class="phone-frame">
+      <div class="status-bar"><span>09:15</span><span>4G • 94%</span></div>
+      <div class="app-bar">
+        <div class="app-title">Kasir Toko</div>
+        <div class="conn-chip conn-online"><span class="conn-dot"></span>Online</div>
+      </div>
+
+      <div class="screen-body">
+        <div class="scanner-card" id="scanner-box">
+          <div style="font-size:20px;color:#94A3B8;font-weight:700;">Kamera Scan Barcode HP</div>
+          <div class="scan-frame">
+            <div class="scan-laser" id="laser"></div>
+            <div id="scan-label" style="font-size:26px;font-weight:800;color:#FFFFFF;">Arahkan ke barcode...</div>
+          </div>
+          <div id="scan-toast" style="font-size:20px;font-weight:700;color:#10B981;opacity:0;">Terbaca!</div>
+        </div>
+
+        <div class="btn-outline" id="btn-nominal-bebas" style="border-color:#0F766E;color:#0F766E;">
+          + Nominal Bebas (Sayuran &amp; Ikan)
+        </div>
+
+        <div class="prod-grid">
+          <div class="prod-card" id="card-beras">
+            <div class="qty-badge" id="qty-beras">x1</div>
+            <div style="font-size:23px;font-weight:800;">Beras Ramos 5kg</div>
+            <div style="font-size:18px;color:#475569;">Sembako • Stok 18</div>
+            <div class="tabular" style="font-size:24px;color:#0F766E;">Rp68.000</div>
+          </div>
+          <div class="prod-card" id="card-minyak">
+            <div class="qty-badge" id="qty-minyak">x1</div>
+            <div style="font-size:23px;font-weight:800;">Minyak Goreng 1L</div>
+            <div style="font-size:18px;color:#475569;">Sembako • Stok 24</div>
+            <div class="tabular" style="font-size:24px;color:#0F766E;">Rp18.000</div>
+          </div>
+          <div class="prod-card" id="card-indomie">
+            <div class="qty-badge" id="qty-indomie">x1</div>
+            <div style="font-size:23px;font-weight:800;">Indomie Goreng</div>
+            <div style="font-size:18px;color:#475569;">Jajanan • Auto +1</div>
+            <div class="tabular" style="font-size:24px;color:#0F766E;">Rp3.500</div>
+          </div>
+          <div class="prod-card" id="card-sayur">
+            <div class="qty-badge" id="qty-sayur">x1</div>
+            <div style="font-size:23px;font-weight:800;">Sayuran &amp; Ikan</div>
+            <div style="font-size:18px;color:#475569;">Nominal Bebas</div>
+            <div class="tabular" style="font-size:24px;color:#0F766E;" id="price-sayur">Input Rp</div>
+          </div>
+        </div>
+
+        <div class="cart-bar" id="cart-bar">
+          <div>
+            <div style="font-size:19px;color:#475569;font-weight:700;" id="cart-count">0 item di keranjang</div>
+            <div class="tabular" style="font-size:38px;color:#0F766E;" id="cart-total">Rp0</div>
+          </div>
+          <div class="btn-primary" style="padding:16px 34px;">Bayar</div>
+        </div>
+
+        <div class="spotlight-dim" id="dim-layer"></div>
+
+        <!-- Bottom Sheet Nominal Bebas -->
+        <div class="sheet-overlay" id="sheet-openprice">
+          <div style="font-size:30px;font-weight:800;margin-bottom:14px;">Produk Nominal Bebas</div>
+          <div style="display:flex;gap:10px;margin-bottom:16px;">
+            <div class="btn-primary" style="flex:1;padding:14px;font-size:21px;">Sayuran &amp; Ikan</div>
+            <div class="btn-outline" style="flex:1;padding:14px;font-size:21px;">Jajanan</div>
+          </div>
+          <div class="card" style="background:#F8FAFC;margin-bottom:16px;">
+            <div style="font-size:18px;color:#475569;font-weight:700;">Nominal Harga (Rp)</div>
+            <div class="tabular" style="font-size:44px;color:#0F766E;margin-top:4px;" id="openprice-val">Rp15.000</div>
+          </div>
+          <div class="btn-primary">Masukkan ke Keranjang</div>
+        </div>
+
+        <!-- Bottom Sheet Checkout Tunai -->
+        <div class="sheet-overlay" id="sheet-checkout">
+          <div style="font-size:30px;font-weight:800;margin-bottom:14px;">Checkout Kasir Toko (Tunai)</div>
+          <div class="card" style="background:#F8FAFC;margin-bottom:14px;display:flex;flex-direction:column;gap:8px;font-size:21px;">
+            <div style="display:flex;justify-content:space-between;"><span>Beras Ramos 5kg x1</span><span class="tabular">Rp68.000</span></div>
+            <div style="display:flex;justify-content:space-between;"><span>Minyak Goreng 1L x1</span><span class="tabular">Rp18.000</span></div>
+            <div style="display:flex;justify-content:space-between;"><span>Indomie Goreng x2</span><span class="tabular">Rp7.000</span></div>
+            <div style="display:flex;justify-content:space-between;"><span>Sayuran &amp; Ikan (Bebas)</span><span class="tabular">Rp15.000</span></div>
+            <div style="border-top:2px solid #E2E8F0;padding-top:10px;display:flex;justify-content:space-between;font-size:26px;">
+              <strong>Total Belanja</strong><span class="tabular" style="color:#0F766E;">Rp108.000</span>
+            </div>
+          </div>
+          <div class="card" style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:22px;font-weight:700;color:#475569;">Uang Tunai Diterima</span>
+            <span class="tabular" style="font-size:32px;">Rp150.000</span>
+          </div>
+          <div class="card" id="change-box" style="background:rgba(16,185,129,0.14);border-color:#10B981;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:24px;font-weight:800;color:#0F766E;">Kembalian Otomatis</span>
+            <span class="tabular" style="font-size:40px;color:#0F766E;" id="change-val">Rp42.000</span>
+          </div>
+          <div class="btn-primary" id="checkout-done-btn">Transaksi Tersimpan!</div>
+        </div>
+      </div>
+
+      <div class="bottom-nav">
+        <div class="nav-item active"><div>Kasir Toko</div></div>
+        <div class="nav-item"><div>Jasa Saldo</div></div>
+        <div class="nav-scan">SCAN</div>
+        <div class="nav-item"><div>Kasbon</div></div>
+        <div class="nav-item"><div>Laporan</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Animated Curved Arrow SVG -->
+  <svg class="arrow-layer" viewBox="0 0 1080 1920">
+    <defs>
+      <marker id="ah-em" markerUnits="userSpaceOnUse" markerWidth="30" markerHeight="30" refX="22" refY="15" orient="auto">
+        <path d="M 3 5 L 25 15 L 3 25 L 8 15 Z" fill="#FACC15" />
+      </marker>
+    </defs>
+    <path id="arrow-indomie" d="M 120 1040 Q 210 920 340 970" fill="none" stroke="#FACC15" stroke-width="10" stroke-linecap="round" marker-end="url(#ah-em)" stroke-dasharray="320" stroke-dashoffset="320" opacity="0" />
+    <path id="arrow-change" d="M 110 1320 Q 210 1240 310 1270" fill="none" stroke="#FACC15" stroke-width="10" stroke-linecap="round" marker-end="url(#ah-em)" stroke-dasharray="280" stroke-dashoffset="280" opacity="0" />
+  </svg>
+
+  <div class="tap-ripple" id="ripple1"></div>
+
+  <div class="bumper" id="bumper">
+    <div class="bumper-badge">POS-Syifa • Episode 1/4</div>
+    <div class="bumper-title">Kasir Toko &amp;<br>Scan Kamera HP</div>
+    <div class="bumper-sub">Scan banyak produk otomatis, tambah Sayuran Nominal Bebas, dan hitung kembalian instan.</div>
+  </div>
+
+  <div class="caption-box" id="caption-box"></div>
+</div>
+
+<script>
+const DURATION = 43.05;
+const WORDS = [{"word": "Halo", "start": 2.22, "end": 2.49}, {"word": "Kak", "start": 2.49, "end": 2.693}, {"word": "Syifa!", "start": 2.693, "end": 3.368}, {"word": "Ini", "start": 3.368, "end": 3.57}, {"word": "demo", "start": 3.57, "end": 3.84}, {"word": "bagian", "start": 3.84, "end": 4.245}, {"word": "satu", "start": 4.245, "end": 4.515}, {"word": "dari", "start": 4.515, "end": 4.785}, {"word": "empat,", "start": 4.785, "end": 5.291}, {"word": "Kasir", "start": 5.291, "end": 5.629}, {"word": "Toko", "start": 5.629, "end": 5.899}, {"word": "POS-Syifa.", "start": 5.899, "end": 6.844}, {"word": "Belanja", "start": 6.844, "end": 7.317}, {"word": "sembako", "start": 7.317, "end": 7.789}, {"word": "sekarang", "start": 7.789, "end": 8.329}, {"word": "tinggal", "start": 8.329, "end": 8.802}, {"word": "scan", "start": 8.802, "end": 9.072}, {"word": "pakai", "start": 9.072, "end": 9.409}, {"word": "kamera", "start": 9.409, "end": 9.814}, {"word": "HP.", "start": 9.814, "end": 10.287}, {"word": "Scan", "start": 10.287, "end": 10.557}, {"word": "Beras", "start": 10.557, "end": 10.894}, {"word": "Ramos", "start": 10.894, "end": 11.232}, {"word": "lima", "start": 11.232, "end": 11.502}, {"word": "kilo,", "start": 11.502, "end": 11.941}, {"word": "lanjut", "start": 11.941, "end": 12.346}, {"word": "Minyak", "start": 12.346, "end": 12.751}, {"word": "Goreng", "start": 12.751, "end": 13.156}, {"word": "satu", "start": 13.156, "end": 13.426}, {"word": "liter,", "start": 13.426, "end": 13.932}, {"word": "lalu", "start": 13.932, "end": 14.202}, {"word": "scan", "start": 14.202, "end": 14.472}, {"word": "Indomie", "start": 14.472, "end": 14.945}, {"word": "Goreng", "start": 14.945, "end": 15.35}, {"word": "dua", "start": 15.35, "end": 15.552}, {"word": "kali,", "start": 15.552, "end": 15.991}, {"word": "jumlahnya", "start": 15.991, "end": 16.598}, {"word": "langsung", "start": 16.598, "end": 17.138}, {"word": "naik", "start": 17.138, "end": 17.408}, {"word": "otomatis", "start": 17.408, "end": 17.949}, {"word": "tanpa", "start": 17.949, "end": 18.286}, {"word": "pencet", "start": 18.286, "end": 18.691}, {"word": "tambah.", "start": 18.691, "end": 19.434}, {"word": "Kalau", "start": 19.434, "end": 19.771}, {"word": "ada", "start": 19.771, "end": 19.974}, {"word": "pembeli", "start": 19.974, "end": 20.446}, {"word": "beli", "start": 20.446, "end": 20.716}, {"word": "sayuran", "start": 20.716, "end": 21.189}, {"word": "atau", "start": 21.189, "end": 21.459}, {"word": "ikan", "start": 21.459, "end": 21.729}, {"word": "yang", "start": 21.729, "end": 21.999}, {"word": "harganya", "start": 21.999, "end": 22.539}, {"word": "bebas,", "start": 22.539, "end": 23.045}, {"word": "tinggal", "start": 23.045, "end": 23.518}, {"word": "ketuk", "start": 23.518, "end": 23.855}, {"word": "Nominal", "start": 23.855, "end": 24.328}, {"word": "Bebas,", "start": 24.328, "end": 24.834}, {"word": "pilih", "start": 24.834, "end": 25.171}, {"word": "Sayuran", "start": 25.171, "end": 25.644}, {"word": "dan", "start": 25.644, "end": 25.847}, {"word": "Ikan,", "start": 25.847, "end": 26.285}, {"word": "ketik", "start": 26.285, "end": 26.623}, {"word": "lima", "start": 26.623, "end": 26.893}, {"word": "belas", "start": 26.893, "end": 27.23}, {"word": "ribu", "start": 27.23, "end": 27.5}, {"word": "rupiah,", "start": 27.5, "end": 28.074}, {"word": "langsung", "start": 28.074, "end": 28.614}, {"word": "masuk", "start": 28.614, "end": 28.952}, {"word": "keranjang", "start": 28.952, "end": 29.559}, {"word": "bareng", "start": 29.559, "end": 29.964}, {"word": "sembako.", "start": 29.964, "end": 30.774}, {"word": "Total", "start": 30.774, "end": 31.112}, {"word": "seratus", "start": 31.112, "end": 31.584}, {"word": "delapan", "start": 31.584, "end": 32.057}, {"word": "ribu", "start": 32.057, "end": 32.327}, {"word": "rupiah,", "start": 32.327, "end": 32.901}, {"word": "pembeli", "start": 32.901, "end": 33.373}, {"word": "bayar", "start": 33.373, "end": 33.711}, {"word": "tunai", "start": 33.711, "end": 34.048}, {"word": "seratus", "start": 34.048, "end": 34.521}, {"word": "lima", "start": 34.521, "end": 34.791}, {"word": "puluh", "start": 34.791, "end": 35.128}, {"word": "ribu,", "start": 35.128, "end": 35.567}, {"word": "kembalian", "start": 35.567, "end": 36.175}, {"word": "empat", "start": 36.175, "end": 36.512}, {"word": "puluh", "start": 36.512, "end": 36.85}, {"word": "dua", "start": 36.85, "end": 37.052}, {"word": "ribu", "start": 37.052, "end": 37.322}, {"word": "rupiah", "start": 37.322, "end": 37.727}, {"word": "langsung", "start": 37.727, "end": 38.267}, {"word": "terhitung", "start": 38.267, "end": 38.875}, {"word": "otomatis.", "start": 38.875, "end": 39.752}, {"word": "Cepat", "start": 39.752, "end": 40.09}, {"word": "dan", "start": 40.09, "end": 40.292}, {"word": "rapi!", "start": 40.292, "end": 40.9}];
+
+function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+function prog(t, t0, t1) { return clamp((t - t0) / Math.max(0.001, t1 - t0), 0, 1); }
+function easeOut(x) { return 1 - Math.pow(1 - clamp(x, 0, 1), 3); }
+function easeInOut(x) {
+  x = clamp(x, 0, 1);
+  return x < 0.5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3)/2;
+}
+function formatRp(n) {
+  const neg = n < 0 ? '-' : '';
+  const s = Math.round(Math.abs(n)).toString();
+  let out = '';
+  for (let i = 0; i < s.length; i++) {
+    const fromEnd = s.length - i;
+    out += s[i];
+    if (fromEnd > 1 && fromEnd % 3 === 1) out += '.';
+  }
+  return neg + 'Rp' + out;
+}
+function renderCaption(t, words, altEmerald) {
+  const box = document.getElementById('caption-box');
+  if (!box) return;
+  let activeIdx = -1;
+  for (let i = 0; i < words.length; i++) {
+    if (t >= words[i].start && t < words[i].end) { activeIdx = i; break; }
+  }
+  if (activeIdx < 0) {
+    box.style.opacity = '0';
+    return;
+  }
+  const chunkSize = 4;
+  const chunkStart = Math.floor(activeIdx / chunkSize) * chunkSize;
+  const chunk = words.slice(chunkStart, Math.min(words.length, chunkStart + chunkSize));
+  box.style.opacity = '1';
+  const activeCls = altEmerald ? 'active-em' : 'active';
+  box.innerHTML = '<div class="caption-line">' + chunk.map((w, j) => {
+    const isAct = (chunkStart + j) === activeIdx;
+    return `<span class="cap-word ${isAct ? activeCls : ''}">${w.word}</span>`;
+  }).join('') + '</div>';
+}
+function setDynamicArrow(el, d, ap, op) {
+  if (!el) return;
+  if (op <= 0.001) { el.style.opacity = '0'; return; }
+  el.setAttribute('d', d);
+  const len = Math.max(1, el.getTotalLength());
+  el.setAttribute('stroke-dasharray', String(len));
+  el.setAttribute('stroke-dashoffset', String(len * (1 - ap)));
+  el.style.opacity = String(op);
+}
+function renderRipple(id, t, tTap, x, y) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const p = prog(t, tTap, tTap + 0.55);
+  if (p <= 0 || p >= 1) { el.style.opacity = '0'; return; }
+  el.style.left = x + 'px';
+  el.style.top = y + 'px';
+  el.style.opacity = String((1 - p) * 0.9);
+  el.style.transform = `translate(-50%, -50%) scale(${0.3 + p * 1.15})`;
+}
+function renderBumper(t, bumperEnd) {
+  const el = document.getElementById('bumper');
+  if (!el) return;
+  if (t < bumperEnd - 0.35) {
+    el.style.opacity = '1';
+    el.style.transform = `scale(${1 + prog(t, 0, bumperEnd) * 0.04})`;
+  } else {
+    const p = easeOut(prog(t, bumperEnd - 0.35, bumperEnd));
+    el.style.opacity = String(1 - p);
+    el.style.transform = `translateY(${-p * 60}px) scale(${1.04 + p * 0.04})`;
+  }
+}
+
+
+window.__HYPERFRAMES_DURATION__ = DURATION;
+window.__HYPERFRAMES_SEEK__ = function(t) {
+  document.getElementById('pbar').style.width = (clamp(t / DURATION, 0, 1) * 100) + '%';
+  renderBumper(t, 2.2);
+  renderCaption(t, WORDS, false);
+
+  // Laser animation
+  const laserY = 20 + ((Math.sin(t * 7) + 1) / 2) * 105;
+  document.getElementById('laser').style.top = laserY + 'px';
+
+  // Camera subtle zoom on key focal points
+  const cam = document.getElementById('camera');
+  let scale = 1.0, tx = 0, ty = 0;
+  if (t >= 8.5 && t < 18.5) {
+    const z = easeInOut(prog(t, 8.5, 9.4)) * (1 - easeInOut(prog(t, 17.5, 18.5)));
+    scale = 1 + z * 0.04;
+    ty = z * 12;
+  } else if (t >= 32.0 && t < 41.5) {
+    const z = easeInOut(prog(t, 32.0, 33.2)) * (1 - easeInOut(prog(t, 40.5, 41.5)));
+    scale = 1 + z * 0.04;
+    ty = -z * 10;
+  }
+  cam.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+
+  // Scan progression
+  let total = 0, count = 0;
+  const sLabel = document.getElementById('scan-label');
+  const sToast = document.getElementById('scan-toast');
+  const setBadge = (id, show, txt) => {
+    const b = document.getElementById(id);
+    b.style.opacity = show ? '1' : '0';
+    if (txt) b.textContent = txt;
+  };
+  ['card-beras','card-minyak','card-indomie','card-sayur'].forEach(id => document.getElementById(id).classList.remove('highlight-ring'));
+
+  if (t >= 9.2) {
+    total += 68000; count += 1;
+    setBadge('qty-beras', true, 'x1');
+    if (t < 12.2) {
+      sLabel.textContent = '8991002100011';
+      sToast.textContent = '+ Beras Ramos 5kg (Rp68.000)';
+      sToast.style.opacity = '1';
+      document.getElementById('card-beras').classList.add('highlight-ring');
+    }
+  } else {
+    setBadge('qty-beras', false);
+    sLabel.textContent = 'Arahkan ke barcode...';
+    sToast.style.opacity = '0';
+  }
+
+  if (t >= 12.2) {
+    total += 18000; count += 1;
+    setBadge('qty-minyak', true, 'x1');
+    if (t < 14.8) {
+      sLabel.textContent = '8991002100028';
+      sToast.textContent = '+ Minyak Goreng 1L (Rp18.000)';
+      sToast.style.opacity = '1';
+      document.getElementById('card-minyak').classList.add('highlight-ring');
+    }
+  } else {
+    setBadge('qty-minyak', false);
+  }
+
+  if (t >= 14.8 && t < 16.2) {
+    total += 3500; count += 1;
+    setBadge('qty-indomie', true, 'x1');
+    sLabel.textContent = '8991002100035';
+    sToast.textContent = '+ Indomie Goreng x1';
+    sToast.style.opacity = '1';
+    document.getElementById('card-indomie').classList.add('highlight-ring');
+  } else if (t >= 16.2) {
+    total += 7000; count += 2;
+    setBadge('qty-indomie', true, 'x2');
+    if (t < 21.5) {
+      sLabel.textContent = '8991002100035';
+      sToast.textContent = 'Auto-increment: Indomie Goreng x2!';
+      sToast.style.opacity = '1';
+      document.getElementById('card-indomie').classList.add('highlight-ring');
+    }
+  } else {
+    setBadge('qty-indomie', false);
+  }
+
+  // Arrow pointing to Indomie x2 auto-increment
+  const aInd = document.getElementById('arrow-indomie');
+  if (t >= 16.3 && t <= 20.5) {
+    const ap = easeOut(prog(t, 16.3, 17.0));
+    const op = 1 - prog(t, 19.8, 20.5);
+    const cr = document.getElementById('card-indomie').getBoundingClientRect();
+    const ty = cr.top + cr.height * 0.52;
+    const tx = cr.left - 14;
+    const d = `M 42 ${ty + 85} Q 85 ${ty + 5} ${tx} ${ty}`;
+    setDynamicArrow(aInd, d, ap, op);
+  } else {
+    aInd.style.opacity = '0';
+  }
+
+  // Nominal Bebas sheet (22.5s - 29.5s)
+  const shOpen = document.getElementById('sheet-openprice');
+  const dim = document.getElementById('dim-layer');
+  const openIn = easeOut(prog(t, 22.8, 23.4));
+  const openOut = easeOut(prog(t, 28.0, 28.6));
+  const openVis = openIn * (1 - openOut);
+  shOpen.style.transform = `translateY(${(1 - openVis) * 105}%)`;
+
+  if (t >= 28.0) {
+    total += 15000; count += 1;
+    setBadge('qty-sayur', true, 'x1');
+    document.getElementById('price-sayur').textContent = 'Rp15.000';
+    if (t < 31.8) document.getElementById('card-sayur').classList.add('highlight-ring');
+  } else {
+    setBadge('qty-sayur', false);
+    document.getElementById('price-sayur').textContent = 'Input Rp';
+  }
+
+  document.getElementById('cart-count').textContent = count + ' item di keranjang';
+  document.getElementById('cart-total').textContent = formatRp(total);
+
+  // Checkout Tunai sheet (31.8s - end)
+  const shChk = document.getElementById('sheet-checkout');
+  const chkVis = easeOut(prog(t, 31.8, 32.5));
+  shChk.style.transform = `translateY(${(1 - chkVis) * 105}%)`;
+  dim.style.opacity = String(Math.max(openVis, chkVis));
+
+  const chBox = document.getElementById('change-box');
+  if (t >= 35.2) {
+    chBox.classList.add('highlight-ring');
+    const roll = easeOut(prog(t, 35.2, 36.2));
+    document.getElementById('change-val').textContent = formatRp(Math.round(42000 * roll));
+  } else {
+    chBox.classList.remove('highlight-ring');
+    document.getElementById('change-val').textContent = 'Rp0';
+  }
+
+  const aChg = document.getElementById('arrow-change');
+  if (t >= 35.8 && t <= 41.0) {
+    const ap = easeOut(prog(t, 35.8, 36.5));
+    const op = 1 - prog(t, 40.2, 41.0);
+    const cr = document.getElementById('change-box').getBoundingClientRect();
+    const ty = cr.top + cr.height * 0.50;
+    const tx = cr.right + 14;
+    const d = `M 1038 ${ty + 75} Q 995 ${ty + 5} ${tx} ${ty}`;
+    setDynamicArrow(aChg, d, ap, op);
+  } else {
+    aChg.style.opacity = '0';
+  }
+
+  // Tap ripples
+  if (t >= 22.3 && t < 23.2) renderRipple('ripple1', t, 22.4, 540, 620);
+  else if (t >= 31.4 && t < 32.3) renderRipple('ripple1', t, 31.5, 760, 1340);
+  else document.getElementById('ripple1').style.opacity = '0';
+};
+window.__HYPERFRAMES_SEEK__(0);
+</script>
+</body>
+</html>

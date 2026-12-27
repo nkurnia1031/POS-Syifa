@@ -1,0 +1,1928 @@
+{
+  "part1": {
+    "slug": "part1_kasir_toko",
+    "duration": 43.05,
+    "vo_start": 2.2,
+    "vo_end": 40.9,
+    "mix_wav": "/tmp/pos_syifa_review/POS-Syifa/video-demo/assets/audio/mix_part1_kasir_toko.wav",
+    "words": [
+      {
+        "word": "Halo",
+        "start": 2.22,
+        "end": 2.49
+      },
+      {
+        "word": "Kak",
+        "start": 2.49,
+        "end": 2.693
+      },
+      {
+        "word": "Syifa!",
+        "start": 2.693,
+        "end": 3.368
+      },
+      {
+        "word": "Ini",
+        "start": 3.368,
+        "end": 3.57
+      },
+      {
+        "word": "demo",
+        "start": 3.57,
+        "end": 3.84
+      },
+      {
+        "word": "bagian",
+        "start": 3.84,
+        "end": 4.245
+      },
+      {
+        "word": "satu",
+        "start": 4.245,
+        "end": 4.515
+      },
+      {
+        "word": "dari",
+        "start": 4.515,
+        "end": 4.785
+      },
+      {
+        "word": "empat,",
+        "start": 4.785,
+        "end": 5.291
+      },
+      {
+        "word": "Kasir",
+        "start": 5.291,
+        "end": 5.629
+      },
+      {
+        "word": "Toko",
+        "start": 5.629,
+        "end": 5.899
+      },
+      {
+        "word": "POS-Syifa.",
+        "start": 5.899,
+        "end": 6.844
+      },
+      {
+        "word": "Belanja",
+        "start": 6.844,
+        "end": 7.317
+      },
+      {
+        "word": "sembako",
+        "start": 7.317,
+        "end": 7.789
+      },
+      {
+        "word": "sekarang",
+        "start": 7.789,
+        "end": 8.329
+      },
+      {
+        "word": "tinggal",
+        "start": 8.329,
+        "end": 8.802
+      },
+      {
+        "word": "scan",
+        "start": 8.802,
+        "end": 9.072
+      },
+      {
+        "word": "pakai",
+        "start": 9.072,
+        "end": 9.409
+      },
+      {
+        "word": "kamera",
+        "start": 9.409,
+        "end": 9.814
+      },
+      {
+        "word": "HP.",
+        "start": 9.814,
+        "end": 10.287
+      },
+      {
+        "word": "Scan",
+        "start": 10.287,
+        "end": 10.557
+      },
+      {
+        "word": "Beras",
+        "start": 10.557,
+        "end": 10.894
+      },
+      {
+        "word": "Ramos",
+        "start": 10.894,
+        "end": 11.232
+      },
+      {
+        "word": "lima",
+        "start": 11.232,
+        "end": 11.502
+      },
+      {
+        "word": "kilo,",
+        "start": 11.502,
+        "end": 11.941
+      },
+      {
+        "word": "lanjut",
+        "start": 11.941,
+        "end": 12.346
+      },
+      {
+        "word": "Minyak",
+        "start": 12.346,
+        "end": 12.751
+      },
+      {
+        "word": "Goreng",
+        "start": 12.751,
+        "end": 13.156
+      },
+      {
+        "word": "satu",
+        "start": 13.156,
+        "end": 13.426
+      },
+      {
+        "word": "liter,",
+        "start": 13.426,
+        "end": 13.932
+      },
+      {
+        "word": "lalu",
+        "start": 13.932,
+        "end": 14.202
+      },
+      {
+        "word": "scan",
+        "start": 14.202,
+        "end": 14.472
+      },
+      {
+        "word": "Indomie",
+        "start": 14.472,
+        "end": 14.945
+      },
+      {
+        "word": "Goreng",
+        "start": 14.945,
+        "end": 15.35
+      },
+      {
+        "word": "dua",
+        "start": 15.35,
+        "end": 15.552
+      },
+      {
+        "word": "kali,",
+        "start": 15.552,
+        "end": 15.991
+      },
+      {
+        "word": "jumlahnya",
+        "start": 15.991,
+        "end": 16.598
+      },
+      {
+        "word": "langsung",
+        "start": 16.598,
+        "end": 17.138
+      },
+      {
+        "word": "naik",
+        "start": 17.138,
+        "end": 17.408
+      },
+      {
+        "word": "otomatis",
+        "start": 17.408,
+        "end": 17.949
+      },
+      {
+        "word": "tanpa",
+        "start": 17.949,
+        "end": 18.286
+      },
+      {
+        "word": "pencet",
+        "start": 18.286,
+        "end": 18.691
+      },
+      {
+        "word": "tambah.",
+        "start": 18.691,
+        "end": 19.434
+      },
+      {
+        "word": "Kalau",
+        "start": 19.434,
+        "end": 19.771
+      },
+      {
+        "word": "ada",
+        "start": 19.771,
+        "end": 19.974
+      },
+      {
+        "word": "pembeli",
+        "start": 19.974,
+        "end": 20.446
+      },
+      {
+        "word": "beli",
+        "start": 20.446,
+        "end": 20.716
+      },
+      {
+        "word": "sayuran",
+        "start": 20.716,
+        "end": 21.189
+      },
+      {
+        "word": "atau",
+        "start": 21.189,
+        "end": 21.459
+      },
+      {
+        "word": "ikan",
+        "start": 21.459,
+        "end": 21.729
+      },
+      {
+        "word": "yang",
+        "start": 21.729,
+        "end": 21.999
+      },
+      {
+        "word": "harganya",
+        "start": 21.999,
+        "end": 22.539
+      },
+      {
+        "word": "bebas,",
+        "start": 22.539,
+        "end": 23.045
+      },
+      {
+        "word": "tinggal",
+        "start": 23.045,
+        "end": 23.518
+      },
+      {
+        "word": "ketuk",
+        "start": 23.518,
+        "end": 23.855
+      },
+      {
+        "word": "Nominal",
+        "start": 23.855,
+        "end": 24.328
+      },
+      {
+        "word": "Bebas,",
+        "start": 24.328,
+        "end": 24.834
+      },
+      {
+        "word": "pilih",
+        "start": 24.834,
+        "end": 25.171
+      },
+      {
+        "word": "Sayuran",
+        "start": 25.171,
+        "end": 25.644
+      },
+      {
+        "word": "dan",
+        "start": 25.644,
+        "end": 25.847
+      },
+      {
+        "word": "Ikan,",
+        "start": 25.847,
+        "end": 26.285
+      },
+      {
+        "word": "ketik",
+        "start": 26.285,
+        "end": 26.623
+      },
+      {
+        "word": "lima",
+        "start": 26.623,
+        "end": 26.893
+      },
+      {
+        "word": "belas",
+        "start": 26.893,
+        "end": 27.23
+      },
+      {
+        "word": "ribu",
+        "start": 27.23,
+        "end": 27.5
+      },
+      {
+        "word": "rupiah,",
+        "start": 27.5,
+        "end": 28.074
+      },
+      {
+        "word": "langsung",
+        "start": 28.074,
+        "end": 28.614
+      },
+      {
+        "word": "masuk",
+        "start": 28.614,
+        "end": 28.952
+      },
+      {
+        "word": "keranjang",
+        "start": 28.952,
+        "end": 29.559
+      },
+      {
+        "word": "bareng",
+        "start": 29.559,
+        "end": 29.964
+      },
+      {
+        "word": "sembako.",
+        "start": 29.964,
+        "end": 30.774
+      },
+      {
+        "word": "Total",
+        "start": 30.774,
+        "end": 31.112
+      },
+      {
+        "word": "seratus",
+        "start": 31.112,
+        "end": 31.584
+      },
+      {
+        "word": "delapan",
+        "start": 31.584,
+        "end": 32.057
+      },
+      {
+        "word": "ribu",
+        "start": 32.057,
+        "end": 32.327
+      },
+      {
+        "word": "rupiah,",
+        "start": 32.327,
+        "end": 32.901
+      },
+      {
+        "word": "pembeli",
+        "start": 32.901,
+        "end": 33.373
+      },
+      {
+        "word": "bayar",
+        "start": 33.373,
+        "end": 33.711
+      },
+      {
+        "word": "tunai",
+        "start": 33.711,
+        "end": 34.048
+      },
+      {
+        "word": "seratus",
+        "start": 34.048,
+        "end": 34.521
+      },
+      {
+        "word": "lima",
+        "start": 34.521,
+        "end": 34.791
+      },
+      {
+        "word": "puluh",
+        "start": 34.791,
+        "end": 35.128
+      },
+      {
+        "word": "ribu,",
+        "start": 35.128,
+        "end": 35.567
+      },
+      {
+        "word": "kembalian",
+        "start": 35.567,
+        "end": 36.175
+      },
+      {
+        "word": "empat",
+        "start": 36.175,
+        "end": 36.512
+      },
+      {
+        "word": "puluh",
+        "start": 36.512,
+        "end": 36.85
+      },
+      {
+        "word": "dua",
+        "start": 36.85,
+        "end": 37.052
+      },
+      {
+        "word": "ribu",
+        "start": 37.052,
+        "end": 37.322
+      },
+      {
+        "word": "rupiah",
+        "start": 37.322,
+        "end": 37.727
+      },
+      {
+        "word": "langsung",
+        "start": 37.727,
+        "end": 38.267
+      },
+      {
+        "word": "terhitung",
+        "start": 38.267,
+        "end": 38.875
+      },
+      {
+        "word": "otomatis.",
+        "start": 38.875,
+        "end": 39.752
+      },
+      {
+        "word": "Cepat",
+        "start": 39.752,
+        "end": 40.09
+      },
+      {
+        "word": "dan",
+        "start": 40.09,
+        "end": 40.292
+      },
+      {
+        "word": "rapi!",
+        "start": 40.292,
+        "end": 40.9
+      }
+    ]
+  },
+  "part2": {
+    "slug": "part2_jasa_saldo",
+    "duration": 41.18,
+    "vo_start": 2.2,
+    "vo_end": 39.16,
+    "mix_wav": "/tmp/pos_syifa_review/POS-Syifa/video-demo/assets/audio/mix_part2_jasa_saldo.wav",
+    "words": [
+      {
+        "word": "Lanjut",
+        "start": 2.2,
+        "end": 2.613
+      },
+      {
+        "word": "bagian",
+        "start": 2.613,
+        "end": 3.026
+      },
+      {
+        "word": "dua",
+        "start": 3.026,
+        "end": 3.232
+      },
+      {
+        "word": "dari",
+        "start": 3.232,
+        "end": 3.508
+      },
+      {
+        "word": "empat,",
+        "start": 3.508,
+        "end": 4.024
+      },
+      {
+        "word": "menu",
+        "start": 4.024,
+        "end": 4.299
+      },
+      {
+        "word": "Jasa",
+        "start": 4.299,
+        "end": 4.575
+      },
+      {
+        "word": "Saldo",
+        "start": 4.575,
+        "end": 4.919
+      },
+      {
+        "word": "khusus",
+        "start": 4.919,
+        "end": 5.332
+      },
+      {
+        "word": "untuk",
+        "start": 5.332,
+        "end": 5.676
+      },
+      {
+        "word": "Top-Up",
+        "start": 5.676,
+        "end": 6.089
+      },
+      {
+        "word": "DANA",
+        "start": 6.089,
+        "end": 6.364
+      },
+      {
+        "word": "dan",
+        "start": 6.364,
+        "end": 6.571
+      },
+      {
+        "word": "Tarik",
+        "start": 6.571,
+        "end": 6.915
+      },
+      {
+        "word": "Tunai,",
+        "start": 6.915,
+        "end": 7.431
+      },
+      {
+        "word": "Kak",
+        "start": 7.431,
+        "end": 7.637
+      },
+      {
+        "word": "Syifa.",
+        "start": 7.637,
+        "end": 8.326
+      },
+      {
+        "word": "Misalnya",
+        "start": 8.326,
+        "end": 8.876
+      },
+      {
+        "word": "ada",
+        "start": 8.876,
+        "end": 9.083
+      },
+      {
+        "word": "pelanggan",
+        "start": 9.083,
+        "end": 9.702
+      },
+      {
+        "word": "Top-Up",
+        "start": 9.702,
+        "end": 10.115
+      },
+      {
+        "word": "DANA",
+        "start": 10.115,
+        "end": 10.39
+      },
+      {
+        "word": "lima",
+        "start": 10.39,
+        "end": 10.666
+      },
+      {
+        "word": "puluh",
+        "start": 10.666,
+        "end": 11.01
+      },
+      {
+        "word": "ribu",
+        "start": 11.01,
+        "end": 11.285
+      },
+      {
+        "word": "rupiah",
+        "start": 11.285,
+        "end": 11.698
+      },
+      {
+        "word": "dengan",
+        "start": 11.698,
+        "end": 12.111
+      },
+      {
+        "word": "biaya",
+        "start": 12.111,
+        "end": 12.455
+      },
+      {
+        "word": "admin",
+        "start": 12.455,
+        "end": 12.799
+      },
+      {
+        "word": "dua",
+        "start": 12.799,
+        "end": 13.006
+      },
+      {
+        "word": "ribu",
+        "start": 13.006,
+        "end": 13.281
+      },
+      {
+        "word": "rupiah.",
+        "start": 13.281,
+        "end": 14.038
+      },
+      {
+        "word": "Sebelum",
+        "start": 14.038,
+        "end": 14.52
+      },
+      {
+        "word": "simpan,",
+        "start": 14.52,
+        "end": 15.105
+      },
+      {
+        "word": "langsung",
+        "start": 15.105,
+        "end": 15.656
+      },
+      {
+        "word": "kelihatan",
+        "start": 15.656,
+        "end": 16.275
+      },
+      {
+        "word": "dampaknya:",
+        "start": 16.275,
+        "end": 17.067
+      },
+      {
+        "word": "Kas",
+        "start": 17.067,
+        "end": 17.273
+      },
+      {
+        "word": "Tunai",
+        "start": 17.273,
+        "end": 17.617
+      },
+      {
+        "word": "di",
+        "start": 17.617,
+        "end": 17.755
+      },
+      {
+        "word": "laci",
+        "start": 17.755,
+        "end": 18.03
+      },
+      {
+        "word": "bertambah",
+        "start": 18.03,
+        "end": 18.65
+      },
+      {
+        "word": "lima",
+        "start": 18.65,
+        "end": 18.925
+      },
+      {
+        "word": "puluh",
+        "start": 18.925,
+        "end": 19.269
+      },
+      {
+        "word": "dua",
+        "start": 19.269,
+        "end": 19.476
+      },
+      {
+        "word": "ribu,",
+        "start": 19.476,
+        "end": 19.923
+      },
+      {
+        "word": "Saldo",
+        "start": 19.923,
+        "end": 20.267
+      },
+      {
+        "word": "DANA",
+        "start": 20.267,
+        "end": 20.542
+      },
+      {
+        "word": "berkurang",
+        "start": 20.542,
+        "end": 21.162
+      },
+      {
+        "word": "lima",
+        "start": 21.162,
+        "end": 21.437
+      },
+      {
+        "word": "puluh",
+        "start": 21.437,
+        "end": 21.781
+      },
+      {
+        "word": "ribu,",
+        "start": 21.781,
+        "end": 22.229
+      },
+      {
+        "word": "dan",
+        "start": 22.229,
+        "end": 22.435
+      },
+      {
+        "word": "laba",
+        "start": 22.435,
+        "end": 22.71
+      },
+      {
+        "word": "admin",
+        "start": 22.71,
+        "end": 23.055
+      },
+      {
+        "word": "dua",
+        "start": 23.055,
+        "end": 23.261
+      },
+      {
+        "word": "ribu",
+        "start": 23.261,
+        "end": 23.536
+      },
+      {
+        "word": "rupiah",
+        "start": 23.536,
+        "end": 23.949
+      },
+      {
+        "word": "tercatat",
+        "start": 23.949,
+        "end": 24.5
+      },
+      {
+        "word": "terpisah",
+        "start": 24.5,
+        "end": 25.051
+      },
+      {
+        "word": "dari",
+        "start": 25.051,
+        "end": 25.326
+      },
+      {
+        "word": "omzet",
+        "start": 25.326,
+        "end": 25.67
+      },
+      {
+        "word": "toko.",
+        "start": 25.67,
+        "end": 26.289
+      },
+      {
+        "word": "Sekarang",
+        "start": 26.289,
+        "end": 26.84
+      },
+      {
+        "word": "balik",
+        "start": 26.84,
+        "end": 27.184
+      },
+      {
+        "word": "ke",
+        "start": 27.184,
+        "end": 27.322
+      },
+      {
+        "word": "Tarik",
+        "start": 27.322,
+        "end": 27.666
+      },
+      {
+        "word": "Tunai",
+        "start": 27.666,
+        "end": 28.01
+      },
+      {
+        "word": "seratus",
+        "start": 28.01,
+        "end": 28.492
+      },
+      {
+        "word": "ribu",
+        "start": 28.492,
+        "end": 28.767
+      },
+      {
+        "word": "dengan",
+        "start": 28.767,
+        "end": 29.18
+      },
+      {
+        "word": "admin",
+        "start": 29.18,
+        "end": 29.524
+      },
+      {
+        "word": "tiga",
+        "start": 29.524,
+        "end": 29.8
+      },
+      {
+        "word": "ribu.",
+        "start": 29.8,
+        "end": 30.419
+      },
+      {
+        "word": "Saldo",
+        "start": 30.419,
+        "end": 30.763
+      },
+      {
+        "word": "DANA",
+        "start": 30.763,
+        "end": 31.038
+      },
+      {
+        "word": "bertambah",
+        "start": 31.038,
+        "end": 31.658
+      },
+      {
+        "word": "seratus",
+        "start": 31.658,
+        "end": 32.14
+      },
+      {
+        "word": "ribu,",
+        "start": 32.14,
+        "end": 32.587
+      },
+      {
+        "word": "Kas",
+        "start": 32.587,
+        "end": 32.794
+      },
+      {
+        "word": "Tunai",
+        "start": 32.794,
+        "end": 33.138
+      },
+      {
+        "word": "keluar",
+        "start": 33.138,
+        "end": 33.551
+      },
+      {
+        "word": "sembilan",
+        "start": 33.551,
+        "end": 34.101
+      },
+      {
+        "word": "puluh",
+        "start": 34.101,
+        "end": 34.445
+      },
+      {
+        "word": "tujuh",
+        "start": 34.445,
+        "end": 34.789
+      },
+      {
+        "word": "ribu,",
+        "start": 34.789,
+        "end": 35.237
+      },
+      {
+        "word": "dan",
+        "start": 35.237,
+        "end": 35.443
+      },
+      {
+        "word": "laba",
+        "start": 35.443,
+        "end": 35.719
+      },
+      {
+        "word": "tiga",
+        "start": 35.719,
+        "end": 35.994
+      },
+      {
+        "word": "ribu",
+        "start": 35.994,
+        "end": 36.269
+      },
+      {
+        "word": "langsung",
+        "start": 36.269,
+        "end": 36.82
+      },
+      {
+        "word": "aman.",
+        "start": 36.82,
+        "end": 37.439
+      },
+      {
+        "word": "Semua",
+        "start": 37.439,
+        "end": 37.783
+      },
+      {
+        "word": "saldo",
+        "start": 37.783,
+        "end": 38.128
+      },
+      {
+        "word": "pasti",
+        "start": 38.128,
+        "end": 38.472
+      },
+      {
+        "word": "cocok!",
+        "start": 38.472,
+        "end": 39.16
+      }
+    ]
+  },
+  "part3": {
+    "slug": "part3_kasbon",
+    "duration": 35.15,
+    "vo_start": 2.2,
+    "vo_end": 33.26,
+    "mix_wav": "/tmp/pos_syifa_review/POS-Syifa/video-demo/assets/audio/mix_part3_kasbon.wav",
+    "words": [
+      {
+        "word": "Bagian",
+        "start": 2.44,
+        "end": 2.834
+      },
+      {
+        "word": "tiga",
+        "start": 2.834,
+        "end": 3.096
+      },
+      {
+        "word": "dari",
+        "start": 3.096,
+        "end": 3.359
+      },
+      {
+        "word": "empat,",
+        "start": 3.359,
+        "end": 3.851
+      },
+      {
+        "word": "buku",
+        "start": 3.851,
+        "end": 4.114
+      },
+      {
+        "word": "Kasbon",
+        "start": 4.114,
+        "end": 4.508
+      },
+      {
+        "word": "Pelanggan",
+        "start": 4.508,
+        "end": 5.099
+      },
+      {
+        "word": "yang",
+        "start": 5.099,
+        "end": 5.361
+      },
+      {
+        "word": "anti",
+        "start": 5.361,
+        "end": 5.624
+      },
+      {
+        "word": "lupa,",
+        "start": 5.624,
+        "end": 6.05
+      },
+      {
+        "word": "Kak",
+        "start": 6.05,
+        "end": 6.247
+      },
+      {
+        "word": "Syifa.",
+        "start": 6.247,
+        "end": 6.904
+      },
+      {
+        "word": "Saat",
+        "start": 6.904,
+        "end": 7.166
+      },
+      {
+        "word": "pembeli",
+        "start": 7.166,
+        "end": 7.626
+      },
+      {
+        "word": "seperti",
+        "start": 7.626,
+        "end": 8.085
+      },
+      {
+        "word": "Bu",
+        "start": 8.085,
+        "end": 8.217
+      },
+      {
+        "word": "Sari",
+        "start": 8.217,
+        "end": 8.479
+      },
+      {
+        "word": "belanja",
+        "start": 8.479,
+        "end": 8.939
+      },
+      {
+        "word": "tiga",
+        "start": 8.939,
+        "end": 9.201
+      },
+      {
+        "word": "puluh",
+        "start": 9.201,
+        "end": 9.53
+      },
+      {
+        "word": "lima",
+        "start": 9.53,
+        "end": 9.792
+      },
+      {
+        "word": "ribu",
+        "start": 9.792,
+        "end": 10.055
+      },
+      {
+        "word": "rupiah",
+        "start": 10.055,
+        "end": 10.449
+      },
+      {
+        "word": "dan",
+        "start": 10.449,
+        "end": 10.646
+      },
+      {
+        "word": "bayar",
+        "start": 10.646,
+        "end": 10.974
+      },
+      {
+        "word": "nanti,",
+        "start": 10.974,
+        "end": 11.466
+      },
+      {
+        "word": "tinggal",
+        "start": 11.466,
+        "end": 11.926
+      },
+      {
+        "word": "pilih",
+        "start": 11.926,
+        "end": 12.254
+      },
+      {
+        "word": "metode",
+        "start": 12.254,
+        "end": 12.648
+      },
+      {
+        "word": "Kasbon",
+        "start": 12.648,
+        "end": 13.042
+      },
+      {
+        "word": "di",
+        "start": 13.042,
+        "end": 13.173
+      },
+      {
+        "word": "layar",
+        "start": 13.173,
+        "end": 13.501
+      },
+      {
+        "word": "bayar",
+        "start": 13.501,
+        "end": 13.829
+      },
+      {
+        "word": "lalu",
+        "start": 13.829,
+        "end": 14.092
+      },
+      {
+        "word": "pilih",
+        "start": 14.092,
+        "end": 14.42
+      },
+      {
+        "word": "nama",
+        "start": 14.42,
+        "end": 14.683
+      },
+      {
+        "word": "Bu",
+        "start": 14.683,
+        "end": 14.814
+      },
+      {
+        "word": "Sari.",
+        "start": 14.814,
+        "end": 15.405
+      },
+      {
+        "word": "Kas",
+        "start": 15.405,
+        "end": 15.602
+      },
+      {
+        "word": "Tunai",
+        "start": 15.602,
+        "end": 15.93
+      },
+      {
+        "word": "tidak",
+        "start": 15.93,
+        "end": 16.258
+      },
+      {
+        "word": "berubah,",
+        "start": 16.258,
+        "end": 16.882
+      },
+      {
+        "word": "tapi",
+        "start": 16.882,
+        "end": 17.144
+      },
+      {
+        "word": "tagihan",
+        "start": 17.144,
+        "end": 17.604
+      },
+      {
+        "word": "tiga",
+        "start": 17.604,
+        "end": 17.866
+      },
+      {
+        "word": "puluh",
+        "start": 17.866,
+        "end": 18.195
+      },
+      {
+        "word": "lima",
+        "start": 18.195,
+        "end": 18.457
+      },
+      {
+        "word": "ribu",
+        "start": 18.457,
+        "end": 18.72
+      },
+      {
+        "word": "langsung",
+        "start": 18.72,
+        "end": 19.245
+      },
+      {
+        "word": "tercatat",
+        "start": 19.245,
+        "end": 19.77
+      },
+      {
+        "word": "di",
+        "start": 19.77,
+        "end": 19.901
+      },
+      {
+        "word": "tab",
+        "start": 19.901,
+        "end": 20.098
+      },
+      {
+        "word": "Kasbon.",
+        "start": 20.098,
+        "end": 20.82
+      },
+      {
+        "word": "Besoknya",
+        "start": 20.82,
+        "end": 21.346
+      },
+      {
+        "word": "kalau",
+        "start": 21.346,
+        "end": 21.674
+      },
+      {
+        "word": "Bu",
+        "start": 21.674,
+        "end": 21.805
+      },
+      {
+        "word": "Sari",
+        "start": 21.805,
+        "end": 22.068
+      },
+      {
+        "word": "mau",
+        "start": 22.068,
+        "end": 22.265
+      },
+      {
+        "word": "bayar",
+        "start": 22.265,
+        "end": 22.593
+      },
+      {
+        "word": "cicil",
+        "start": 22.593,
+        "end": 22.921
+      },
+      {
+        "word": "dua",
+        "start": 22.921,
+        "end": 23.118
+      },
+      {
+        "word": "puluh",
+        "start": 23.118,
+        "end": 23.446
+      },
+      {
+        "word": "ribu",
+        "start": 23.446,
+        "end": 23.709
+      },
+      {
+        "word": "secara",
+        "start": 23.709,
+        "end": 24.103
+      },
+      {
+        "word": "tunai,",
+        "start": 24.103,
+        "end": 24.595
+      },
+      {
+        "word": "tinggal",
+        "start": 24.595,
+        "end": 25.054
+      },
+      {
+        "word": "ketuk",
+        "start": 25.054,
+        "end": 25.383
+      },
+      {
+        "word": "Bayar",
+        "start": 25.383,
+        "end": 25.711
+      },
+      {
+        "word": "Cicil,",
+        "start": 25.711,
+        "end": 26.203
+      },
+      {
+        "word": "pilih",
+        "start": 26.203,
+        "end": 26.531
+      },
+      {
+        "word": "masuk",
+        "start": 26.531,
+        "end": 26.86
+      },
+      {
+        "word": "Kas",
+        "start": 26.86,
+        "end": 27.057
+      },
+      {
+        "word": "Tunai,",
+        "start": 27.057,
+        "end": 27.549
+      },
+      {
+        "word": "dan",
+        "start": 27.549,
+        "end": 27.746
+      },
+      {
+        "word": "sisa",
+        "start": 27.746,
+        "end": 28.008
+      },
+      {
+        "word": "tagihan",
+        "start": 28.008,
+        "end": 28.468
+      },
+      {
+        "word": "otomatis",
+        "start": 28.468,
+        "end": 28.993
+      },
+      {
+        "word": "turun",
+        "start": 28.993,
+        "end": 29.321
+      },
+      {
+        "word": "jadi",
+        "start": 29.321,
+        "end": 29.584
+      },
+      {
+        "word": "lima",
+        "start": 29.584,
+        "end": 29.846
+      },
+      {
+        "word": "belas",
+        "start": 29.846,
+        "end": 30.175
+      },
+      {
+        "word": "ribu",
+        "start": 30.175,
+        "end": 30.437
+      },
+      {
+        "word": "rupiah.",
+        "start": 30.437,
+        "end": 31.159
+      },
+      {
+        "word": "Riwayat",
+        "start": 31.159,
+        "end": 31.619
+      },
+      {
+        "word": "cicilan",
+        "start": 31.619,
+        "end": 32.078
+      },
+      {
+        "word": "tersimpan",
+        "start": 32.078,
+        "end": 32.669
+      },
+      {
+        "word": "rapi!",
+        "start": 32.669,
+        "end": 33.26
+      }
+    ]
+  },
+  "part4": {
+    "slug": "part4_offline_multi_hp",
+    "duration": 45.15,
+    "vo_start": 2.2,
+    "vo_end": 43.04,
+    "mix_wav": "/tmp/pos_syifa_review/POS-Syifa/video-demo/assets/audio/mix_part4_offline_multi_hp.wav",
+    "words": [
+      {
+        "word": "Terakhir",
+        "start": 2.2,
+        "end": 2.766
+      },
+      {
+        "word": "bagian",
+        "start": 2.766,
+        "end": 3.19
+      },
+      {
+        "word": "empat",
+        "start": 3.19,
+        "end": 3.544
+      },
+      {
+        "word": "dari",
+        "start": 3.544,
+        "end": 3.827
+      },
+      {
+        "word": "empat,",
+        "start": 3.827,
+        "end": 4.357
+      },
+      {
+        "word": "keunggulan",
+        "start": 4.357,
+        "end": 5.064
+      },
+      {
+        "word": "offline-first",
+        "start": 5.064,
+        "end": 5.983
+      },
+      {
+        "word": "dan",
+        "start": 5.983,
+        "end": 6.196
+      },
+      {
+        "word": "multi",
+        "start": 6.196,
+        "end": 6.549
+      },
+      {
+        "word": "HP",
+        "start": 6.549,
+        "end": 6.691
+      },
+      {
+        "word": "di",
+        "start": 6.691,
+        "end": 6.832
+      },
+      {
+        "word": "POS-Syifa,",
+        "start": 6.832,
+        "end": 7.645
+      },
+      {
+        "word": "Kak",
+        "start": 7.645,
+        "end": 7.857
+      },
+      {
+        "word": "Syifa.",
+        "start": 7.857,
+        "end": 8.565
+      },
+      {
+        "word": "Saat",
+        "start": 8.565,
+        "end": 8.848
+      },
+      {
+        "word": "internet",
+        "start": 8.848,
+        "end": 9.413
+      },
+      {
+        "word": "mati,",
+        "start": 9.413,
+        "end": 9.873
+      },
+      {
+        "word": "HP",
+        "start": 9.873,
+        "end": 10.014
+      },
+      {
+        "word": "satu",
+        "start": 10.014,
+        "end": 10.297
+      },
+      {
+        "word": "tetap",
+        "start": 10.297,
+        "end": 10.651
+      },
+      {
+        "word": "lancar",
+        "start": 10.651,
+        "end": 11.075
+      },
+      {
+        "word": "mencatat",
+        "start": 11.075,
+        "end": 11.641
+      },
+      {
+        "word": "sembako",
+        "start": 11.641,
+        "end": 12.136
+      },
+      {
+        "word": "empat",
+        "start": 12.136,
+        "end": 12.49
+      },
+      {
+        "word": "puluh",
+        "start": 12.49,
+        "end": 12.843
+      },
+      {
+        "word": "lima",
+        "start": 12.843,
+        "end": 13.126
+      },
+      {
+        "word": "ribu",
+        "start": 13.126,
+        "end": 13.409
+      },
+      {
+        "word": "rupiah,",
+        "start": 13.409,
+        "end": 14.01
+      },
+      {
+        "word": "dan",
+        "start": 14.01,
+        "end": 14.222
+      },
+      {
+        "word": "HP",
+        "start": 14.222,
+        "end": 14.364
+      },
+      {
+        "word": "dua",
+        "start": 14.364,
+        "end": 14.576
+      },
+      {
+        "word": "tetap",
+        "start": 14.576,
+        "end": 14.929
+      },
+      {
+        "word": "bisa",
+        "start": 14.929,
+        "end": 15.212
+      },
+      {
+        "word": "catat",
+        "start": 15.212,
+        "end": 15.566
+      },
+      {
+        "word": "Top-Up",
+        "start": 15.566,
+        "end": 15.99
+      },
+      {
+        "word": "DANA",
+        "start": 15.99,
+        "end": 16.273
+      },
+      {
+        "word": "lima",
+        "start": 16.273,
+        "end": 16.556
+      },
+      {
+        "word": "puluh",
+        "start": 16.556,
+        "end": 16.909
+      },
+      {
+        "word": "ribu",
+        "start": 16.909,
+        "end": 17.192
+      },
+      {
+        "word": "dengan",
+        "start": 17.192,
+        "end": 17.617
+      },
+      {
+        "word": "admin",
+        "start": 17.617,
+        "end": 17.97
+      },
+      {
+        "word": "dua",
+        "start": 17.97,
+        "end": 18.182
+      },
+      {
+        "word": "ribu.",
+        "start": 18.182,
+        "end": 18.819
+      },
+      {
+        "word": "Begitu",
+        "start": 18.819,
+        "end": 19.243
+      },
+      {
+        "word": "internet",
+        "start": 19.243,
+        "end": 19.809
+      },
+      {
+        "word": "nyala",
+        "start": 19.809,
+        "end": 20.163
+      },
+      {
+        "word": "lagi,",
+        "start": 20.163,
+        "end": 20.622
+      },
+      {
+        "word": "kedua",
+        "start": 20.622,
+        "end": 20.976
+      },
+      {
+        "word": "HP",
+        "start": 20.976,
+        "end": 21.117
+      },
+      {
+        "word": "langsung",
+        "start": 21.117,
+        "end": 21.683
+      },
+      {
+        "word": "sinkron",
+        "start": 21.683,
+        "end": 22.178
+      },
+      {
+        "word": "otomatis",
+        "start": 22.178,
+        "end": 22.744
+      },
+      {
+        "word": "ke",
+        "start": 22.744,
+        "end": 22.885
+      },
+      {
+        "word": "server",
+        "start": 22.885,
+        "end": 23.31
+      },
+      {
+        "word": "dan",
+        "start": 23.31,
+        "end": 23.522
+      },
+      {
+        "word": "datanya",
+        "start": 23.522,
+        "end": 24.017
+      },
+      {
+        "word": "saling",
+        "start": 24.017,
+        "end": 24.441
+      },
+      {
+        "word": "melengkapi",
+        "start": 24.441,
+        "end": 25.148
+      },
+      {
+        "word": "tanpa",
+        "start": 25.148,
+        "end": 25.502
+      },
+      {
+        "word": "saling",
+        "start": 25.502,
+        "end": 25.926
+      },
+      {
+        "word": "menimpa.",
+        "start": 25.926,
+        "end": 26.775
+      },
+      {
+        "word": "Kak",
+        "start": 26.775,
+        "end": 26.987
+      },
+      {
+        "word": "Syifa",
+        "start": 26.987,
+        "end": 27.34
+      },
+      {
+        "word": "bisa",
+        "start": 27.34,
+        "end": 27.623
+      },
+      {
+        "word": "langsung",
+        "start": 27.623,
+        "end": 28.189
+      },
+      {
+        "word": "buka",
+        "start": 28.189,
+        "end": 28.472
+      },
+      {
+        "word": "Laporan",
+        "start": 28.472,
+        "end": 28.967
+      },
+      {
+        "word": "Harian",
+        "start": 28.967,
+        "end": 29.391
+      },
+      {
+        "word": "Pemilik",
+        "start": 29.391,
+        "end": 29.886
+      },
+      {
+        "word": "untuk",
+        "start": 29.886,
+        "end": 30.24
+      },
+      {
+        "word": "melihat",
+        "start": 30.24,
+        "end": 30.735
+      },
+      {
+        "word": "Omzet",
+        "start": 30.735,
+        "end": 31.089
+      },
+      {
+        "word": "Toko,",
+        "start": 31.089,
+        "end": 31.548
+      },
+      {
+        "word": "Laba",
+        "start": 31.548,
+        "end": 31.831
+      },
+      {
+        "word": "Jasa",
+        "start": 31.831,
+        "end": 32.114
+      },
+      {
+        "word": "Saldo,",
+        "start": 32.114,
+        "end": 32.644
+      },
+      {
+        "word": "posisi",
+        "start": 32.644,
+        "end": 33.069
+      },
+      {
+        "word": "Kas",
+        "start": 33.069,
+        "end": 33.281
+      },
+      {
+        "word": "Tunai,",
+        "start": 33.281,
+        "end": 33.811
+      },
+      {
+        "word": "rincian",
+        "start": 33.811,
+        "end": 34.306
+      },
+      {
+        "word": "Saldo",
+        "start": 34.306,
+        "end": 34.66
+      },
+      {
+        "word": "Digital,",
+        "start": 34.66,
+        "end": 35.332
+      },
+      {
+        "word": "hingga",
+        "start": 35.332,
+        "end": 35.756
+      },
+      {
+        "word": "total",
+        "start": 35.756,
+        "end": 36.11
+      },
+      {
+        "word": "Kasbon",
+        "start": 36.11,
+        "end": 36.534
+      },
+      {
+        "word": "aktif,",
+        "start": 36.534,
+        "end": 37.064
+      },
+      {
+        "word": "plus",
+        "start": 37.064,
+        "end": 37.347
+      },
+      {
+        "word": "siap",
+        "start": 37.347,
+        "end": 37.63
+      },
+      {
+        "word": "cetak",
+        "start": 37.63,
+        "end": 37.984
+      },
+      {
+        "word": "struk",
+        "start": 37.984,
+        "end": 38.337
+      },
+      {
+        "word": "Bluetooth.",
+        "start": 38.337,
+        "end": 39.327
+      },
+      {
+        "word": "Gimana",
+        "start": 39.327,
+        "end": 39.752
+      },
+      {
+        "word": "Kak",
+        "start": 39.752,
+        "end": 39.964
+      },
+      {
+        "word": "Syifa,",
+        "start": 39.964,
+        "end": 40.494
+      },
+      {
+        "word": "siap",
+        "start": 40.494,
+        "end": 40.777
+      },
+      {
+        "word": "kita",
+        "start": 40.777,
+        "end": 41.06
+      },
+      {
+        "word": "lanjut",
+        "start": 41.06,
+        "end": 41.484
+      },
+      {
+        "word": "ke",
+        "start": 41.484,
+        "end": 41.626
+      },
+      {
+        "word": "tahap",
+        "start": 41.626,
+        "end": 41.979
+      },
+      {
+        "word": "berikutnya?",
+        "start": 41.979,
+        "end": 43.04
+      }
+    ]
+  }
+}

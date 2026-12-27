@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, initial-scale=1.0">
+<title>Ep 5: Jasa Saldo Agen, Kelola Sumber & Transfer Internal</title>
+<style>
+:root {
+  --teal: #0F766E; --teal-soft: #E6F4F2;
+  --sky: #0369A1; --sky-soft: #E0F2FE;
+  --amber: #92400E; --amber-soft: #FEF3C7;
+  --slate: #0F172A; --ink: #0F172A;
+  --muted: #64748B; --canvas: #F8FAFC;
+  --white: #FFFFFF; --line: #E2E8F0;
+  --danger: #DC2626; --danger-soft: #FEE2E2;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 1080px; height: 1920px; overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(circle at 20% 8%, #132A2E 0%, #0B141A 55%, #070C10 100%);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+.stage {
+  width: 1080px; height: 1920px; position: relative;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 34px 40px 40px;
+}
+.progress-track { position: absolute; top: 0; left: 0; right: 0; height: 8px; background: rgba(255,255,255,0.12); }
+.progress-fill { height: 100%; width: 0%; background: #2DD4BF; }
+
+.hud-top {
+  width: 960px; display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 20px;
+}
+.ep-pill {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 11px 24px; border-radius: 999px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 2px solid rgba(45, 212, 191, 0.5);
+  color: #F8FAFC; font-size: 24px; font-weight: 800; letter-spacing: 0.03em;
+}
+.ep-dot { width: 14px; height: 14px; border-radius: 50%; background: #2DD4BF; }
+.step-pill {
+  padding: 11px 22px; border-radius: 999px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 2px solid rgba(255,255,255,0.22);
+  color: #E2E8F0; font-size: 22px; font-weight: 700;
+}
+
+/* Phone Shell 760 x 1460 */
+.phone {
+  width: 760px; height: 1460px;
+  background: var(--canvas);
+  border-radius: 60px;
+  border: 14px solid #0F172A;
+  box-shadow: 0 36px 90px rgba(0,0,0,0.58), 0 0 0 2px rgba(255,255,255,0.14);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  position: relative;
+}
+.statusbar {
+  height: 54px; padding: 12px 34px 0;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 21px; font-weight: 800; background: var(--white);
+  flex-shrink: 0; z-index: 40;
+}
+.notch { width: 140px; height: 28px; border-radius: 999px; background: #0F172A; }
+
+.top-tabs {
+  position: relative; display: grid; grid-template-columns: repeat(4, 1fr);
+  background: var(--white); border-bottom: 3.5px solid var(--slate);
+  padding: 8px 14px 0; flex-shrink: 0; z-index: 35;
+}
+.ttab {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 13px 6px 15px; font-size: 22px; font-weight: 800; color: var(--muted);
+}
+.ttab svg { width: 24px; height: 24px; flex-shrink: 0; }
+.ttab.act-teal { color: var(--teal); }
+.ttab.act-sky { color: var(--sky); }
+.ttab.act-amber { color: var(--amber); }
+.ttab.act-slate { color: var(--slate); }
+.tab-slider {
+  position: absolute; bottom: -2px; height: 6px; width: 22%;
+  border-radius: 999px; background: var(--teal);
+}
+
+.viewport {
+  flex: 1; position: relative; overflow: hidden; background: var(--canvas);
+}
+.layer {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  background: var(--canvas);
+  will-change: transform, opacity;
+}
+.scroll-area {
+  flex: 1; padding: 18px 22px;
+  display: flex; flex-direction: column; gap: 14px;
+  overflow: hidden;
+}
+.thumb-dock {
+  background: var(--white); border-top: 3.5px solid var(--slate);
+  padding: 16px 20px 22px; display: flex; gap: 14px; align-items: center; flex-shrink: 0;
+}
+
+/* Neo-Brutalism Lite Primitives */
+.card {
+  background: var(--white); border: 3px solid var(--slate);
+  border-radius: 22px; padding: 16px 18px;
+  box-shadow: 5px 5px 0 var(--slate);
+}
+.card-flat {
+  background: var(--white); border: 2.5px solid var(--slate);
+  border-radius: 18px; padding: 14px 16px;
+}
+.inp {
+  background: var(--white); border: 3px solid var(--slate);
+  border-radius: 16px; padding: 12px 16px;
+}
+.pill {
+  border: 2.5px solid var(--slate); background: var(--white);
+  border-radius: 999px; padding: 7px 16px;
+  font-size: 19px; font-weight: 800;
+  box-shadow: 3px 3px 0 var(--slate);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.info-tag {
+  border: 2px solid #CBD5E1; background: var(--canvas);
+  border-radius: 12px; padding: 6px 13px;
+  font-size: 18px; font-weight: 700; color: var(--ink);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.btn-act {
+  border: 3px solid var(--slate); background: var(--white);
+  border-radius: 15px; padding: 10px 16px;
+  font-size: 19px; font-weight: 800; color: var(--ink);
+  box-shadow: 4px 4px 0 var(--slate);
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+}
+.btn-solid {
+  border: 3px solid var(--slate); border-radius: 18px;
+  padding: 16px 20px; font-weight: 800; font-size: 22px;
+  text-align: center; color: var(--white);
+  box-shadow: 5px 5px 0 var(--slate);
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+}
+
+.row { display: flex; align-items: center; }
+.between { display: flex; align-items: center; justify-content: space-between; }
+.g8 { gap: 8px; } .g12 { gap: 12px; } .g16 { gap: 16px; }
+.bold { font-weight: 800; } .semi { font-weight: 700; }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); font-size: 19px; }
+.lbl { color: var(--muted); font-size: 17px; font-weight: 700; }
+.h2 { font-size: 26px; font-weight: 900; letter-spacing: -0.02em; }
+.h3 { font-size: 22px; font-weight: 800; }
+.big { font-size: 32px; font-weight: 900; }
+.teal { color: var(--teal); } .sky { color: var(--sky); }
+.amber { color: var(--amber); } .danger { color: var(--danger); }
+
+/* Modals & Thermal Paper */
+.modal-backdrop {
+  position: absolute; inset: 0; background: rgba(15, 23, 42, 0.56);
+  display: flex; flex-direction: column; justify-content: flex-end; z-index: 45;
+}
+.sheet-modal {
+  background: var(--white); border-top: 4px solid var(--slate);
+  border-radius: 34px 34px 0 0; padding: 18px 24px 28px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.drag-bar { width: 84px; height: 8px; border-radius: 999px; background: #94A3B8; margin: 0 auto 4px; }
+.receipt-paper {
+  background: #FFFFFF; border: 3px dashed var(--slate);
+  border-radius: 18px; padding: 18px 20px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 20px; line-height: 1.5;
+  overflow: hidden;
+}
+
+/* Push notification banner */
+.notif-banner {
+  position: absolute; top: 64px; left: 20px; right: 20px; z-index: 60;
+  background: #0F172A; color: #FFFFFF;
+  border: 3px solid #2DD4BF; border-radius: 24px;
+  padding: 18px 20px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+}
+
+/* Tactile Touch Ring & Tap Ripple */
+.touch-cursor {
+  position: absolute; z-index: 90; pointer-events: none;
+  width: 66px; height: 66px; margin-left: -33px; margin-top: -33px;
+  border-radius: 50%;
+  background: rgba(45, 212, 191, 0.28);
+  border: 4px solid #0F766E;
+  box-shadow: 0 0 0 6px rgba(255,255,255,0.65), 0 8px 20px rgba(15,23,42,0.28);
+  display: flex; align-items: center; justify-content: center;
+}
+.touch-dot {
+  width: 16px; height: 16px; border-radius: 50%; background: #0F766E;
+}
+.touch-ripple {
+  position: absolute; z-index: 89; pointer-events: none;
+  width: 72px; height: 72px; margin-left: -36px; margin-top: -36px;
+  border-radius: 50%; border: 5px solid #0F766E;
+  opacity: 0;
+}
+
+/* Intro / Outro Overlay */
+.intro-card, .outro-card {
+  position: absolute; inset: 0; z-index: 80;
+  background: linear-gradient(155deg, #0F172A 0%, #0F766E 100%);
+  color: #FFFFFF; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  padding: 48px; gap: 22px;
+}
+.intro-badge {
+  padding: 10px 24px; border-radius: 999px;
+  background: rgba(255,255,255,0.16); border: 2px solid #2DD4BF;
+  font-size: 22px; font-weight: 800; letter-spacing: 0.05em;
+}
+.intro-title { font-size: 46px; font-weight: 900; line-height: 1.18; }
+.intro-sub { font-size: 24px; color: #CCFBF1; font-weight: 600; max-width: 600px; line-height: 1.4; }
+
+/* Bottom Dynamic Word Captions */
+.caption-box {
+  width: 960px; min-height: 168px; margin-top: 24px;
+  padding: 18px 28px; border-radius: 26px;
+  background: rgba(15, 23, 42, 0.88);
+  border: 2.5px solid rgba(45, 212, 191, 0.35);
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  color: #F8FAFC; font-size: 30px; font-weight: 800; line-height: 1.38;
+}
+.cap-word { display: inline-block; margin: 0 5px; color: #CBD5E1; }
+.cap-word.active { color: #2DD4BF; transform: scale(1.06); }
+.cap-word.past { color: #FFFFFF; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="progress-track"><div class="progress-fill" id="prog"></div></div>
+  <div class="hud-top">
+    <div class="ep-pill"><span class="ep-dot"></span><span>EP 5 / 7 &middot; POS-SYIFA</span></div>
+    <div class="step-pill" id="stepPill">Jasa Saldo · Kelola & Transfer</div>
+  </div>
+  <div class="phone">
+    <div class="statusbar"><span>09:15</span><div class="notch"></div><span>5G 98%</span></div>
+    <div id="tabsHost"></div>
+    <div class="viewport" id="vp"></div>
+    <div class="intro-card" id="introCard">
+      <div class="intro-badge">EP 5 / 7 &middot; HYBRID 08+05</div>
+      <div class="intro-title">Jasa Saldo Agen, Kelola Sumber & Transfer Internal</div>
+      <div class="intro-sub">Toko Syifa &middot; Offline-First POS &middot; 33 Layar Terpadu</div>
+    </div>
+    <div class="outro-card" id="outroCard" style="opacity:0;pointer-events:none;">
+      <div class="intro-badge">POS-SYIFA &middot; SIAP PAKAI</div>
+      <div class="intro-title">Toko Syifa Lebih Rapi, Cepat &amp; Aman</div>
+      <div class="intro-sub">Offline-First &middot; Auto-Sync Cloud &middot; Cetak 58mm &amp; WhatsApp</div>
+    </div>
+  </div>
+  <div class="caption-box" id="capBox"></div>
+</div>
+<script>
+const DURATION = 42.86;
+const SCENES = [{"idx": 0, "start": 1.3, "end": 13.11, "text": "Untuk usaha top-up dan tarik tunai, pindah ke tab Saldo. Lewat tombol Kelola, pemilik bisa memantau semua rekening agen seperti DANA dan BRI, atau menambahkan rekening baru kapan saja."}, {"idx": 1, "start": 13.11, "end": 26.18, "text": "Saat melayani top-up DANA lima puluh ribu plus admin dua ribu, aplikasi langsung menunjukkan dampaknya ke uang laci dan saldo DANA sebelum disimpan. Begitu juga saat tarik tunai, kas dan saldo selalu sinkron."}, {"idx": 2, "start": 26.18, "end": 40.66, "text": "Nah, kalau saldo DANA mulai tipis dan harus diisi dari BRI, gunakan fitur Transfer Internal. Pindah lima ratus ribu dengan biaya bank dua ribu lima ratus, saldo kedua rekening langsung akurat, biaya bank tercatat, dan tidak salah hitung jadi omzet."}];
+const WORDS = [{"w": "Untuk", "s": 1.3, "e": 1.679}, {"w": "usaha", "s": 1.679, "e": 2.057}, {"w": "top-up", "s": 2.057, "e": 2.511}, {"w": "dan", "s": 2.511, "e": 2.738}, {"w": "tarik", "s": 2.738, "e": 3.117}, {"w": "tunai,", "s": 3.117, "e": 3.571}, {"w": "pindah", "s": 3.571, "e": 4.025}, {"w": "ke", "s": 4.025, "e": 4.177}, {"w": "tab", "s": 4.177, "e": 4.404}, {"w": "Saldo.", "s": 4.404, "e": 4.858}, {"w": "Lewat", "s": 4.858, "e": 5.237}, {"w": "tombol", "s": 5.237, "e": 5.691}, {"w": "Kelola,", "s": 5.691, "e": 6.221}, {"w": "pemilik", "s": 6.221, "e": 6.751}, {"w": "bisa", "s": 6.751, "e": 7.054}, {"w": "memantau", "s": 7.054, "e": 7.659}, {"w": "semua", "s": 7.659, "e": 8.038}, {"w": "rekening", "s": 8.038, "e": 8.643}, {"w": "agen", "s": 8.643, "e": 8.946}, {"w": "seperti", "s": 8.946, "e": 9.476}, {"w": "DANA", "s": 9.476, "e": 9.779}, {"w": "dan", "s": 9.779, "e": 10.006}, {"w": "BRI,", "s": 10.006, "e": 10.309}, {"w": "atau", "s": 10.309, "e": 10.612}, {"w": "menambahkan", "s": 10.612, "e": 11.444}, {"w": "rekening", "s": 11.444, "e": 12.05}, {"w": "baru", "s": 12.05, "e": 12.353}, {"w": "kapan", "s": 12.353, "e": 12.731}, {"w": "saja.", "s": 12.731, "e": 13.11}, {"w": "Saat", "s": 13.11, "e": 13.407}, {"w": "melayani", "s": 13.407, "e": 14.001}, {"w": "top-up", "s": 14.001, "e": 14.447}, {"w": "DANA", "s": 14.447, "e": 14.744}, {"w": "lima", "s": 14.744, "e": 15.041}, {"w": "puluh", "s": 15.041, "e": 15.412}, {"w": "ribu", "s": 15.412, "e": 15.709}, {"w": "plus", "s": 15.709, "e": 16.006}, {"w": "admin", "s": 16.006, "e": 16.377}, {"w": "dua", "s": 16.377, "e": 16.6}, {"w": "ribu,", "s": 16.6, "e": 16.972}, {"w": "aplikasi", "s": 16.972, "e": 17.566}, {"w": "langsung", "s": 17.566, "e": 18.16}, {"w": "menunjukkan", "s": 18.16, "e": 18.977}, {"w": "dampaknya", "s": 18.977, "e": 19.645}, {"w": "ke", "s": 19.645, "e": 19.794}, {"w": "uang", "s": 19.794, "e": 20.091}, {"w": "laci", "s": 20.091, "e": 20.388}, {"w": "dan", "s": 20.388, "e": 20.61}, {"w": "saldo", "s": 20.61, "e": 20.982}, {"w": "DANA", "s": 20.982, "e": 21.279}, {"w": "sebelum", "s": 21.279, "e": 21.799}, {"w": "disimpan.", "s": 21.799, "e": 22.467}, {"w": "Begitu", "s": 22.467, "e": 22.912}, {"w": "juga", "s": 22.912, "e": 23.21}, {"w": "saat", "s": 23.21, "e": 23.507}, {"w": "tarik", "s": 23.507, "e": 23.878}, {"w": "tunai,", "s": 23.878, "e": 24.323}, {"w": "kas", "s": 24.323, "e": 24.546}, {"w": "dan", "s": 24.546, "e": 24.769}, {"w": "saldo", "s": 24.769, "e": 25.14}, {"w": "selalu", "s": 25.14, "e": 25.586}, {"w": "sinkron.", "s": 25.586, "e": 26.18}, {"w": "Nah,", "s": 26.18, "e": 26.457}, {"w": "kalau", "s": 26.457, "e": 26.804}, {"w": "saldo", "s": 26.804, "e": 27.15}, {"w": "DANA", "s": 27.15, "e": 27.427}, {"w": "mulai", "s": 27.427, "e": 27.773}, {"w": "tipis", "s": 27.773, "e": 28.12}, {"w": "dan", "s": 28.12, "e": 28.328}, {"w": "harus", "s": 28.328, "e": 28.674}, {"w": "diisi", "s": 28.674, "e": 29.021}, {"w": "dari", "s": 29.021, "e": 29.298}, {"w": "BRI,", "s": 29.298, "e": 29.575}, {"w": "gunakan", "s": 29.575, "e": 30.06}, {"w": "fitur", "s": 30.06, "e": 30.406}, {"w": "Transfer", "s": 30.406, "e": 30.96}, {"w": "Internal.", "s": 30.96, "e": 31.584}, {"w": "Pindah", "s": 31.584, "e": 32.0}, {"w": "lima", "s": 32.0, "e": 32.277}, {"w": "ratus", "s": 32.277, "e": 32.623}, {"w": "ribu", "s": 32.623, "e": 32.9}, {"w": "dengan", "s": 32.9, "e": 33.316}, {"w": "biaya", "s": 33.316, "e": 33.662}, {"w": "bank", "s": 33.662, "e": 33.94}, {"w": "dua", "s": 33.94, "e": 34.147}, {"w": "ribu", "s": 34.147, "e": 34.425}, {"w": "lima", "s": 34.425, "e": 34.702}, {"w": "ratus,", "s": 34.702, "e": 35.117}, {"w": "saldo", "s": 35.117, "e": 35.464}, {"w": "kedua", "s": 35.464, "e": 35.81}, {"w": "rekening", "s": 35.81, "e": 36.364}, {"w": "langsung", "s": 36.364, "e": 36.919}, {"w": "akurat,", "s": 36.919, "e": 37.404}, {"w": "biaya", "s": 37.404, "e": 37.75}, {"w": "bank", "s": 37.75, "e": 38.027}, {"w": "tercatat,", "s": 38.027, "e": 38.651}, {"w": "dan", "s": 38.651, "e": 38.859}, {"w": "tidak", "s": 38.859, "e": 39.205}, {"w": "salah", "s": 39.205, "e": 39.551}, {"w": "hitung", "s": 39.551, "e": 39.967}, {"w": "jadi", "s": 39.967, "e": 40.244}, {"w": "omzet.", "s": 40.244, "e": 40.66}];
+window.__HYPERFRAMES_DURATION__ = DURATION;
+
+const IC = {
+  store: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l2-5h14l2 5"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/></svg>',
+  wallet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M16 12h4"/></svg>',
+  receipt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>',
+  chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+  scan: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M20 7V5a1 1 0 0 0-1-1h-2M4 17v2a1 1 0 0 0 1 1h2M20 17v2a1 1 0 0 1-1 1h-2M5 12h14"/></svg>',
+  printer: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>',
+  wa: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5z"/></svg>',
+  trash: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>',
+  user: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>',
+  gear: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>'
+};
+
+const clamp = (x, a=0, b=1) => Math.max(a, Math.min(b, x));
+const invLerp = (t, t0, t1) => clamp((t - t0) / Math.max(0.0001, t1 - t0));
+const easeOut = u => 1 - Math.pow(1 - clamp(u), 3);
+const easeInOut = u => { u = clamp(u); return u < 0.5 ? 4*u*u*u : 1 - Math.pow(-2*u+2, 3)/2; };
+const spring = u => {
+  u = clamp(u);
+  const c1 = 1.70158, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2);
+};
+const fmtRp = n => 'Rp' + Math.round(n).toLocaleString('id-ID');
+const rollRp = (a, b, u) => fmtRp(a + (b - a) * easeOut(u));
+const typeStr = (str, u) => str.slice(0, Math.floor(clamp(u) * (str.length + 0.001)));
+
+function pressStyle(t, tapT, dur=0.28) {
+  if (t < tapT || t > tapT + dur) return '';
+  const u = (t - tapT) / dur;
+  const down = u < 0.42 ? easeOut(u / 0.42) : 1 - spring((u - 0.42) / 0.58);
+  const d = Math.max(0, down);
+  const px = (3.5 * d).toFixed(1);
+  const sh = (5 * (1 - d)).toFixed(1);
+  return `transform:translate(${px}px,${px}px) scale(${(1 - 0.025*d).toFixed(3)});box-shadow:${sh}px ${sh}px 0 var(--slate);`;
+}
+
+function popStyle(t, t0, dur=0.38) {
+  const u = invLerp(t, t0, t0 + dur);
+  const s = 0.86 + 0.14 * spring(u);
+  const o = easeOut(u * 1.4);
+  return `opacity:${o.toFixed(3)};transform:scale(${s.toFixed(3)});`;
+}
+
+function staggerStyle(t, t0, idx, step=0.055) {
+  const u = invLerp(t, t0 + idx * step, t0 + idx * step + 0.34);
+  const y = 26 * (1 - spring(u));
+  const o = easeOut(u * 1.5);
+  return `opacity:${o.toFixed(3)};transform:translateY(${y.toFixed(1)}px);`;
+}
+
+function renderTopTabs(activeIdx, prevIdx, transU) {
+  const colors = ['#0F766E', '#0369A1', '#92400E', '#0F172A'];
+  const cls = ['act-teal', 'act-sky', 'act-amber', 'act-slate'];
+  const pos = (prevIdx + (activeIdx - prevIdx) * spring(transU));
+  const leftPct = (pos * 25 + 1.5).toFixed(2);
+  const col = colors[activeIdx];
+  return `
+    <div class="top-tabs">
+      <div class="ttab ${activeIdx===0?cls[0]:''}">${IC.store}<span>Toko</span></div>
+      <div class="ttab ${activeIdx===1?cls[1]:''}">${IC.wallet}<span>Saldo</span></div>
+      <div class="ttab ${activeIdx===2?cls[2]:''}">${IC.receipt}<span>Kasbon</span></div>
+      <div class="ttab ${activeIdx===3?cls[3]:''}">${IC.chart}<span>Laporan</span></div>
+      <div class="tab-slider" style="left:${leftPct}%;background:${col};"></div>
+    </div>
+  `;
+}
+
+function renderLaporanSub(active) {
+  const items = [
+    ['ringkasan', 'Ringkasan'], ['rekap', 'Rekap'], ['audit', 'Audit'],
+    ['tutupkas', 'Tutup Kas'], ['atur', 'Atur']
+  ];
+  return `<div class="row g8" style="flex-wrap:wrap;">` + items.map(([k, l]) =>
+    `<span class="pill" style="${active===k?'background:var(--slate);color:#fff;':''}padding:6px 13px;font-size:17px;">${k==='atur'?IC.gear+' ':''}${l}</span>`
+  ).join('') + `</div>`;
+}
+
+function renderTokoSub(active) {
+  const items = [['katalog','Katalog'],['riwayat','Riwayat (4)'],['produk','Produk']];
+  return `<div class="row g8">` + items.map(([k, l]) =>
+    `<span class="pill" style="${active===k?'background:var(--teal);color:#fff;':''}">${l}</span>`
+  ).join('') + `</div>`;
+}
+
+function renderTouch(t, pts) {
+  // pts: [{t, x, y, tap}]
+  if (!pts || !pts.length) return '';
+  if (t < pts[0].t - 0.5 || t > pts[pts.length-1].t + 1.1) return '';
+  let x = pts[0].x, y = pts[0].y, tapAge = 99;
+  for (let i = 0; i < pts.length; i++) {
+    if (pts[i].tap && t >= pts[i].t && t - pts[i].t < tapAge) tapAge = t - pts[i].t;
+    if (i < pts.length - 1 && t >= pts[i].t && t <= pts[i+1].t) {
+      const dur = pts[i+1].t - pts[i].t;
+      const moveStart = Math.max(pts[i].t + 0.25, pts[i+1].t - 0.55);
+      const u = easeInOut(invLerp(t, moveStart, pts[i+1].t));
+      x = pts[i].x + (pts[i+1].x - pts[i].x) * u;
+      y = pts[i].y + (pts[i+1].y - pts[i].y) * u;
+      break;
+    } else if (t > pts[pts.length-1].t) {
+      x = pts[pts.length-1].x; y = pts[pts.length-1].y;
+    }
+  }
+  const tapScale = tapAge < 0.22 ? (1 - 0.22 * Math.sin((tapAge / 0.22) * Math.PI)) : 1;
+  let ripple = '';
+  if (tapAge < 0.45) {
+    const ru = tapAge / 0.45;
+    ripple = `<div class="touch-ripple" style="left:${x}px;top:${y}px;transform:scale(${(0.5 + 1.6*easeOut(ru)).toFixed(2)});opacity:${(0.85*(1-ru)).toFixed(2)};"></div>`;
+  }
+  return ripple + `<div class="touch-cursor" style="left:${x}px;top:${y}px;transform:scale(${tapScale.toFixed(3)});"><div class="touch-dot"></div></div>`;
+}
+
+function renderCaptions(t, words) {
+  if (!words || !words.length) return '';
+  let activeIdx = -1;
+  for (let i = 0; i < words.length; i++) {
+    if (t >= words[i].start && t <= words[i].end + 0.15) activeIdx = i;
+  }
+  if (activeIdx === -1) {
+    if (t < words[0].start) return `<span style="color:#94A3B8;font-size:26px;">POS-Syifa &middot; Hybrid 08+05</span>`;
+    return `<span style="color:#2DD4BF;font-size:26px;">Toko Syifa &middot; Offline-First POS</span>`;
+  }
+  const winSize = 11;
+  const page = Math.floor(activeIdx / winSize);
+  const slice = words.slice(page * winSize, (page + 1) * winSize);
+  return slice.map((w, idx) => {
+    const gi = page * winSize + idx;
+    const cls = gi === activeIdx ? 'active' : (gi < activeIdx ? 'past' : '');
+    return `<span class="cap-word ${cls}">${w.w}</span>`;
+  }).join('');
+}
+
+
+function renderFrame(t, S) {
+  const s0 = S[0], s1 = S[1], s2 = S[2];
+  let stepLabel = '1/3 · Dropdown & Kelola Sumber';
+  if (t >= s1.start) stepLabel = '2/3 · Top-Up & Tarik Tunai';
+  if (t >= s2.start) stepLabel = '3/3 · Transfer Internal + Admin Bank';
+
+  const openKel = spring(invLerp(t, s0.start + 4.5, s0.start + 4.95));
+  const closeKel = 1 - easeOut(invLerp(t, s1.start - 0.4, s1.start));
+  const kelU = openKel * closeKel;
+
+  const isTarik = t >= s1.start + 6.8;
+  const danaBal = isTarik
+    ? rollRp(1450000, 1550000, invLerp(t, s1.start + 7.2, s1.start + 9.0))
+    : rollRp(1500000, 1450000, invLerp(t, s1.start + 2.5, s1.start + 4.5));
+
+  const pushTrf = spring(invLerp(t, s2.start, s2.start + 0.42));
+  const trfU = invLerp(t, s2.start + 4.5, s2.start + 8.0);
+  const briNew = rollRp(2000000, 1497500, trfU);
+  const danaNew = rollRp(1550000, 2050000, trfU);
+
+  const layer19 = `
+    <div class="layer" style="transform:scale(${(1-0.05*pushTrf).toFixed(3)});">
+      <div class="scroll-area">
+        <div class="between">
+          <div class="row g8">
+            <span class="pill" style="${!isTarik?'background:var(--sky);color:#fff;':''}">Top-Up</span>
+            <span class="pill" style="${isTarik?'background:var(--sky);color:#fff;':''}">Tarik Tunai</span>
+          </div>
+          <div class="row g8">
+            <div class="btn-act sky" style="background:var(--sky-soft);${pressStyle(t, s0.start+4.3)}">Kelola</div>
+            <div class="btn-act" style="${pressStyle(t, s2.start-0.3)}">Transfer &rsaquo;</div>
+          </div>
+        </div>
+        <div class="inp between" style="border-color:var(--sky);">
+          <div><div class="lbl">Sumber Saldo Aktif</div><div class="h2 sky num">DANA &middot; ${danaBal}</div></div>
+          <span class="h2 sky">&#9662;</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:12px;">
+          <div class="inp"><div class="lbl">Nominal Pokok</div><div class="h2 num">${isTarik?'Rp100.000':'Rp50.000'}</div></div>
+          <div class="inp"><div class="lbl">Admin / Laba</div><div class="h2 sky num">${isTarik?'Rp3.000':'Rp2.000'}</div></div>
+        </div>
+        <div class="card" style="background:var(--sky-soft);">
+          <div class="h3 sky" style="margin-bottom:8px;">Pratinjau Dampak Kas &amp; Saldo</div>
+          <div class="between"><span class="muted">Kas Tunai Laci</span><span class="h2 ${isTarik?'danger':'teal'} num">${isTarik?'-Rp97.000':'+Rp52.000'}</span></div>
+          <div class="between" style="margin-top:6px;"><span class="muted">Saldo DANA</span><span class="h2 ${isTarik?'teal':'danger'} num">${isTarik?'+Rp100.000':'-Rp50.000'}</span></div>
+        </div>
+      </div>
+      <div class="thumb-dock"><div class="btn-solid" style="flex:1;background:var(--sky);">Simpan Transaksi Jasa Saldo</div></div>
+    </div>`;
+
+  const modal20 = kelU > 0.02 ? `
+    <div class="modal-backdrop" style="opacity:${clamp(kelU).toFixed(2)};">
+      <div class="sheet-modal" style="transform:translateY(${((1-kelU)*100).toFixed(1)}%);">
+        <div class="drag-bar"></div>
+        <div class="h2">Kelola Sumber Saldo</div>
+        <div class="card-flat between"><div><div class="h3">DANA Agen</div><div class="muted">E-Wallet</div></div><div class="h2 sky num">Rp1.500.000</div></div>
+        <div class="card-flat between"><div><div class="h3">BRI (BRILink)</div><div class="muted">Bank</div></div><div class="h2 sky num">Rp2.000.000</div></div>
+        <div class="btn-solid" style="background:var(--sky);width:100%;">+ Tambah / Isi Sumber Dana</div>
+      </div>
+    </div>` : '';
+
+  const layer21 = t >= s2.start - 0.05 ? `
+    <div class="layer" style="transform:translateX(${((1-pushTrf)*100).toFixed(1)}%);">
+      <div class="scroll-area">
+        <div class="between"><span class="h2">&lsaquo; Transfer Internal Agen</span><span class="info-tag sky" style="background:var(--sky-soft);">Omzet Rp0</span></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="inp between"><span class="muted">Dari Sumber</span><span class="h3 sky">BRI (Rp2.000.000)</span></div>
+          <div class="inp between"><span class="muted">Ke Sumber</span><span class="h3 sky">DANA (Rp1.550.000)</span></div>
+          <div class="inp between"><span class="muted">Nominal Pindah</span><span class="h2 num">Rp500.000</span></div>
+          <div class="inp between"><span class="muted">Biaya Admin Bank</span><span class="h2 danger num">Rp2.500 (BI-Fast)</span></div>
+        </div>
+        <div class="card" style="background:var(--sky-soft);">
+          <div class="between"><span class="muted">BRI Baru</span><span class="h2 num">${briNew}</span></div>
+          <div class="between" style="margin-top:8px;"><span class="muted">DANA Baru</span><span class="h2 sky num">${danaNew}</span></div>
+          <div class="between" style="margin-top:8px;"><span class="muted">Dampak Omzet</span><span class="h3">Rp0 (Mutasi Internal)</span></div>
+        </div>
+      </div>
+      <div class="thumb-dock"><div class="btn-solid" style="flex:1;background:var(--sky);">Simpan Transfer Internal</div></div>
+    </div>` : '';
+
+  const touch = renderTouch(t, [
+    {t: s0.start + 4.3, x: 470, y: 185, tap: true},
+    {t: s1.start + 6.6, x: 250, y: 185, tap: true},
+    {t: s2.start - 0.3, x: 640, y: 185, tap: true},
+  ]);
+
+  return { stepLabel, tabs: renderTopTabs(1, 1, 1), body: layer19 + modal20 + layer21 + touch };
+}
+
+
+const progEl = document.getElementById('prog');
+const stepEl = document.getElementById('stepPill');
+const tabsHost = document.getElementById('tabsHost');
+const vp = document.getElementById('vp');
+const introEl = document.getElementById('introCard');
+const outroEl = document.getElementById('outroCard');
+const capBox = document.getElementById('capBox');
+
+window.__HYPERFRAMES_SEEK__ = function(t) {
+  progEl.style.width = (clamp(t / DURATION) * 100).toFixed(2) + '%';
+  const introOp = t < 1.0 ? 1 : (1 - easeOut(invLerp(t, 1.0, 1.45)));
+  introEl.style.opacity = introOp.toFixed(3);
+  introEl.style.transform = 'scale(' + (1 + 0.06 * (1 - introOp)).toFixed(3) + ')';
+  const outroOp = easeOut(invLerp(t, DURATION - 1.6, DURATION - 0.9));
+  outroEl.style.opacity = outroOp.toFixed(3);
+
+  const res = renderFrame(t, SCENES);
+  stepEl.textContent = res.stepLabel;
+  tabsHost.innerHTML = res.tabs;
+  vp.innerHTML = res.body;
+  capBox.innerHTML = renderCaptions(t, WORDS);
+};
+
+window.__HYPERFRAMES_SEEK__(0);
+</script>
+</body>
+</html>

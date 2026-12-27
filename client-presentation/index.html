@@ -1,0 +1,2133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>POS-Syifa: Contact Sheet Final Hybrid 08+05 (22 Layar & Form)</title>
+<style>
+  :root {
+    --teal: #0F766E;
+    --teal-soft: #E6F4F2;
+    --sky: #0369A1;
+    --sky-soft: #E0F2FE;
+    --amber: #92400E;
+    --amber-soft: #FEF3C7;
+    --slate: #0F172A;
+    --ink: #0F172A;
+    --muted: #64748B;
+    --canvas: #F8FAFC;
+    --white: #FFFFFF;
+    --line: #E2E8F0;
+    --danger: #DC2626;
+    --danger-soft: #FEE2E2;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "Segoe UI", Roboto, sans-serif;
+    background: #EEF2F6;
+    color: var(--ink);
+    line-height: 1.42;
+    -webkit-font-smoothing: antialiased;
+  }
+  button { font-family: inherit; cursor: pointer; }
+  button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+  /* Sticky Topbar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--slate);
+    padding: 12px 22px;
+  }
+  .topbar-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .title-block { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .title-block h1 { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+  .pbadge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 10px; border-radius: 999px;
+    background: var(--white); border: 1.5px solid var(--slate);
+    box-shadow: 2px 2px 0 var(--slate);
+    font-size: 11px; font-weight: 800; color: var(--ink);
+  }
+  .pdot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+  /* Main wrapper */
+  .wrap { max-width: 1400px; margin: 0 auto; padding: 18px 22px 96px; }
+  .filter-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 18px;
+  }
+  .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .fpill {
+    border: 1.5px solid var(--slate);
+    background: var(--white);
+    color: var(--ink);
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 6px 12px;
+    border-radius: 999px;
+    box-shadow: 2px 2px 0 var(--slate);
+  }
+  .fpill.active { background: var(--slate); color: var(--white); }
+
+  .summary-strip {
+    background: var(--white);
+    border: 2px solid var(--slate);
+    border-radius: 16px;
+    box-shadow: 3px 3px 0 var(--slate);
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    font-size: 12.5px;
+    color: #334155;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    align-items: center;
+  }
+  .summary-strip strong { color: var(--ink); }
+
+  /* Phone Grid */
+  .sheet-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  @media (max-width: 1120px) { .sheet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 720px) { .sheet-grid { grid-template-columns: 1fr; } }
+
+  .phone-card-box {
+    background: var(--white);
+    border: 2px solid var(--slate);
+    border-radius: 20px;
+    box-shadow: 4px 4px 0 var(--slate);
+    padding: 13px 13px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+  }
+  .phone-meta {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .phone-meta-title { font-size: 12.5px; font-weight: 800; color: var(--ink); line-height: 1.3; }
+  .phone-meta-badge {
+    font-size: 10px; font-weight: 800;
+    padding: 2px 8px; border-radius: 999px;
+    border: 1.5px solid var(--slate);
+    background: var(--canvas); color: var(--ink);
+    white-space: nowrap;
+  }
+  .phone-meta-sub { width: 100%; font-size: 11px; color: var(--muted); margin-top: -4px; }
+
+  /* Phone Hardware Shell */
+  .phone {
+    width: 100%;
+    max-width: 324px;
+    height: 590px;
+    background: var(--canvas);
+    border-radius: 30px;
+    border: 6px solid #0F172A;
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.14);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    font-size: 10.5px;
+    color: var(--ink);
+  }
+  .statusbar {
+    height: 21px; padding: 4px 14px 0;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 9px; font-weight: 800; flex-shrink: 0; background: var(--white);
+  }
+  .notch { width: 54px; height: 10px; background: #0F172A; border-radius: 999px; }
+  .screen-body { flex: 1; display: flex; flex-direction: column; overflow: hidden; position: relative; }
+  .scroll-area {
+    flex: 1; overflow: hidden; padding: 8px 10px;
+    display: flex; flex-direction: column; gap: 6.5px;
+  }
+
+  /* Hybrid 08+05 Design System Primitives */
+  .top-tabs {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    background: var(--white); border-bottom: 2px solid var(--slate);
+    padding: 4px 5px 0; gap: 2px; flex-shrink: 0;
+  }
+  .ttab {
+    display: inline-flex; align-items: center; justify-content: center; gap: 3.5px;
+    padding: 6px 2px 6px; font-size: 9px; font-weight: 800;
+    color: var(--muted); border-bottom: 3px solid transparent;
+  }
+  .ttab .ic { width: 11px; height: 11px; }
+  .ttab.act-teal { color: var(--teal); border-color: var(--teal); }
+  .ttab.act-sky { color: var(--sky); border-color: var(--sky); }
+  .ttab.act-amber { color: var(--amber); border-color: var(--amber); }
+  .ttab.act-slate { color: var(--slate); border-color: var(--slate); }
+
+  .thumb-dock {
+    background: var(--white); border-top: 2px solid var(--slate);
+    padding: 7px 9px 9px; display: flex; gap: 6px; align-items: center; flex-shrink: 0;
+  }
+
+  .card {
+    background: var(--white); border: 2px solid var(--slate);
+    border-radius: 13px; padding: 7px 8px;
+    box-shadow: 3px 3px 0 var(--slate);
+  }
+  .card-flat {
+    background: var(--white); border: 1.5px solid var(--slate);
+    border-radius: 11px; padding: 6px 8px;
+  }
+  .inp {
+    background: var(--white); border: 2px solid var(--slate);
+    border-radius: 10px; padding: 5px 8px;
+  }
+  .pill {
+    border: 1.5px solid var(--slate); background: var(--white);
+    border-radius: 999px; padding: 2.5px 7px;
+    font-size: 8.5px; font-weight: 800;
+    box-shadow: 1.5px 1.5px 0 var(--slate);
+    display: inline-flex; align-items: center; gap: 3px;
+  }
+  .btn-solid {
+    border: 2px solid var(--slate); border-radius: 11px;
+    padding: 7px 10px; font-weight: 800; font-size: 9.5px;
+    text-align: center; color: var(--white);
+    box-shadow: 2.5px 2.5px 0 var(--slate);
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  }
+  .step {
+    width: 19px; height: 19px; border-radius: 7px;
+    border: 1.5px solid var(--slate); background: var(--white);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 11px;
+    box-shadow: 1.5px 1.5px 0 var(--slate);
+  }
+  .step.plus { background: var(--teal); color: var(--white); }
+
+  .modal-bg {
+    position: absolute; inset: 0; background: rgba(15, 23, 42, 0.48);
+    display: flex; flex-direction: column; justify-content: flex-end; z-index: 5;
+  }
+  .sheet-modal {
+    background: var(--white); border-top: 2.5px solid var(--slate);
+    border-radius: 18px 18px 0 0; padding: 9px 10px 10px;
+    display: flex; flex-direction: column; gap: 6.5px;
+  }
+  .drag-bar { width: 34px; height: 4px; border-radius: 999px; background: #94A3B8; margin: 0 auto 2px; }
+
+  /* Utilities */
+  .ic { width: 12px; height: 12px; display: inline-block; vertical-align: middle; flex-shrink: 0; }
+  .ic-xs { width: 10.5px; height: 10.5px; }
+  .row { display: flex; align-items: center; }
+  .between { display: flex; align-items: center; justify-content: space-between; }
+  .gap4 { gap: 4px; }
+  .gap6 { gap: 6px; }
+  .bold { font-weight: 800; }
+  .semi { font-weight: 700; }
+  .muted { color: var(--muted); font-size: 8.5px; }
+  .num { font-variant-numeric: tabular-nums; }
+  .teal { color: var(--teal); }
+  .sky { color: var(--sky); }
+  .amber { color: var(--amber); }
+  .danger { color: var(--danger); }
+
+  .receipt-paper {
+    background: #FFFFFF; border: 2px dashed var(--slate);
+    border-radius: 10px; padding: 8px 9px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 8.2px; line-height: 1.42;
+  }
+
+  /* Interactive mini-toggle inside Screen 07 */
+  .mini-toggle {
+    border: 1.5px solid var(--slate); background: var(--white);
+    border-radius: 8px; padding: 2px 6px; font-size: 8.5px; font-weight: 800;
+    display: inline-flex; align-items: center; gap: 3px;
+  }
+  .mini-toggle.act { background: var(--teal); color: var(--white); }
+
+  .toast {
+    position: fixed; top: 74px; right: 22px; z-index: 70;
+    background: var(--slate); color: var(--white);
+    border: 2px solid var(--teal);
+    padding: 9px 15px; border-radius: 12px;
+    font-size: 12.5px; font-weight: 800;
+    opacity: 0; pointer-events: none; transition: opacity 0.2s;
+  }
+  .toast.show { opacity: 1; }
+
+  button, a[href] { cursor: pointer; }
+  button:focus-visible, a:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+  .nav-links { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .nav-link {
+    text-decoration: none;
+    color: var(--ink);
+    background: var(--surface);
+    border: 2px solid var(--border);
+    box-shadow: 2px 2px 0 var(--border);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 800;
+    transition: transform 0.12s ease, background 0.12s ease;
+  }
+  .nav-link:hover { background: var(--teal-soft); color: var(--teal); transform: translateY(-1px); }
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 24px 0 14px;
+  }
+  .section-head h2 {
+    margin: 0;
+    font-size: clamp(20px, 2.4vw, 26px);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .section-head p { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); }
+  .video-theater {
+    display: grid;
+    grid-template-columns: minmax(260px, 340px) 1fr;
+    gap: 20px;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    box-shadow: 4px 4px 0 var(--border);
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 28px;
+    align-items: start;
+  }
+  .player-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .video-shell {
+    width: 100%;
+    max-width: 320px;
+    aspect-ratio: 9 / 16;
+    background: #0F172A;
+    border: 2.5px solid var(--border);
+    box-shadow: 4px 4px 0 var(--teal);
+    border-radius: 22px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .video-shell video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    background: #0F172A;
+  }
+  .video-fallback {
+    display: none;
+    position: absolute;
+    inset: 0;
+    padding: 20px;
+    background: #0F172A;
+    color: #F8FAFC;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 12px;
+  }
+  .video-fallback.show { display: flex; }
+  .video-fallback p { margin: 0; font-size: 13px; line-height: 1.45; color: #CBD5E1; }
+  .btn-drive {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+    background: var(--teal);
+    color: #FFFFFF;
+    border: 2px solid #FFFFFF;
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .btn-drive-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    max-width: 320px;
+    text-decoration: none;
+    background: var(--teal-soft);
+    color: var(--teal);
+    border: 2px solid var(--border);
+    box-shadow: 2px 2px 0 var(--border);
+    border-radius: 12px;
+    padding: 9px 12px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .playlist-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ep-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+  }
+  .ep-btn {
+    text-align: left;
+    background: var(--canvas);
+    color: var(--ink);
+    border: 2px solid var(--border);
+    box-shadow: 2.5px 2.5px 0 var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: transform 0.12s ease, background 0.12s ease;
+  }
+  .ep-btn:hover { background: var(--surface); transform: translateY(-1px); }
+  .ep-btn.active {
+    background: var(--teal-soft);
+    border-color: var(--border);
+    box-shadow: 3px 3px 0 var(--teal);
+  }
+  .ep-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--teal);
+  }
+  .ep-title { font-size: 14px; font-weight: 900; color: var(--ink); line-height: 1.3; }
+  .ep-desc { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .active-detail {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .site-footer {
+    max-width: 1440px;
+    margin: 32px auto 0;
+    padding: 18px 20px 36px;
+    border-top: 2px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  @media (max-width: 820px) {
+    .video-theater { grid-template-columns: 1fr; padding: 14px; }
+    .video-shell { max-width: 280px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+
+
+  .info-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 7px;
+    border-radius: 6px;
+    font-size: 8.5px;
+    font-weight: 700;
+    background: var(--canvas);
+    color: var(--muted);
+    border: 1px solid rgba(15, 23, 42, 0.16);
+    box-shadow: none;
+  }
+  .btn-act {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 5px 9px;
+    border-radius: 9px;
+    font-size: 9px;
+    font-weight: 800;
+    background: var(--surface);
+    color: var(--ink);
+    border: 2px solid var(--border);
+    box-shadow: 2px 2px 0 var(--border);
+  }
+  .menu-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 9px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    box-shadow: 2px 2px 0 var(--border);
+    font-size: 9.5px;
+    font-weight: 800;
+  }
+
+
+  /* Interactive Prototype Navigation Inside Phone Mockups */
+  button.ttab, button.pill, button.btn-solid, button.btn-act, button.card-nav, button.back-nav {
+    font-family: inherit;
+    text-align: left;
+  }
+  button.ttab {
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    width: 100%;
+  }
+  button.ttab:hover { background: var(--canvas); color: var(--ink); }
+  button.back-nav {
+    background: transparent;
+    border: none;
+    padding: 2px 4px;
+    margin-left: -4px;
+    border-radius: 6px;
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+  button.back-nav:hover { background: var(--teal-soft); color: var(--teal); }
+  button.card-nav {
+    width: 100%;
+    background: var(--white);
+    border: 2px solid var(--slate);
+    border-radius: 13px;
+    padding: 7px 8px;
+    box-shadow: 3px 3px 0 var(--slate);
+    color: var(--ink);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+  }
+  button.card-nav:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--teal);
+  }
+  button.btn-act, button.btn-solid, button.pill {
+    transition: transform 0.1s ease, filter 0.1s ease;
+  }
+  button.btn-act:hover, button.btn-solid:hover, button.pill:hover {
+    transform: translateY(-1px);
+    filter: brightness(0.96);
+  }
+  .phone-card-box {
+    scroll-margin-top: 84px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border-radius: 20px;
+    padding: 6px;
+  }
+  .phone-card-box.flash {
+    background: var(--teal-soft);
+    box-shadow: 0 0 0 3px var(--teal);
+  }
+  .toast {
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .toast.show { pointer-events: auto; }
+  .toast-back {
+    background: var(--teal);
+    color: #FFFFFF;
+    border: 1.5px solid #FFFFFF;
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-size: 11.5px;
+    font-weight: 800;
+    font-family: inherit;
+  }
+  .toast-back:hover { filter: brightness(1.08); }
+  @media (prefers-reduced-motion: reduce) {
+    .phone-card-box, button.card-nav, button.btn-act, button.btn-solid, button.pill {
+      transition: none !important;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="title-block">
+      <h1>POS-Syifa V7: Presentasi Klien (Video Demo &amp; Contact Sheet)</h1>
+      <div class="pbadge">
+        <span class="pdot" style="background:#0F766E"></span>
+        <span class="pdot" style="background:#0369A1"></span>
+        <span class="pdot" style="background:#92400E"></span>
+        <span class="pdot" style="background:#0F172A"></span>
+        <span>Hybrid 08+05 &middot; Top-Tab Berikon + Neo-Brutalism Lite</span>
+      </div>
+    </div>
+    <nav class="nav-links" aria-label="Navigasi presentasi">
+      <a class="nav-link" href="#video-demo">Video Demo (7 Ep)</a>
+      <a class="nav-link" href="#contact-sheet">Contact Sheet (33 Layar)</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="video-demo" aria-labelledby="video-demo-heading">
+    <div class="section-head">
+      <div>
+        <h2 id="video-demo-heading">Seri 7 Video Demo Lengkap 33 Layar (V7 Tactile 60fps)</h2>
+        <p>Format vertikal 9:16 (60fps, VO ramah + BGM Lo-Fi + SFX). Pilih episode di kanan untuk memutar.</p>
+      </div>
+      <a class="nav-link" href="https://drive.google.com/drive/folders/1G1_G2R2V_6rcR9C-FdYdzuIvo0HKneFa" target="_blank" rel="noopener">Folder Video Google Drive</a>
+    </div>
+
+    <div class="video-theater">
+      <div class="player-col">
+        <div class="video-shell">
+          <video id="demoPlayer" controls playsinline preload="metadata" width="320" height="568"></video>
+          <div id="videoFallback" class="video-fallback">
+            <p><strong>Pratinjau lokal tidak ditemukan</strong><br>Buka file ini dari folder hasil ekstrak ZIP agar video MP4 lokal terputar offline, atau tonton langsung di Google Drive.</p>
+            <a id="fallbackDriveLink" class="btn-drive" href="https://drive.google.com/file/d/1thRDyLOAHy4ZVigdmS82UZSB7bJslE7a/view" target="_blank" rel="noopener">Tonton Episode di Google Drive</a>
+          </div>
+        </div>
+        <a id="activeDriveLink" class="btn-drive-outline" href="https://drive.google.com/file/d/1thRDyLOAHy4ZVigdmS82UZSB7bJslE7a/view" target="_blank" rel="noopener">Buka Episode 1 di Google Drive</a>
+      </div>
+
+      <div class="playlist-col">
+        <div id="activeEpDetail" class="active-detail"></div>
+        <div id="epList" class="ep-list" role="list"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact-sheet" aria-labelledby="cs-heading">
+    <div class="section-head">
+      <div>
+        <h2 id="cs-heading">Contact Sheet Interaktif Hybrid 08+05 (33 Layar &middot; Urut per Domain &amp; Induk Akses)</h2>
+        <p>Klik tombol, tab, atau kartu di dalam layar ponsel mana pun untuk langsung melompat ke layar tujuannya. Urutan mengikuti domain dan induk akses.</p>
+      </div>
+    </div>
+  <div class="filter-bar">
+    <div class="filter-pills" id="catFilters">
+      <button class="fpill active" data-cat="all" type="button">Semua (33)</button>
+      <button class="fpill" data-cat="toko-kasir" type="button">Toko: Kasir &amp; Struk (8)</button>
+      <button class="fpill" data-cat="toko-produk" type="button">Toko: Produk, Stok &amp; Basi (10)</button>
+      <button class="fpill" data-cat="jasa" type="button">Jasa Saldo (3)</button>
+      <button class="fpill" data-cat="kasbon" type="button">Kasbon Hybrid (2)</button>
+      <button class="fpill" data-cat="laporan" type="button">Laporan, Audit &amp; Atur (10)</button>
+    </div>
+  </div>
+
+  <div class="summary-strip">
+    <span><strong>Tab Toko:</strong> Katalog | Riwayat | Produk (dipindah ke sini)</span>
+    <span><strong>Barang Curah &amp; Diskon:</strong> Preset timbangan (1/4, 1/2, 1 kg) + input custom desimal; tawar-menawar masuk ke Diskon Checkout</span>
+    <span><strong>Preview Cetak 58mm:</strong> Otomatis muncul saat transaksi penjualan selesai</span>
+    <span><strong>Cloud Auto-Sync:</strong> Otomatis saat online + info terakhir &amp; tombol manual</span>
+    <span><strong>Laporan &amp; Audit:</strong> Grafik tren, Drill-down Top 5 Laku/Tidak Laku, Log Audit, &amp; Riwayat Perubahan Harga</span>
+  </div>
+
+  <div id="grid" class="sheet-grid"></div>
+  </section>
+</main>
+<footer class="site-footer">
+  <span><strong>POS-Syifa V7 (33 Layar + 7 Video)</strong> &middot; Toko Syifa (Syifa Poetri Banjar)</span>
+  <span>Offline-First Android POS &middot; Hybrid 08+05 &middot; Siap Presentasi Klien</span>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+const IC = {
+  store: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l2-5h14l2 5"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/></svg>',
+  wallet: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M16 12h4"/></svg>',
+  scan: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M20 7V5a1 1 0 0 0-1-1h-2M4 17v2a1 1 0 0 0 1 1h2M20 17v2a1 1 0 0 1-1 1h-2M5 12h14"/></svg>',
+  receipt: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>',
+  chart: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+  search: '<svg class="ic ic-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
+  chev: '<svg class="ic ic-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M6 9l6 6 6-6"/></svg>',
+  grid: '<svg class="ic ic-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
+  list: '<svg class="ic ic-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',
+  trash: '<svg class="ic ic-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>',
+  printer: '<svg class="ic ic-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>',
+  wa: '<svg class="ic ic-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5z"/></svg>',
+  sliders: '<svg class="ic ic-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7h16M7 12h10M10 17h4"/></svg>',
+  sync: '<svg class="ic ic-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 11a8 8 0 0 0-14-5M4 5v4h4M4 13a8 8 0 0 0 14 5M20 19v-4h-4"/></svg>',
+  user: '<svg class="ic ic-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>',
+  phone: '<svg class="ic ic-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/></svg>',
+  gear: '<svg class="ic ic-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'
+};
+
+function topTabs(active) {
+  return `
+    <div class="top-tabs">
+      <button type="button" class="ttab ${active === 'toko' ? 'act-teal' : ''}" data-goto="01">${IC.store}<span>Toko</span></button>
+      <button type="button" class="ttab ${active === 'jasa' ? 'act-sky' : ''}" data-goto="19">${IC.wallet}<span>Saldo</span></button>
+      <button type="button" class="ttab ${active === 'kasbon' ? 'act-amber' : ''}" data-goto="22">${IC.receipt}<span>Kasbon</span></button>
+      <button type="button" class="ttab ${active === 'laporan' ? 'act-slate' : ''}" data-goto="24">${IC.chart}<span>Laporan</span></button>
+    </div>
+  `;
+}
+
+function tokoSubTabs(active) {
+  return `
+    <div class="row gap4">
+      <button type="button" class="pill" data-goto="01" style="${active === 'katalog' ? 'background:var(--teal);color:#fff;' : ''}">Katalog</button>
+      <button type="button" class="pill" data-goto="08" style="${active === 'riwayat' ? 'background:var(--teal);color:#fff;' : ''}">Riwayat (4)</button>
+      <button type="button" class="pill" data-goto="09" style="${active === 'produk' ? 'background:var(--teal);color:#fff;' : ''}">Produk</button>
+    </div>
+  `;
+}
+
+function laporanSubTabs(active) {
+  const act = 'background:var(--slate);color:#fff;';
+  return `
+    <div class="row gap4" style="flex-wrap:wrap;">
+      <button type="button" class="pill" data-goto="24" style="${active === 'ringkasan' ? act : ''}">Ringkasan</button>
+      <button type="button" class="pill" data-goto="26" style="${active === 'rekap' ? act : ''}">Rekap</button>
+      <button type="button" class="pill" data-goto="27" style="${active === 'audit' ? act : ''}">Audit</button>
+      <button type="button" class="pill" data-goto="28" style="${active === 'tutupkas' ? act : ''}">Tutup Kas</button>
+      <button type="button" class="pill" data-goto="31" style="${active === 'atur' ? act : ''}">${IC.gear} Atur</button>
+    </div>
+  `;
+}
+
+const state = {
+  cat: 'all',
+  prodView: 'grid'
+};
+
+const SCREENS = [
+  /* ===== GRUP 1: TOKO > KASIR & STRUK (01..08) ===== */
+  {
+    id: '01', cat: 'toko-kasir', badge: 'Induk: Top-Tab Toko > Katalog',
+    title: '01. Katalog Kasir & Keranjang Expand',
+    sub: 'Induk kasir. Klik produk curah (03), Tertahan/Tahan (04), SCAN (02), Bayar (05), atau sub-tab Riwayat (08) & Produk (09).',
+    render() {
+      return `
+        ${topTabs('toko')}
+        <div class="scroll-area">
+          <div class="between">${tokoSubTabs('katalog')}<button type="button" class="btn-act amber" data-goto="04" style="background:var(--amber-soft);">Tertahan (2) &rsaquo;</button></div>
+          <div class="inp row gap6">${IC.search}<span class="muted">Cari produk atau barcode...</span></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+            <div class="card"><div class="between"><span class="muted">Sembako</span><span class="bold teal">x1</span></div><div class="bold" style="margin-top:2px;">Beras 5 kg</div><div class="bold teal num">Rp68.000</div></div>
+            <button type="button" class="card-nav" data-goto="03"><div class="between"><span class="muted">Curah &rsaquo;</span><span class="bold teal">Timbang</span></div><div class="bold" style="margin-top:2px;">Bawang Merah</div><div class="bold teal num">Rp40.000/kg</div></button>
+          </div>
+          <div class="card" style="margin-top:auto;">
+            <div class="between" style="margin-bottom:4px;padding-bottom:4px;border-bottom:1.5px solid var(--slate);">
+              <span class="bold">Keranjang (5 item)</span>
+              <div class="row gap4">
+                <button type="button" class="btn-act amber" data-goto="04" style="padding:2px 6px;font-size:8px;background:var(--amber-soft);">Tahan</button>
+                <span class="danger bold" style="font-size:8.5px;">Kosongkan</span>
+              </div>
+            </div>
+            <div class="between" style="margin-bottom:4px;">
+              <div><div class="semi">Beras 5 kg</div><div class="muted num">1 pcs x Rp68.000</div></div>
+              <div class="row gap4"><span class="step">-</span><span class="bold num">1</span><span class="step plus">+</span></div>
+            </div>
+            <div class="between" style="margin-bottom:4px;">
+              <div><div class="semi">Bawang Merah <span class="teal">(1/4 kg)</span></div><div class="muted num">0.25 kg x Rp40.000</div></div>
+              <div class="row gap4"><span class="step">-</span><span class="bold num">0.25</span><span class="step plus">+</span></div>
+            </div>
+            <div class="between">
+              <div><div class="semi">Kangkung Segar</div><div class="muted num">1 ikat x Rp5.000</div></div>
+              <div class="row gap4"><span class="step">-</span><span class="bold num">1</span><span class="step plus">+</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="thumb-dock">
+          <button type="button" class="btn-solid" data-goto="02" style="background:var(--slate);padding:7px 10px;">${IC.scan}<span>SCAN</span></button>
+          <button type="button" class="btn-solid" data-goto="05" style="flex:1;background:var(--teal);justify-content:space-between;"><span>5 item &#9660;</span><span class="num">Bayar Rp108.000</span></button>
+        </div>
+      `;
+    }
+  },
+  {
+    id: '02', cat: 'toko-kasir', badge: 'Akses: 01 Katalog > Thumb Dock [SCAN]',
+    title: '02. Kamera Barcode Scanner',
+    sub: 'Diakses dari tombol SCAN di Thumb Dock Layar 01. Klik Tutup atau Selesai Scan untuk kembali ke 01.',
+    render() {
+      return `
+        <div style="flex:1;background:#0F172A;color:#FFFFFF;padding:12px;display:flex;flex-direction:column;justify-content:space-between;">
+          <div class="between">
+            <span class="bold" style="font-size:11.5px;">Scan Barcode Produk</span>
+            <button type="button" data-goto="01" style="background:transparent;color:#FFFFFF;border:1.5px solid #94A3B8;padding:3px 9px;border-radius:999px;font-size:9px;font-weight:800;">Tutup</button>
+          </div>
+          <div style="border:2.5px solid #2DD4BF;border-radius:16px;height:185px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(15,118,110,0.16);">
+            <div style="width:82%;height:2px;background:#2DD4BF;box-shadow:0 0 12px #2DD4BF;"></div>
+            <div style="margin-top:12px;background:#0F766E;color:#fff;padding:4px 10px;border-radius:999px;font-size:9px;font-weight:800;border:1.5px solid #fff;">899100210112</div>
+          </div>
+          <div class="card" style="color:var(--ink);box-shadow:3px 3px 0 #2DD4BF;">
+            <div class="between">
+              <div><div class="bold" style="font-size:11px;">Minyak Goreng 1L</div><div class="muted">Masuk keranjang (x1) &middot; Rp18.000</div></div>
+              <span class="bold teal num">Rp86.000</span>
+            </div>
+            <button type="button" class="btn-solid" data-goto="01" style="background:var(--teal);width:100%;margin-top:8px;">Selesai Scan (2 item)</button>
+          </div>
+        </div>
+      `;
+    }
+  },
+  {
+    id: '03', cat: 'toko-kasir', badge: 'Akses: 01 Katalog > Tap Produk Curah',
+    title: '03. Form Barang Curah (Preset + Custom Desimal)',
+    sub: 'Pilih preset timbangan cepat (1/4, 1/2, 1 kg) atau isi berat custom desimal (mis. 0.35 kg). Harga katalog tetap utuh.',
+    render() {
+      return `
+        ${topTabs('toko')}
+        <div class="scroll-area" style="opacity:0.2;"><div class="card"><div class="bold">Katalog</div></div></div>
+        <div class="modal-bg">
+          <div class="sheet-modal">
+            <div class="drag-bar"></div>
+            <div class="between"><span class="bold" style="font-size:11.5px;">Timbangan Barang Curah</span><span class="info-tag teal" style="background:var(--teal-soft);">Katalog</span></div>
+            <div class="card-flat" style="background:var(--teal-soft);">
+              <div class="between"><span class="bold teal">Bawang Merah</span><span class="muted num">Rp40.000/kg</span></div>
+              <div class="muted" style="margin-top:4px;font-size:8px;">Preset Timbangan Cepat</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-top:3px;">
+                <span class="pill" style="background:var(--teal);color:#fff;justify-content:center;">1/4 kg</span>
+                <span class="pill" style="justify-content:center;">1/2 kg</span>
+                <span class="pill" style="justify-content:center;">1 kg</span>
+              </div>
+              <div style="margin-top:6px;padding-top:5px;border-top:1px dashed var(--teal);">
+                <div class="teal bold" style="font-size:8px;margin-bottom:3px;">Atau Isi Berat Custom Desimal (kg)</div>
+                <div class="inp between">
+                  <span class="bold num" style="font-size:11px;">0.35 kg</span>
+                  <span class="bold teal num" style="font-size:11px;">Rp14.000</span>
+                </div>
+              </div>
+              <div class="muted" style="margin-top:4px;font-size:8px;">Harga asli katalog terjaga &middot; Potong stok otomatis sesuai desimal</div>
+            </div>
+            <div class="card-flat">
+              <div class="between"><span class="muted">Terpilih: 1/4 kg (0.25 kg)</span><span class="bold teal num">Rp10.000</span></div>
+            </div>
+            <button type="button" class="btn-solid" data-goto="01" style="background:var(--teal);width:100%;">Tambah ke Keranjang (+Rp10.000)</button>
+          </div>
+        </div>
+      `;
+    }
+  },
+  {
+    id: '04', cat: 'toko-kasir', badge: 'Akses: 01 Katalog > [Tertahan] / [Tahan]',
+    title: '04. Tahan Nota (Hold / Park Cart)',
+    sub: 'Tahan keranjang pelanggan sementara tanpa memotong stok agar bisa melayani pelanggan di belakangnya.',
+    render() {
+      return `
+        ${topTabs('toko')}
+        <div class="scroll-area" style="opacity:0.2;"><div class="card"><div class="bold">Katalog</div></div></div>
+        <div class="modal-bg">
+          <div class="sheet-modal">
+            <div class="drag-bar"></div>
+            <div class="between"><span class="bold" style="font-size:11.5px;">Daftar Nota Tertahan (2)</span><span class="info-tag amber" style="background:var(--amber-soft);">Belum Potong Stok</span></div>
+            <div class="card-flat" style="background:var(--teal-soft);">
+              <div class="between"><span class="bold">Ibu Baju Biru</span><span class="bold teal num">Rp42.000</span></div>
+              <div class="muted" style="margin-top:2px;">3 item &middot; 09:22 &middot; Beras 2kg, Kangkung x2</div>
+              <div class="row gap6" style="margin-top:6px;">
+                <button type="button" class="pill" data-goto="01" style="background:var(--teal);color:#fff;flex:1;justify-content:center;">Lanjutkan ke Kasir</button>
+                <span class="pill danger" style="background:var(--danger-soft);">Hapus</span>
+              </div>
+            </div>
+            <div class="card-flat">
+              <div class="between"><span class="bold">Pak RT (Bumbu)</span><span class="bold teal num">Rp25.000</span></div>
+              <div class="muted" style="margin-top:2px;">2 item &middot; 09:24 &middot; Bawang 1/4 kg, Minyak 1L</div>
+              <div class="row gap6" style="margin-top:6px;">
+                <button type="button" class="pill teal" data-goto="01" style="flex:1;justify-content:center;">Lanjutkan ke Kasir</button>
+                <span class="pill danger" style="background:var(--danger-soft);">Hapus</span>
+              </div>
+            </div>
+            <button type="button" class="btn-solid" data-goto="01" style="background:var(--slate);width:100%;">Tutup Daftar Tertahan</button>
+          </div>
+        </div>
+      `;
+    }
+  },
+  {
+    id: '05', cat: 'toko-kasir', badge: 'Akses: 01 Katalog > Thumb Dock [Bayar]',
+    title: '05. Modal Checkout & Diskon',
+    sub: 'Diskon tawar-menawar langsung terlihat, metode Tunai/Transfer/Kasbon, tombol lanjut ke Pratinjau Struk 06.',
+    render() {
+      return `
+        ${topTabs('toko')}
+        <div class="scroll-area" style="opacity:0.2;"><div class="card"><div class="bold">Katalog</div></div></div>
+        <div class="modal-bg">
+          <div class="sheet-modal">
+            <div class="drag-bar"></div>
+            <div class="between"><span class="bold" style="font-size:11.5px;">Checkout Penjualan</span><span class="muted">Kasir: Syifa &middot; HP 1</span></div>
+            <div class="card-flat" style="background:var(--canvas);">
+              <div class="between"><span class="muted">Subtotal (5 item)</span><span class="semi num">Rp108.000</span></div>
+              <div class="between" style="margin-top:3px;"><span class="bold">Total Bayar</span><span class="bold teal num" style="font-size:13px;">Rp105.000</span></div>
+            </div>
+            <div>
+              <div class="semi" style="font-size:8.5px;margin-bottom:2px;">Diskon / Tawar-menawar (Rp)</div>
+              <div class="inp between"><span class="bold num">Rp3.000</span><span class="muted">Potongan langsung</span></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;">
+              <div class="pill" style="background:var(--teal);color:#fff;justify-content:center;">Tunai</div>
+              <div class="pill" style="justify-content:center;">Transfer</div>
+              <div class="pill" style="justify-content:center;">Kasbon</div>
+            </div>
+            <div>
+              <div class="semi" style="font-size:8.5px;margin-bottom:2px;">Uang Diterima</div>
+              <div class="inp between"><span class="bold num" style="font-size:11.5px;">Rp150.000</span><span class="teal bold num">Kembali Rp45.000</span></div>
+              <div class="row gap4" style="margin-top:4px;"><span class="pill">Uang Pas</span><span class="pill">Rp110rb</span><span class="pill" style="background:var(--teal-soft);color:var(--teal);">Rp150rb</span></div>
+            </div>
+            <button type="button" class="btn-solid" data-goto="06" style="background:var(--teal);width:100%;">Bayar &amp; Pratinjau Struk 58mm</button>
+          </div>
+        </div>
+      `;
+    }
+  },
+  {
+    id: '06', cat: 'toko-kasir', badge: 'Akses: 05 Checkout > [Bayar] / 08 Riwayat',
+    title: '06. Pratinjau Cetak Struk 58mm',
+    sub: 'Muncul otomatis pasca Checkout. Bisa langsung Cetak 58mm, klik Kirim WA (07), atau Selesai ke Katalog (01).',
+    render() {
+      return `
+        ${topTabs('toko')}
+        <div class="scroll-area" style="opacity:0.2;"><div class="card"><div class="bold">Katalog</div></div></div>
+        <div class="modal-bg">
+          <div class="sheet-modal">
+            <div class="drag-bar"></div>
+            <div class="between">
+              <span class="bold teal" style="font-size:11.5px;">Penjualan Tersimpan!</span>
+              <span class="info-tag teal" style="background:var(--teal-soft);">${IC.printer} RPP02N Siap</span>
+            </div>
+            <div class="receipt-paper">
+              <div style="text-align:center;font-weight:800;">TOKO SYIFA</div>
+              <div style="text-align:center;">Nota #SYF001 &middot; Syifa (HP 1)</div>
+              <div style="border-top:1px dashed #0F172A;margin:4px 0;"></div>
+              <div class="between"><span>Beras 5 kg x1</span><span>68.000</span></div>
+              <div class="between"><span>Minyak 1L x1</span><span>18.000</span></div>
+              <div class="between"><span>Indomie x2</span><span>7.000</span></div>
+              <div class="between"><span>Kangkung x1 ikat</span><span>5.000</span></div>
+              <div class="between"><span>Bawang Merah 1/4 kg</span><span>10.000</span></div>
+              <div style="border-top:1px dashed #0F172A;margin:4px 0;"></div>
+              <div class="between"><span>Diskon</span><span>-3.000</span></div>
+              <div class="between bold"><span>TOTAL</span><span>Rp105.000</span></div>
+              <div class="between"><span>Tunai / Kembali</span><span>150rb / 45rb</span></div>
+            </div>
+            <div class="row gap4">
+              <button type="button" class="btn-solid" data-goto="01" style="flex:1;background:var(--teal);font-size:8.8px;padding:7px 6px;">${IC.printer} Cetak 58mm</button>
+              <button type="button" class="btn-act teal" data-goto="07" style="background:var(--teal-soft);padding:7px 8px;">${IC.wa} Kirim WA</button>
+              <button type="button" class="btn-solid" data-goto="01" style="background:var(--slate);padding:7px 9px;font-size:8.8px;">Selesai</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+  },
+  {
+    id: '07', cat: 'toko-kasir', badge: 'Akses: 06 Struk / 08 Riwayat > [Kirim WA]',
+    title: '07. Struk Digital WhatsApp (E-Receipt)',
+    sub: 'Kirim ringkasan nota rapi ke WhatsApp pelanggan langsung dari Pratinjau Struk (06) atau Riwayat (08).',
+    render() {
+      return `
+        ${topTabs('toko')}
+        <div class="scroll-area" style="opacity:0.2;"><div class="card"><div class="bold">Struk 58mm</div></div></div>
+        <div class="modal-bg">
+          <div class="sheet-modal">
+            <div class="drag-bar"></div>
+            <div class="between"><button type="button" class="back-nav" data-goto="06">&lsaquo; ${IC.wa} Struk Digital WA</button><span class="info-tag">Nota #SYF001</span></div>
+            <div class="inp between"><span class="muted">No. WhatsApp</span><span class="bold num">0812-3456-7890</span></div>
+            <div class="card-flat" style="background:var(--teal-soft);font-family:monospace;font-size:8.5px;line-height:1.45;">
+              <div class="bold">*TOKO SYIFA - NOTA #SYF001*</div>
+              <div>Kasir: Syifa (HP 1) &middot; 09:16</div>
+              <div>- Beras 5 kg x1: Rp68.000</div>
+              <div>- Minyak 1L x1: Rp18.000</div>
+              <div>- Indomie x2: Rp7.000</div>
+              <div>- Kangkung x1: Rp5.000</div>
+              <div>- Bawang Merah 1/4 kg: Rp10.000</div>
+              <div>Diskon: -Rp3.000</div>
+              <div class="bold">TOTAL: Rp105.000 (LUNAS)</div>
+            </div>
+            <button type="button" class="btn-solid" data-goto="01" style="background:var(--teal);width:100%;">${IC.wa} Buka WhatsApp &amp; Kirim</button>
+          </div>
+        </div>
+      `;
+    }
+  },
+  {
+    id: '08', cat: 'toko-kasir', badge: 'Induk Sub-Tab: 01 Toko > [Riwayat]',
+    title: '08. Toko > Riwayat Transaksi + Filter',
+    sub: 'Akses dari sub-tab Riwayat. Bisa Cetak Ulang (06), Kirim WA (07), atau Batalkan (PIN Owner 32).',
+    render() {
+      return `
+        ${topTabs('toko')}
+        <div class="scroll-area">
+          ${tokoSubTabs('riwayat')}
+          <div class="card" style="display:flex;flex-direction:column;gap:5px;">
+            <div class="inp row gap6">${IC.search}<span class="muted">Cari barang, pelanggan, nota...</span></div>
+            <div class="row gap4" style="flex-wrap:wrap;">
+              <span class="pill" style="background:var(--teal);color:#fff;">Hari Ini</span>
+              <span class="pill">7 Hari</span>
+              <span class="pill">Sembako</span>
+              <span class="pill">Sayur</span>
+            </div>
+            <div class="row gap4" style="flex-wrap:wrap;">
+              <span class="pill" style="background:var(--teal);color:#fff;">Semua Status</span>
+              <span class="pill">Tunai</span>
+              <span class="pill">Transfer</span>
+              <span class="pill">Kasbon</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="between">
+              <span class="bold">Nota #SYF001 &middot; TUNAI</span>
+              <span class="info-tag teal" style="background:var(--teal-soft);">Syifa &middot; HP 1</span>
+            </div>
+            <div class="muted" style="margin-top:3px;">Beras 5kg, Minyak 1L, Indomie x2, Kangkung x1, Bawang 1/4 kg</div>
+            <div class="between" style="margin-top:4px;">
+              <span class="muted">09:16 &middot; Diskon Rp3.000</span>
+              <span class="bold teal num" style="font-size:11.5px;">Rp105.000</span>
+            </div>
+            <div class="row gap4" style="margin-top:6px;">
+              <button type="button" class="btn-act" data-goto="06" style="flex:1;">${IC.printer} Cetak</button>
+              <button type="button" class="btn-act teal" data-goto="07" style="flex:1;background:var(--teal-soft);">${IC.wa} WA</button>
+              <button type="button" class="btn-act danger" data-goto="32" style="background:var(--danger-soft);">Batalkan</button>
+            </div>
+          </div>
+        </div>
+        <div class="thumb-dock">
+          <button type="button" class="btn-solid" data-goto="01" style="flex:1;background:var(--teal);">Kembali ke Katalog Kasir</button>
+        </div>
+      `;
+    }
+  },
+
+  /* ===== GRUP 2: TOKO > PRODUK, STOK & BASI (09..18, URUT PER INDUK) ===== */
+  {
+    id: '09', cat: 'toko-produk', badge: 'Induk Sub-Tab: Top-Tab Toko > [Produk]',
+    title: '09. Toko > Produk (Induk Inventaris)',
+    sub: 'Induk semua fitur produk: klik Kartu Produk (10), Stok Opname (17), Daftar Belanja (18), Catat Basi (16), atau + Tambah Produk (15).',
+    render() {
+      const items = [
+        { n: 'Beras 5 kg', p: 'Rp68.000', s: '12 pcs', tag: 'Terlaris', bg: 'var(--teal-soft)', fg: 'var(--teal)' },
+        { n: 'Kangkung', p: 'Rp5.000/ikat', s: '15 ikat', tag: 'Exp +2h', bg: 'var(--amber-soft)', fg: 'var(--amber)' },
+        { n: 'Bawang Merah', p: 'Rp40.000/kg', s: '4.5 kg', tag: 'Exp +5h', bg: 'var(--amber-soft)', fg: 'var(--amber)' },
+        { n: 'Minyak 1L', p: 'Rp18.000', s: '24 L', tag: 'Stok +18L', bg: 'var(--sky-soft)', fg: 'var(--sky)' }
+      ];
+      const body = state.prodView === 'grid'
+        ? `<div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+            ${items.map(i => `
+              <button type="button" class="card-nav" data-goto="10">
+                <span class="info-tag" style="background:${i.bg};color:${i.fg};font-size:7.5px;">${i.tag}</span>
+                <div class="bold" style="margin-top:3px;">${i.n}</div>
+                <div class="bold teal num">${i.p}</div>
+                <div class="muted">Stok ${i.s} &middot; Detail &rsaquo;</div>
+              </button>
+            `).join('')}
+          </div>`
+        : `<div style="display:flex;flex-direction:column;gap:5px;">
+            ${items.map(i => `
+              <button type="button" class="card-nav between" data-goto="10">
+                <div><div class="bold">${i.n} <span style="font-size:8px;color:${i.fg};">(${i.tag})</span></div><div class="muted">Stok ${i.s} &middot; Ketuk Detail &rsaquo;</div></div>
+                <div class="bold teal num">${i.p}</div>
+              </button>
+            `).join('')}
+          </div>`;
+      return `
+        ${topTabs('toko')}
+        <div class="scroll-area">
+          <div class="between">
+            ${tokoSubTabs('produk')}
+            <div class="row gap4">
+              <button class="mini-toggle ${state.prodView === 'grid' ? 'act' : ''}" data-pv="grid" type="button">${IC.grid}</button>
+              <button class="mini-toggle ${state.prodView === 'list' ? 'act' : ''}" data-pv="list" type="button">${IC.list}</button>
+            </div>
+          </div>
+          <div class="row gap6">
+            <button type="button" class="btn-act sky" data-goto="17" style="flex:1;background:var(--sky-soft);">Stok Opname &rsaquo;</button>
+            <button type="button" class="btn-act amber" data-goto="18" style="flex:1;background:var(--amber-soft);">Daftar Belanja (3) &rsaquo;</button>
+          </div>
+          <div class="row gap4" style="flex-wrap:wrap;">
+            <span class="pill" style="background:var(--teal);color:#fff;">Semua (24)</span>
+            <span class="pill">Sembako</span>
+            <span class="pill">Sayur</span>
+            <span class="pill amber" style="background:var(--amber-soft);">Hampir Basi (2)</span>
+          </div>
+          ${body}
+        </div>
+        <div class="thumb-dock">
+          <button type="button" class="btn-solid" data-goto="16" style="background:var(--danger);padding:7px 9px;">${IC.trash} Catat Basi</button>
+          <button type="button" class="btn-solid" data-goto="15" style="flex:1;background:var(--teal);">+ Tambah Produk Baru</button>
+        </div>
+      `;
+    }
+  },
+  {
+    id: '10', cat: 'toko-produk', badge: 'Akses: 09 Produk > Tap Kartu Produk',
+    title: '10. Detail Produk & Transaksi Terkait',
+    sub: 'Info read-only (Margin & Curah) dibedakan dari tombol aksi: Riwayat Harga (11), Cetak Label (12), Tambah Stok (13), Basi (16).',
+    render() {
+      return `
+        ${topTabs('toko')}
+        <div class="scroll-area">
+          <div class="between">
+            <button type="button" class="back-nav" data-goto="09">&lsaquo; Detail: Bawang Merah</button>
+            <span class="info-tag amber" style="background:var(--amber-soft);">Exp +5 hari</span>
+          </div>
+          <div class="card">
+            <div class="between">
+              <div><div class="muted">Harga Jual / Modal</div><div class="bold teal num" style="font-size:11.5px;">Rp40.000 <span class="muted">/ Rp32.000/kg</span></div></div>
+              <div style="text-align:right;"><div class="muted">Stok Aktif</div><div class="bold num" style="font-size:12px;">4.5 kg</div></div>
+            </div>
+            <div class="row gap4" style="margin-top:6px;">
+              <span class="info-tag teal" style="background:var(--teal-soft);">Margin +25%</span>
+              <span class="info-tag">Curah: Preset + Desimal</span>
+            </div>
+            <div class="row gap6" style="margin-top:7px;">
+              <button type="button" class="btn-act sky" data-goto="11" style="flex:1;background:var(--sky-soft);">Riwayat Harga &rsaquo;</button>
+              <button type="button" class="btn-act" data-goto="12" style="flex:1;">${IC.printer} Cetak Label 58mm</button>
+            </div>
+          </div>
+          <div class="card" style="flex:1;display:flex;flex-direction:column;gap:5px;">
+            <div class="between"><span class="bold">Transaksi Terkait Produk Ini (3)</span><span class="muted">Semua jenis</span></div>
+            <div class="between" style="padding:4px 0;border-bottom:1px solid var(--line);">
+              <div><div class="semi">Jual #SYF001 (0.25 kg)</div><div class="muted">09:16 &middot; Syifa (HP 1)</div></div>
+              <div style="text-align:right;"><div class="bold teal num">-0.25 kg</div><div class="muted num">Rp10.000</div></div>
+            </div>
+            <div class="between" style="padding:4px 0;border-bottom:1px solid var(--line);">
+              <div><div class="semi danger">Buang Basi (Layu)</div><div class="muted">08:40 &middot; Syifa (HP 1)</div></div>
+              <div style="text-align:right;"><div class="bold danger num">-0.50 kg</div><div class="danger muted num">Rugi Rp16.000</div></div>
+            </div>
+            <div class="between" style="padding:4px 0;">
+              <div><div class="semi sky">Restok Batch #B12</div><div class="muted">Kemarin &middot; Kasir 2 (HP 2)</div></div>
+              <div style="text-align:right;"><div class="bold sky num">+5.0 kg</div><div class="muted num">Exp 01 Jan</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="thumb-dock">
+          <button type="button" class="btn-solid" data-goto="16" style="background:var(--danger);padding:7px 10px;">${IC.trash} Basi</button>
+          <button type="button" class="btn-solid" data-goto="13" style="flex:1;background:var(--teal);">+ Tambah Stok</button>
+        </div>
+      `;
+    }
+  },
+  {
+    id: '11', cat: 'toko-produk', badge: 'Akses: 10 Detail Produk > [Riwayat Harga] / 27 Audit',
+    title: '11. Riwayat Perubahan Harga Produk',
+    sub: 'Anak langsung dari Detail Produk (10) & Log Audit (27). Pantau kronologi kenaikan/penurunan harga modal & jual.',
+    render() {
+      return `
+        ${topTabs('toko')}
+        <div class="scroll-area">
+          <div class="between"><button type="button" class="back-nav" data-goto="10">&lsaquo; Riwayat Perubahan Harga</button><span class="info-tag sky" style="background:var(--sky-soft);">Semua</span></div>
+          <div class="inp row gap6">${IC.search}<span class="muted">Cari produk yang berubah harga...</span></div>
+          <div class="card">
+            <div class="between"><span class="bold">Bawang Merah (kg)</span><span class="info-tag amber" style="background:var(--amber-soft);">+Rp2.000</span></div>
+            <div class="between" style="margin-top:4px;">
+              <span class="muted">Jual: Rp38.000 &rarr; <strong class="teal">Rp40.000</strong></span>
+              <span class="muted">Modal: Rp32.000</span>
+            </div>
+            <div class="muted" style="margin-top:3px;">27 Des 09:42 &middot; Syifa (HP 1) &middot; Harga pasar naik</div>
+          </div>
+          <div class="card">
+            <div class="between"><span class="bold">Minyak Goreng 1L</span><span class="info-tag amber" style="background:var(--amber-soft);">+Rp1.000</span></div>
+            <div class="between" style="margin-top:4px;">
+              <span class="muted">Jual: Rp17.000 &rarr; <strong class="teal">Rp18.000</strong></span>
+              <span class="muted">Modal: Rp15.800</span>
+            </div>
+            <div class="muted" style="margin-top:3px;">25 Des 14:10 &middot; Syifa (HP 1) &middot; Batch supplier baru</div>
+          </div>
+          <div class="card">
+            <div class="between"><span class="bold">Kangkung (ikat)</span><span class="info-tag teal" style="background:var(--teal-soft);">-Rp500</span></div>
+            <div class="between" style="margin-top:4px;">
+              <span class="muted">Jual: Rp5.500 &rarr; <strong class="teal">Rp5.000</strong></span>
+              <span class="muted">Modal: Rp3.000</span>
+            </div>
+            <div class="muted" style="margin-top:3px;">24 Des 07:30 &middot; Kasir 2 (HP 2) &middot; Stok melimpah</div>
+          </div>
+        </div>
+        <div class="thumb-dock">
+          <button type="button" class="btn-solid" data-goto="10" style="flex:1;background:var(--sky);">Kembali ke Detail Produk</button>
+        </div>
+      `;
+    }
+  },
+  {
+    id: '12', cat: 'toko-produk', badge: 'Akses: 10 Detail Produk > [Cetak Label 58mm]',
+    title: '12. Cetak Label Harga & Barcode Internal 58mm',
+    sub: 'Anak langsung dari Detail Produk (10). Cetak label harga rak & barcode internal (Code-128) ke printer 58mm.',
+    render() {
+      return `
+        ${topTabs('toko')}
+        <div class="scroll-area" style="opacity:0.2;"><div class="card"><div class="bold">Detail Produk</div></div></div>
+        <div class="modal-bg">
+          <div class="sheet-modal">
+            <div class="drag-bar"></div>
+            <div class="between"><button type="button" class="back-nav" data-goto="10">&lsaquo; ${IC.printer} Cetak Label 58mm</button><span class="info-tag teal" style="background:var(--teal-soft);">RPP02N Siap</span></div>
+            <div class="row gap6">
+              <span class="pill" style="background:var(--teal);color:#fff;flex:1;justify-content:center;">Harga + Barcode</span>
+              <span class="pill" style="flex:1;justify-content:center;">Harga Rak Saja</span>
+            </div>
+            <div class="card-flat" style="border-style:dashed;text-align:center;background:#fff;">
+              <div class="bold" style="font-size:11px;">KANGKUNG SEGAR</div>
+              <div class="bold teal num" style="font-size:15px;">Rp5.000 / ikat</div>
+              <div style="margin:5px auto;height:24px;width:78%;background:repeating-linear-gradient(90deg,#0F172A 0 2px,#fff 2px 4px,#0F172A 4px 7px,#fff 7px 9px);"></div>
+              <div class="muted num" style="font-size:8px;">2001045000018 &middot; TOKO SYIFA</div>
+            </div>
+            <div class="inp between"><span class="muted">Jumlah Salinan</span><span class="bold num">5 Lembar</span></div>
+            <button type="button" class="btn-solid" data-goto="10" style="background:var(--teal);width:100%;">${IC.printer} Cetak 5 Label (58mm)</button>
+          </div>
+        </div>
+      `;
+    }
+  },
+  {
+    id: '13', cat: 'toko-produk', badge: 'Akses: 10 Detail Produk > [+ Tambah Stok]',
+    title: '13. Form Tambah Stok / Belanja Stok',
+    sub: 'Input stok eceran atau ketuk tombol [Satuan Beli (Dus/Karung) ›] di dalam form ini untuk pindah ke mode Multi-Satuan (14).',
+    render() {
+      return `
+        ${topTabs('toko')}
+        <div class="scroll-area" style="opacity:0.2;"><div class="card"><div class="bold">Detail Produk</div></div></div>
+        <div class="modal-bg">
+          <div class="sheet-modal">
+            <div class="drag-bar"></div>
+            <div class="between"><button type="button" class="back-nav" data-goto="10">&lsaquo; + Tambah Stok Masuk</button><span class="muted">Syifa &middot; HP 1</span></div>
+            <div class="inp between">
+              <div><div class="muted" style="font-size:7.5px;">Produk Dipilih</div><div class="bold">Minyak Goreng 1L (Stok: 6 L)</div></div>
+              <span>${IC.chev}</span>
+            </div>
+            <div class="row gap6">
+              <span class="pill" style="background:var(--teal);color:#fff;flex:1;justify-content:center;">Satuan Eceran (L)</span>
+              <button type="button" class="btn-act sky" data-goto="14" style="flex:1;background:var(--sky-soft);">Satuan Beli (Dus) &rsaquo;</button>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+              <div class="inp"><div class="muted" style="font-size:7.5px;">Qty Masuk</div><div class="bold teal num">+18 Liter</div></div>
+              <div class="inp"><div class="muted" style="font-size:7.5px;">Harga Modal / L</div><div class="bold num">Rp15.800</div></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+              <div class="inp"><div class="muted" style="font-size:7.5px;">Kedaluwarsa</div><div class="bold num">30 Jun 2027</div></div>
+              <div class="inp"><div class="muted" style="font-size:7.5px;">Supplier</div><div class="bold">Agen Jaya</div></div>
+            </div>
+            <div class="card-flat" style="background:var(--sky-soft);">
+              <div class="between"><span class="sky bold" style="font-size:8.5px;">Total Belanja Stok</span><span class="bold sky num">Rp284.400</span></div>
+              <div class="row gap4" style="margin-top:4px;">
+                <span class="pill" style="background:var(--sky);color:#fff;">Dana Pribadi (Default)</span>
+                <span class="pill">Potong Kas Laci</span>
+              </div>
+            </div>
+            <button type="button" class="btn-solid" data-goto="10" style="background:var(--teal);width:100%;">Simpan Stok Masuk (+18 L &rarr; 24 L)</button>
+          </div>
+        </div>
+      `;
+    }
+  },
+  {
+    id: '14', cat: 'toko-produk', badge: 'Akses: 13 Tambah Stok > [Satuan Beli (Dus)]',
+    title: '14. Multi-Satuan Belanja Stok (Dus &rarr; Eceran)',
+    sub: 'Anak langsung dari Form Tambah Stok (13). Input belanja dalam dus/karung otomatis mengonversi stok & modal eceran.',
+    render() {
+      return `
+        ${topTabs('toko')}
+        <div class="scroll-area" style="opacity:0.2;"><div class="card"><div class="bold">Detail Produk</div></div></div>
+        <div class="modal-bg">
+          <div class="sheet-modal">
+            <div class="drag-bar"></div>
+            <div class="between"><button type="button" class="back-nav" data-goto="13">&lsaquo; + Belanja Multi-Satuan</button><span class="muted">Syifa &middot; HP 1</span></div>
+            <div class="inp between"><span class="bold">Indomie Goreng</span><span class="muted">1 dus = 40 pcs</span></div>
+            <div class="row gap6">
+              <button type="button" class="pill" data-goto="13" style="flex:1;justify-content:center;">Satuan Eceran (pcs)</button>
+              <span class="pill" style="background:var(--teal);color:#fff;flex:1;justify-content:center;">Satuan Beli (Dus)</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+              <div class="inp"><div class="muted" style="font-size:7.5px;">Qty Beli</div><div class="bold teal num">2 Dus</div></div>
+              <div class="inp"><div class="muted" style="font-size:7.5px;">Total Harga Beli</div><div class="bold num">Rp232.000</div></div>
+            </div>
+            <div class="card-flat" style="background:var(--sky-soft);">
+              <div class="between"><span class="bold sky">Konversi Otomatis</span><span class="bold sky num">+80 pcs</span></div>
+              <div class="muted" style="margin-top:2px;">Harga modal baru: <strong>Rp2.900 / pcs</strong> &middot; Dana Pribadi (Default)</div>
+            </div>
+            <button type="button" class="btn-solid" data-goto="10" style="background:var(--teal);width:100%;">Simpan Belanja Stok (+80 pcs)</button>
+          </div>
+        </div>
+      `;
+    }
+  },
+  {
+    id: '15', cat: 'toko-produk', badge: 'Akses: 09 Produk > [+ Tambah Produk Baru]',
+    title: '15. Form Tambah / Edit Produk',
+    sub: 'Input produk baru, stok awal & kedaluwarsa, serta opsi barang curah (preset + custom desimal).',
+    render() {
+      return `
+        ${topTabs('toko')}
+        <div class="scroll-area">
+          <button type="button" class="back-nav" data-goto="09">&lsaquo; Tambah / Edit Produk</button>
+          <div class="card" style="display:flex;flex-direction:column;gap:5px;">
+            <div class="inp"><div class="muted" style="font-size:7.5px;">Nama Produk</div><div class="bold">Kangkung Segar</div></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+              <div class="inp"><div class="muted" style="font-size:7.5px;">Harga Modal</div><div class="bold num">Rp3.000</div></div>
+              <div class="inp"><div class="muted" style="font-size:7.5px;">Harga Jual</div><div class="bold teal num">Rp5.000</div></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+              <div class="inp"><div class="muted" style="font-size:7.5px;">Kategori</div><div class="bold">Sayuran &amp; Ikan</div></div>
+              <div class="inp"><div class="muted" style="font-size:7.5px;">Satuan</div><div class="bold">ikat / kg</div></div>
+            </div>
+            <div class="card-flat between" style="background:var(--teal-soft);">
+              <span class="bold teal" style="font-size:9px;">Produk Segar &middot; Masa Simpan 2 Hari</span>
+              <span class="info-tag teal" style="background:#fff;">Aktif</span>
+            </div>
+          </div>
+          <div class="card" style="background:var(--sky-soft);">
+            <div class="between"><span class="bold sky">Stok Awal &amp; Kedaluwarsa</span><span class="info-tag sky" style="background:#fff;">+15 ikat</span></div>
+            <div class="inp between" style="margin-top:5px;"><span class="muted">Tanggal Kedaluwarsa</span><span class="bold num">29 Des 2026</span></div>
+          </div>
+        </div>
+        <div class="thumb-dock">
+          <button type="button" class="btn-solid" data-goto="09" style="flex:1;background:var(--teal);">Simpan Produk &amp; Stok Awal</button>
+        </div>
+      `;
+    }
+  },
+  {
+    id: '16', cat: 'toko-produk', badge: 'Akses: 09 Produk / 10 Detail > [Catat Basi]',
+    title: '16. Form Catat Produk Basi / Dibuang',
+    sub: 'Kurangi stok basi/rusak dan catat otomatis kerugian modal (Rp) ke Laporan Kerugian.',
+    render() {
+      return `
+        ${topTabs('toko')}
+        <div class="scroll-area" style="opacity:0.2;"><div class="card"><div class="bold">Produk</div></div></div>
+        <div class="modal-bg">
+          <div class="sheet-modal">
+            <div class="drag-bar"></div>
+            <div class="between"><button type="button" class="back-nav danger" data-goto="09">&lsaquo; ${IC.trash} Catat Produk Basi</button><span class="muted">Syifa &middot; HP 1</span></div>
+            <div class="inp between">
+              <div><div class="muted" style="font-size:7.5px;">Pilih Produk &amp; Batch</div><div class="bold">Bawang Merah (Batch #B12)</div></div>
+              <span>${IC.chev}</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+              <div class="inp"><div class="muted" style="font-size:7.5px;">Qty Dibuang</div><div class="bold danger num">0.5 kg</div></div>
+              <div class="inp"><div class="muted" style="font-size:7.5px;">Modal / kg</div><div class="bold num">Rp32.000</div></div>
+            </div>
+            <div>
+              <div class="semi" style="font-size:8.5px;margin-bottom:3px;">Alasan Pembuangan</div>
+              <div class="row gap4" style="flex-wrap:wrap;">
+                <span class="pill" style="background:var(--danger);color:#fff;">Basi / Busuk</span>
+                <span class="pill">Layu</span>
+                <span class="pill">Rusak Kemasan</span>
+                <span class="pill">Kedaluwarsa</span>
+              </div>
+            </div>
+            <div class="card-flat between" style="background:var(--danger-soft);">
+              <div><div class="danger bold">Total Kerugian Modal</div><div class="muted">Otomatis masuk Laporan Rugi Basi</div></div>
+              <div class="bold danger num" style="font-size:13px;">-Rp16.000</div>
+            </div>
+            <button type="button" class="btn-solid" data-goto="09" style="background:var(--danger);width:100%;">Simpan &amp; Potong Stok</button>
+          </div>
+        </div>
+      `;
+    }
+  },
+  {
+    id: '17', cat: 'toko-produk', badge: 'Akses: 09 Produk > [Stok Opname]',
+    title: '17. Stok Opname Cepat (Cycle Count)',
+    sub: 'Diakses dari tombol [Stok Opname ›] di Layar 09 Produk. Selisih fisik otomatis tercatat ke Log Audit (27).',
+    render() {
+      return `
+        ${topTabs('toko')}
+        <div class="scroll-area">
+          <div class="between"><button type="button" class="back-nav" data-goto="09">&lsaquo; Stok Opname Cepat</button><button type="button" class="btn-act" data-goto="27">Log Audit &rsaquo;</button></div>
+          <div class="row gap4">
+            <span class="pill" style="background:var(--teal);color:#fff;">Sayuran</span>
+            <span class="pill">Sembako</span>
+            <span class="pill">Semua</span>
+          </div>
+          <div class="card">
+            <div class="between"><span class="bold">Bawang Merah</span><span class="info-tag danger" style="background:var(--danger-soft);">-0.3 kg</span></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;">
+              <div class="inp"><div class="muted" style="font-size:7.5px;">Stok Sistem</div><div class="bold num">4.5 kg</div></div>
+              <div class="inp"><div class="muted" style="font-size:7.5px;">Stok Fisik</div><div class="bold danger num">4.2 kg</div></div>
+            </div>
+            <div class="danger" style="font-size:8.5px;margin-top:4px;">Selisih modal: -Rp9.600 (susut timbangan)</div>
+          </div>
+          <div class="card">
+            <div class="between"><span class="bold">Kangkung Segar</span><span class="info-tag teal" style="background:var(--teal-soft);">Cocok (0)</span></div>
+            <div class="muted" style="margin-top:4px;">Sistem: 14 ikat &middot; Fisik: 14 ikat</div>
+          </div>
+        </div>
+        <div class="thumb-dock"><button type="button" class="btn-solid" data-goto="27" style="flex:1;background:var(--teal);">Simpan Opname ke Log Audit</button></div>
+      `;
+    }
+  },
+  {
+    id: '18', cat: 'toko-produk', badge: 'Akses: 09 Produk > [Daftar Belanja (3)]',
+    title: '18. Daftar Belanja Stok Otomatis + WA',
+    sub: 'Diakses dari tombol [Daftar Belanja (3) ›] di Layar 09 Produk. Gabungan stok menipis & Top 5 Paling Laku, siap kirim ke WA.',
+    render() {
+      return `
+        ${topTabs('toko')}
+        <div class="scroll-area">
+          <div class="between"><button type="button" class="back-nav" data-goto="09">&lsaquo; Daftar Belanja Stok</button><span class="info-tag amber" style="background:var(--amber-soft);">3 item</span></div>
+          <div class="card-flat" style="background:var(--sky-soft);">
+            <div class="between"><span class="bold sky">Estimasi Dana Belanja</span><span class="bold sky num">Rp1.120.000</span></div>
+            <div class="muted" style="margin-top:2px;">Berdasarkan harga modal terakhir</div>
+          </div>
+          <div class="card">
+            <div class="between"><span class="bold">&#9745; Beras 5 kg (Top 1)</span><span class="bold num">10 sak</span></div>
+            <div class="muted">Sisa 4 sak &middot; Est. Rp610.000</div>
+          </div>
+          <div class="card">
+            <div class="between"><span class="bold">&#9744; Minyak Goreng 1L</span><span class="bold num">2 dus (24L)</span></div>
+            <div class="muted">Menipis &middot; Est. Rp379.200</div>
+          </div>
+          <div class="card">
+            <div class="between"><span class="bold">&#9744; Telur Ayam (kg)</span><span class="bold num">5 kg</span></div>
+            <div class="muted">Sisa 1.5 kg &middot; Est. Rp130.800</div>
+          </div>
+        </div>
+        <div class="thumb-dock"><button type="button" class="btn-solid" data-goto="09" style="flex:1;background:var(--teal);">${IC.wa} Kirim Daftar ke WhatsApp</button></div>
+      `;
+    }
+  },
+
+  /* ===== GRUP 3: JASA SALDO (19..21) ===== */
+  {
+    id: '19', cat: 'jasa', badge: 'Induk: Top-Tab Saldo',
+    title: '19. Jasa Saldo (Dropdown + Filter)',
+    sub: 'Induk Jasa Saldo. Klik tombol Kelola (20) untuk atur rekening atau Transfer › (21) untuk pindah modal antar-sumber.',
+    render() {
+      return `
+        ${topTabs('jasa')}
+        <div class="scroll-area">
+          <div class="between">
+            <div class="row gap4"><span class="pill" style="background:var(--sky);color:#fff;">Top-Up</span><span class="pill">Tarik Tunai</span></div>
+            <div class="row gap4">
+              <button type="button" class="btn-act sky" data-goto="20" style="background:var(--sky-soft);padding:3px 6px;">Kelola</button>
+              <button type="button" class="btn-act" data-goto="21" style="padding:3px 6px;">Transfer &rsaquo;</button>
+            </div>
+          </div>
+          <div class="inp between" style="border-color:var(--sky);">
+            <div><div class="muted" style="font-size:8px;">Pilih Sumber Saldo</div><div class="bold sky num">DANA &middot; Rp1.500.000</div></div>
+            <span class="sky">${IC.chev}</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:6px;">
+            <div class="inp"><div class="muted" style="font-size:8px;">Nominal Pokok</div><div class="bold num">Rp50.000</div></div>
+            <div class="inp"><div class="muted" style="font-size:8px;">Admin / Laba</div><div class="bold sky num">Rp2.000</div></div>
+          </div>
+          <div class="card" style="background:var(--sky-soft);">
+            <div class="between"><span class="muted">Kas Tunai</span><span class="bold teal num">+Rp52.000</span></div>
+            <div class="between"><span class="muted">Saldo DANA</span><span class="bold danger num">-Rp50.000</span></div>
+          </div>
+          <div class="card" style="margin-top:auto;">
+            <div class="between" style="margin-bottom:4px;"><span class="bold">Riwayat Jasa Hari Ini (2)</span><span class="sky bold" style="font-size:8.5px;">${IC.sliders} Filter</span></div>
+            <div class="row gap4" style="margin-bottom:4px;"><span class="pill" style="background:var(--sky);color:#fff;">Semua</span><span class="pill">DANA</span><span class="pill">BRI</span></div>
+            <div class="between"><div><div class="semi">Top-Up DANA (Tunai)</div><div class="muted">Kasir 2 &middot; HP 2 &middot; +Rp2.000</div></div><span class="bold sky num">Rp52.000</span></div>
+          </div>
+        </div>
+        <div class="thumb-dock">
+          <button type="button" class="btn-solid" data-goto="26" style="flex:1;background:var(--sky);">Simpan Transaksi Jasa Saldo</button>
+        </div>
+      `;
+    }
+  },
+  {
+    id: '20', cat: 'jasa', badge: 'Akses: 19 Saldo > [Kelola]',
+    title: '20. Modal Kelola Sumber Saldo',
+    sub: 'Tambah sumber baru (DANA/BRI/OVO/SeaBank) dan sesuaikan saldo sumber.',
+    render() {
+      return `
+        ${topTabs('jasa')}
+        <div class="scroll-area" style="opacity:0.2;"><div class="card"><div class="bold">Jasa Saldo</div></div></div>
+        <div class="modal-bg">
+          <div class="sheet-modal">
+            <div class="drag-bar"></div>
+            <div class="between"><button type="button" class="back-nav" data-goto="19">&lsaquo; Kelola Sumber Saldo</button><span class="muted">2 aktif</span></div>
+            <div class="card-flat between"><div><div class="bold">DANA Agen</div><div class="muted">E-Wallet</div></div><div class="bold sky num">Rp1.500.000</div></div>
+            <div class="card-flat between"><div><div class="bold">BRI (BRILink)</div><div class="muted">Bank</div></div><div class="bold sky num">Rp2.000.000</div></div>
+            <div class="card-flat" style="background:var(--canvas);display:flex;flex-direction:column;gap:5px;">
+              <div class="bold" style="font-size:9px;">+ Tambah / Isi Saldo</div>
+              <div class="inp"><span class="semi">SeaBank / OVO</span></div>
+              <div class="inp between"><span class="muted">Saldo Awal</span><span class="bold num">Rp1.000.000</span></div>
+            </div>
+            <button type="button" class="btn-solid" data-goto="19" style="background:var(--sky);width:100%;">Simpan Sumber Dana</button>
+          </div>
+        </div>
+      `;
+    }
+  },
+  {
+    id: '21', cat: 'jasa', badge: 'Akses: 19 Saldo > [Transfer ›]',
+    title: '21. Transfer Internal Saldo & Admin Bank',
+    sub: 'Pindah modal antar-rekening agen (omzet Rp0) dan hitung laba bersih jasa dikurangi biaya bank riil.',
+    render() {
+      return `
+        ${topTabs('jasa')}
+        <div class="scroll-area">
+          <div class="between"><button type="button" class="back-nav" data-goto="19">&lsaquo; Transfer Internal Agen</button><span class="info-tag sky" style="background:var(--sky-soft);">Bukan Omzet</span></div>
+          <div class="card" style="display:flex;flex-direction:column;gap:6px;">
+            <div class="inp between"><span class="muted">Dari Sumber</span><span class="bold sky">BRI (Rp2.000.000)</span></div>
+            <div class="inp between"><span class="muted">Ke Sumber</span><span class="bold sky">DANA (Rp1.550.000)</span></div>
+            <div class="inp between"><span class="muted">Nominal Pindah</span><span class="bold num">Rp500.000</span></div>
+            <div class="inp between"><span class="muted">Biaya Admin Bank</span><span class="bold danger num">Rp2.500 (BI-Fast)</span></div>
+          </div>
+          <div class="card-flat" style="background:var(--sky-soft);">
+            <div class="between"><span class="muted">BRI Baru</span><span class="bold num">Rp1.497.500</span></div>
+            <div class="between" style="margin-top:3px;"><span class="muted">DANA Baru</span><span class="bold sky num">Rp2.050.000</span></div>
+            <div class="between" style="margin-top:3px;"><span class="muted">Dampak Omzet</span><span class="bold">Rp0 (Mutasi Internal)</span></div>
+          </div>
+        </div>
+        <div class="thumb-dock"><button type="button" class="btn-solid" data-goto="19" style="flex:1;background:var(--sky);">Simpan Transfer Internal</button></div>
+      `;
+    }
+  },
+
+  /* ===== GRUP 4: KASBON HYBRID (22..23) ===== */
+  {
+    id: '22', cat: 'kasbon', badge: 'Induk Hybrid: Top-Tab Kasbon',
+    title: '22. Kasbon Terpadu (Aging, Plafon & Pagination)',
+    sub: 'Gabungan langsung tanpa sub-menu: quick filter umur piutang (>7h, >14h), bar plafon kredit, pagination 3/hal, dan aktivitas harian. Klik kartu pelanggan ke 23.',
+    render() {
+      return `
+        ${topTabs('kasbon')}
+        <div class="scroll-area">
+          <div class="card between" style="background:var(--amber-soft);padding:6px 8px;">
+            <div><div class="amber bold" style="font-size:8px;">Total Kasbon Aktif (5 Pelanggan)</div><div class="bold amber num" style="font-size:13.5px;">Rp245.000</div></div>
+            <span class="info-tag amber" style="background:#fff;">Hal 1 / 2</span>
+          </div>
+          <div class="row gap4" style="flex-wrap:wrap;">
+            <span class="pill" style="background:var(--amber);color:#fff;">Semua (5)</span>
+            <span class="pill amber" style="background:var(--amber-soft);">&gt; 7 Hari (2)</span>
+            <span class="pill danger" style="background:var(--danger-soft);">&gt; 14 Hari (1)</span>
+            <span class="pill">Toko</span>
+            <span class="pill">Jasa</span>
+          </div>
+          <button type="button" class="card-nav" data-goto="23" style="border-color:var(--danger);">
+            <div class="between"><span class="bold">Bu Sari (Toko + DANA)</span><span class="info-tag danger" style="background:var(--danger-soft);">16 hari</span></div>
+            <div class="between" style="margin-top:3px;"><span class="muted">Piutang / Plafon</span><span class="bold danger num">Rp185rb / Rp200rb</span></div>
+            <div style="height:5px;background:var(--canvas);border:1.5px solid var(--border);border-radius:999px;margin-top:4px;overflow:hidden;"><div style="width:92%;height:100%;background:var(--danger);"></div></div>
+            <div class="between" style="margin-top:4px;"><span class="teal bold" style="font-size:8px;">${IC.wa} Tagih WA</span><span class="amber bold" style="font-size:8px;">Detail &amp; Cicil &rsaquo;</span></div>
+          </button>
+          <button type="button" class="card-nav" data-goto="23">
+            <div class="between"><span class="bold">Pak Hendra (1 aktif)</span><span class="info-tag amber" style="background:var(--amber-soft);">9 hari</span></div>
+            <div class="between" style="margin-top:3px;"><span class="muted">Piutang / Plafon</span><span class="bold amber num">Rp60rb / Rp150rb</span></div>
+          </button>
+          <div class="card-flat between" style="margin-top:auto;font-size:8.5px;font-weight:800;">
+            <span class="muted">&lsaquo; Prev</span><span>Hal 1 / 2 (3 / hal)</span><span class="amber">Next &rsaquo;</span>
+          </div>
+        </div>
+        <div class="thumb-dock">
+          <button type="button" class="btn-solid" data-goto="23" style="flex:1;background:var(--amber);">+ Tambah / Atur Plafon Kasbon</button>
+        </div>
+      `;
+    }
+  },
+  {
+    id: '23', cat: 'kasbon', badge: 'Akses: 22 Kasbon > Tap Pelanggan / Cicil',
+    title: '23. Detail Pelanggan Kasbon, Plafon, WA & Cicil',
+    sub: 'Rincian piutang gabungan Toko + Jasa Saldo, batas plafon kredit, kirim pengingat WA, dan bayar cicilan.',
+    render() {
+      return `
+        ${topTabs('kasbon')}
+        <div class="scroll-area" style="opacity:0.2;"><div class="card"><div class="bold">Kasbon</div></div></div>
+        <div class="modal-bg">
+          <div class="sheet-modal">
+            <div class="drag-bar"></div>
+            <div class="between">
+              <div><button type="button" class="back-nav" data-goto="22">&lsaquo; Bu Sari</button><div class="muted">0812-3456-7890 &middot; Plafon Rp200rb</div></div>
+              <span class="bold amber num" style="font-size:13px;">Rp185.000</span>
+            </div>
+            <div class="card-flat" style="background:var(--canvas);">
+              <div class="between"><span class="semi">Kasir Toko (Lele + Minyak)</span><span class="bold num">Rp133.000</span></div>
+              <div class="between" style="margin-top:3px;"><span class="semi">Jasa Saldo (Top-Up DANA)</span><span class="bold num">Rp52.000</span></div>
+            </div>
+            <div class="btn-act teal" style="background:var(--teal-soft);justify-content:center;padding:5px;">${IC.wa} Kirim Pengingat WhatsApp</div>
+            <div class="inp between"><span class="bold num">Bayar: Rp85.000</span><span class="amber bold num">Sisa Rp100.000</span></div>
+            <button type="button" class="btn-solid" data-goto="22" style="background:var(--amber);width:100%;">Simpan Cicilan Tunai</button>
+          </div>
+        </div>
+      `;
+    }
+  },
+
+  /* ===== GRUP 5: LAPORAN, AUDIT, TUTUP KAS & PENGATURAN (24..33) ===== */
+  {
+    id: '24', cat: 'laporan', badge: 'Induk: Top-Tab Laporan > Ringkasan',
+    title: '24. Laporan > Ringkasan & Decision Cards',
+    sub: 'Sub-tab Laporan konsisten: Ringkasan (24), Rekap (26), Audit (27), Tutup Kas (28), dan Atur (31). Klik kartu Laku/Kurang (25) atau Ekspor (30).',
+    render() {
+      return `
+        ${topTabs('laporan')}
+        <div class="scroll-area">
+          ${laporanSubTabs('ringkasan')}
+          <div class="card">
+            <div class="between" style="margin-bottom:4px;"><span class="bold">Grafik Omzet &amp; Laba (7 Hari)</span><span class="teal bold num">Rp1,42jt</span></div>
+            <svg viewBox="0 0 260 68" style="width:100%;height:60px;display:block;">
+              <line x1="0" y1="56" x2="260" y2="56" stroke="#0F172A" stroke-width="1.5"/>
+              <rect x="10" y="28" width="20" height="28" rx="4" fill="#0F766E" stroke="#0F172A" stroke-width="1.5"/>
+              <rect x="46" y="20" width="20" height="36" rx="4" fill="#0F766E" stroke="#0F172A" stroke-width="1.5"/>
+              <rect x="82" y="34" width="20" height="22" rx="4" fill="#0369A1" stroke="#0F172A" stroke-width="1.5"/>
+              <rect x="118" y="16" width="20" height="40" rx="4" fill="#0F766E" stroke="#0F172A" stroke-width="1.5"/>
+              <rect x="154" y="24" width="20" height="32" rx="4" fill="#0F766E" stroke="#0F172A" stroke-width="1.5"/>
+              <rect x="190" y="12" width="20" height="44" rx="4" fill="#0F766E" stroke="#0F172A" stroke-width="1.5"/>
+              <rect x="226" y="6" width="20" height="50" rx="4" fill="#92400E" stroke="#0F172A" stroke-width="1.5"/>
+              <text x="14" y="66" font-size="8" font-weight="800" fill="#64748B">Sn</text>
+              <text x="50" y="66" font-size="8" font-weight="800" fill="#64748B">Sl</text>
+              <text x="86" y="66" font-size="8" font-weight="800" fill="#64748B">Rb</text>
+              <text x="122" y="66" font-size="8" font-weight="800" fill="#64748B">Km</text>
+              <text x="158" y="66" font-size="8" font-weight="800" fill="#64748B">Jm</text>
+              <text x="194" y="66" font-size="8" font-weight="800" fill="#64748B">Sb</text>
+              <text x="230" y="66" font-size="8" font-weight="800" fill="#0F172A">Mg</text>
+            </svg>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+            <button type="button" class="card-nav" data-goto="25" style="background:var(--teal-soft);">
+              <div class="between"><span class="teal bold" style="font-size:8px;">PALING LAKU</span><span class="teal bold" style="font-size:8px;">Top 5 &rsaquo;</span></div>
+              <div class="bold" style="margin-top:2px;">Beras 5 kg</div>
+              <div class="muted num">28 pcs &middot; Rp1,9jt</div>
+            </button>
+            <button type="button" class="card-nav" data-goto="25" style="background:var(--amber-soft);">
+              <div class="between"><span class="amber bold" style="font-size:8px;">KURANG LAKU</span><span class="amber bold" style="font-size:8px;">Top 5 &rsaquo;</span></div>
+              <div class="bold" style="margin-top:2px;">Saus Tiram</div>
+              <div class="muted num">1 pcs / 14 hari</div>
+            </button>
+            <div class="card" style="background:var(--danger-soft);">
+              <div class="danger bold" style="font-size:8px;">KERUGIAN BASI</div>
+              <div class="bold danger num" style="font-size:12px;margin-top:2px;">-Rp16.000</div>
+              <div class="muted">Bawang 0.5kg</div>
+            </div>
+            <div class="card" style="background:var(--sky-soft);">
+              <div class="sky bold" style="font-size:8px;">LABA BERSIH</div>
+              <div class="bold sky num" style="font-size:12px;margin-top:2px;">Rp199.000</div>
+              <div class="muted">Sudah kurangi rugi</div>
+            </div>
+          </div>
+        </div>
+        <div class="thumb-dock">
+          <button type="button" class="btn-solid" data-goto="30" style="flex:1;background:var(--teal);">Ekspor Excel / PDF &rsaquo;</button>
+          <button type="button" class="btn-solid" data-goto="26" style="background:var(--slate);padding:7px 10px;">Rekap &rsaquo;</button>
+        </div>
+      `;
+    }
+  },
+  {
+    id: '25', cat: 'laporan', badge: 'Akses: 24 Ringkasan > Tap Kartu Laku/Kurang',
+    title: '25. Detail Peringkat Laku & Kurang Laku',
+    sub: 'Anak langsung dari kartu Paling Laku / Kurang Laku di Layar 24. Menampilkan daftar mendalam 5+ produk + saran aksi.',
+    render() {
+      return `
+        ${topTabs('laporan')}
+        <div class="scroll-area">
+          <div class="between"><button type="button" class="back-nav" data-goto="24">&lsaquo; Peringkat Performa Produk</button><span class="muted">14 Hari</span></div>
+          <div class="row gap4">
+            <span class="pill" style="background:var(--teal);color:#fff;">Top Terlaris (5)</span>
+            <span class="pill amber" style="background:var(--amber-soft);">Kurang Laku (5)</span>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;gap:5px;">
+            <div class="between" style="padding-bottom:4px;border-bottom:1px solid var(--line);">
+              <div><div class="bold">1. Beras 5 kg</div><div class="muted">28 pcs terjual &middot; Margin +14%</div></div>
+              <div style="text-align:right;"><div class="bold teal num">Rp1.904.000</div><span class="info-tag teal" style="font-size:7.5px;background:var(--teal-soft);">Prioritas Stok</span></div>
+            </div>
+            <div class="between" style="padding-bottom:4px;border-bottom:1px solid var(--line);">
+              <div><div class="bold">2. Minyak Goreng 1L</div><div class="muted">42 liter terjual &middot; Margin +12%</div></div>
+              <div style="text-align:right;"><div class="bold teal num">Rp756.000</div><span class="info-tag teal" style="font-size:7.5px;background:var(--teal-soft);">Stabil</span></div>
+            </div>
+            <div class="between" style="padding-bottom:4px;border-bottom:1px solid var(--line);">
+              <div><div class="bold">3. Indomie Goreng</div><div class="muted">96 pcs terjual &middot; Margin +18%</div></div>
+              <div style="text-align:right;"><div class="bold teal num">Rp336.000</div><span class="info-tag teal" style="font-size:7.5px;background:var(--teal-soft);">Cepat Habis</span></div>
+            </div>
+            <div class="between" style="padding-bottom:4px;border-bottom:1px solid var(--line);">
+              <div><div class="bold">4. Bawang Merah</div><div class="muted">6.5 kg terjual &middot; 0.5 kg basi</div></div>
+              <div style="text-align:right;"><div class="bold amber num">Rp260.000</div><span class="info-tag amber" style="font-size:7.5px;background:var(--amber-soft);">Cek Kedaluwarsa</span></div>
+            </div>
+            <div class="between">
+              <div><div class="bold">5. Kangkung</div><div class="muted">34 ikat terjual &middot; Harian</div></div>
+              <div style="text-align:right;"><div class="bold teal num">Rp162.000</div><span class="info-tag teal" style="font-size:7.5px;background:var(--teal-soft);">Lancar</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="thumb-dock">
+          <button type="button" class="btn-solid" data-goto="18" style="flex:1;background:var(--teal);">Buka Daftar Belanja Stok &rsaquo;</button>
+        </div>
+      `;
+    }
+  },
+  {
+    id: '26', cat: 'laporan', badge: 'Induk Sub-Tab: Laporan > [Rekap]',
+    title: '26. Laporan > Rekap Transaksi (Kasir & HP)',
+    sub: 'Semua transaksi (Toko, Jasa Saldo, Cicilan, Basi) menampilkan penginput & HP, plus tombol Sync Cloud manual.',
+    render() {
+      return `
+        ${topTabs('laporan')}
+        <div class="scroll-area">
+          ${laporanSubTabs('rekap')}
+          <div class="row gap4" style="flex-wrap:wrap;">
+            <span class="pill" style="background:var(--slate);color:#fff;">Semua HP</span>
+            <span class="pill">${IC.phone} HP 1</span>
+            <span class="pill">${IC.phone} HP 2</span>
+            <span class="pill">${IC.user} Syifa</span>
+            <span class="pill">${IC.user} Kasir 2</span>
+          </div>
+          <div class="card">
+            <div class="between"><span class="bold">Penjualan #SYF001</span><span class="bold teal num">+Rp105.000</span></div>
+            <div class="between" style="margin-top:3px;">
+              <span class="info-tag teal" style="background:var(--teal-soft);">${IC.user} Syifa &middot; ${IC.phone} HP 1 Utama</span>
+              <span class="muted">09:16</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="between"><span class="bold">Top-Up DANA (Jasa)</span><span class="bold sky num">+Rp52.000</span></div>
+            <div class="between" style="margin-top:3px;">
+              <span class="info-tag sky" style="background:var(--sky-soft);">${IC.user} Kasir 2 &middot; ${IC.phone} HP 2 Belakang</span>
+              <span class="muted">09:20</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="between"><span class="bold danger">Buang Basi: Bawang</span><span class="bold danger num">-Rp16.000</span></div>
+            <div class="between" style="margin-top:3px;">
+              <span class="info-tag danger" style="background:var(--danger-soft);">${IC.user} Syifa &middot; ${IC.phone} HP 1 Utama</span>
+              <span class="muted">08:40</span>
+            </div>
+          </div>
+        </div>
+        <div class="thumb-dock">
+          <button type="button" class="btn-solid" data-goto="27" style="flex:1;background:var(--slate);">${IC.sync} Sync Cloud Manual (09:40)</button>
+        </div>
+      `;
+    }
+  },
+  {
+    id: '27', cat: 'laporan', badge: 'Induk Sub-Tab: Laporan > [Audit]',
+    title: '27. Laporan > Log Audit Aktivitas',
+    sub: 'Jejak audit kronologis (ubah harga, batal nota, opname, basi, sync). Klik kartu Ubah Harga ke 11 atau Ekspor ke 30.',
+    render() {
+      return `
+        ${topTabs('laporan')}
+        <div class="scroll-area">
+          ${laporanSubTabs('audit')}
+          <div class="row gap4" style="flex-wrap:wrap;">
+            <span class="pill" style="background:var(--slate);color:#fff;">Semua</span>
+            <span class="pill">Ubah Harga</span>
+            <span class="pill">Batal / Basi</span>
+            <span class="pill">Opname</span>
+          </div>
+          <button type="button" class="card-nav" data-goto="11">
+            <div class="between"><span class="bold sky">UBAH HARGA &rsaquo;</span><span class="muted">09:42</span></div>
+            <div class="semi" style="margin-top:2px;">Bawang Merah: Rp38.000 &rarr; Rp40.000/kg</div>
+            <div class="muted">${IC.user} Syifa &middot; ${IC.phone} HP 1 Utama</div>
+          </button>
+          <div class="card">
+            <div class="between"><span class="bold teal">AUTO-SYNC CLOUD</span><span class="muted">09:40</span></div>
+            <div class="semi" style="margin-top:2px;">12 data terkirim ke server (0 konflik)</div>
+            <div class="muted">Server POS-Syifa &middot; Otomatis Online</div>
+          </div>
+          <div class="card">
+            <div class="between"><span class="bold danger">CATAT PRODUK BASI</span><span class="muted">08:40</span></div>
+            <div class="semi" style="margin-top:2px;">Bawang Merah -0.5 kg (Rugi Rp16.000)</div>
+            <div class="muted">${IC.user} Syifa &middot; ${IC.phone} HP 1 Utama</div>
+          </div>
+        </div>
+        <div class="thumb-dock">
+          <button type="button" class="btn-solid" data-goto="30" style="flex:1;background:var(--slate);">Ekspor Log Audit (Excel / PDF) &rsaquo;</button>
+        </div>
+      `;
+    }
+  },
+  {
+    id: '28', cat: 'laporan', badge: 'Induk Sub-Tab: Laporan > [Tutup Kas]',
+    title: '28. Laporan > Tutup Kas Harian',
+    sub: 'Rekonsiliasi fisik kas laci. Tombol [+ Kas Ops / Setor Laci ›] langsung ke 29 dan [Kirim WA Owner ›] ke 30.',
+    render() {
+      return `
+        ${topTabs('laporan')}
+        <div class="scroll-area">
+          ${laporanSubTabs('tutupkas')}
+          <div class="card" style="background:var(--amber-soft);display:flex;flex-direction:column;gap:3px;padding:6px 8px;">
+            <div class="between">
+              <div class="row gap4"><span class="amber">${IC.sync}</span><span class="bold amber">Auto-Sync (3 Antrean)</span></div>
+              <span class="info-tag amber" style="background:#fff;">09:40 WIB</span>
+            </div>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;gap:5px;">
+            <div class="between"><span class="bold">Rekonsiliasi Kas Harian</span><span class="info-tag teal" style="background:var(--teal-soft);">Cocok</span></div>
+            <div class="between"><span class="muted">Kas Sistem (Tunai)</span><span class="bold num">Rp765.000</span></div>
+            <div class="between"><span class="muted">Kas Ops &amp; Setor Laci</span><span class="bold danger num">-Rp215.000</span></div>
+            <div class="inp between"><span class="muted">Hitung Fisik Laci</span><span class="bold num">Rp550.000</span></div>
+            <div class="between"><span class="muted">Selisih Kas</span><span class="bold teal num">Rp0 (Cocok)</span></div>
+          </div>
+          <div class="row gap6">
+            <button type="button" class="btn-act amber" data-goto="29" style="flex:1;background:var(--amber-soft);">+ Kas Ops / Setor &rsaquo;</button>
+            <button type="button" class="btn-act teal" data-goto="30" style="flex:1;background:var(--teal-soft);">${IC.wa} Ringkasan WA &rsaquo;</button>
+          </div>
+          <div class="card between" style="margin-top:auto;">
+            <div><div class="bold">${IC.printer} RPP02N 58mm</div><div class="muted">Bluetooth &middot; Terhubung</div></div>
+            <button type="button" class="btn-act" data-goto="31">${IC.gear} Atur &rsaquo;</button>
+          </div>
+        </div>
+        <div class="thumb-dock">
+          <button type="button" class="btn-solid" data-goto="30" style="flex:1;background:var(--slate);">Simpan Tutup Kas &amp; Kirim WA</button>
+        </div>
+      `;
+    }
+  },
+  {
+    id: '29', cat: 'laporan', badge: 'Akses: 28 Tutup Kas > [+ Kas Ops / Setor ›]',
+    title: '29. Kas Operasional & Setor Laci (Cash Drop)',
+    sub: 'Anak langsung dari Tutup Kas (28). Catat biaya plastik/listrik/bensin atau setor kas ke pemilik agar saldo laci cocok.',
+    render() {
+      return `
+        ${topTabs('laporan')}
+        <div class="scroll-area">
+          <div class="between"><button type="button" class="back-nav" data-goto="28">&lsaquo; Kas Operasional &amp; Setor</button><span class="muted">Syifa</span></div>
+          <div class="row gap4">
+            <span class="pill" style="background:var(--slate);color:#fff;">Pengeluaran</span>
+            <span class="pill">Setor Laci</span>
+            <span class="pill">Modal Masuk</span>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;gap:6px;">
+            <div class="inp"><div class="muted" style="font-size:7.5px;">Kategori</div><div class="bold">Plastik Kresek &amp; Kertas Struk</div></div>
+            <div class="inp between"><span class="muted">Nominal</span><span class="bold danger num">-Rp15.000</span></div>
+          </div>
+          <div class="card">
+            <div class="bold" style="margin-bottom:4px;">Mutasi Laci Hari Ini</div>
+            <div class="between" style="padding:3px 0;border-bottom:1px solid #E2E8F0;"><span>Setor Laci ke Owner</span><span class="bold danger num">-Rp200.000</span></div>
+            <div class="between" style="padding:3px 0;"><span>Plastik Kresek</span><span class="bold danger num">-Rp15.000</span></div>
+          </div>
+        </div>
+        <div class="thumb-dock"><button type="button" class="btn-solid" data-goto="28" style="flex:1;background:var(--slate);">Simpan &amp; Potong Kas Sistem</button></div>
+      `;
+    }
+  },
+  {
+    id: '30', cat: 'laporan', badge: 'Akses: 24 Ringkasan [Ekspor] / 28 Tutup Kas [WA]',
+    title: '30. Ekspor Laporan (Excel/PDF) & WA Owner',
+    sub: 'Ekspor pembukuan bulanan ke .xlsx/.pdf secara offline dan kirim ringkasan Tutup Kas ke WA Owner.',
+    render() {
+      return `
+        ${topTabs('laporan')}
+        <div class="scroll-area">
+          <div class="between"><button type="button" class="back-nav" data-goto="28">&lsaquo; Ekspor &amp; Kirim Laporan</button><span class="info-tag">Offline</span></div>
+          <div class="card">
+            <div class="bold">Ekspor File Pembukuan</div>
+            <div class="row gap4" style="margin-top:6px;">
+              <span class="pill">7 Hari</span>
+              <span class="pill" style="background:var(--slate);color:#fff;">Bulan Ini</span>
+              <span class="pill">Custom</span>
+            </div>
+            <div class="row gap6" style="margin-top:8px;">
+              <button type="button" class="btn-solid" data-goto="24" style="flex:1;background:var(--teal);font-size:9px;">Ekspor Excel (.xlsx)</button>
+              <button type="button" class="btn-solid" data-goto="24" style="flex:1;background:var(--slate);font-size:9px;">Ekspor PDF</button>
+            </div>
+          </div>
+          <div class="card" style="background:var(--teal-soft);">
+            <div class="bold teal">${IC.wa} Ringkasan Tutup Kas Harian</div>
+            <div class="muted" style="margin-top:4px;line-height:1.4;">Omzet Rp105rb &middot; Laba Jasa Rp5rb &middot; Basi -Rp16rb &middot; Setor Laci Rp200rb &middot; Fisik Laci Rp550rb (Selisih Rp0).</div>
+            <button type="button" class="btn-solid" data-goto="28" style="background:var(--teal);width:100%;margin-top:8px;">${IC.wa} Kirim Ringkasan ke WA Owner</button>
+          </div>
+        </div>
+      `;
+    }
+  },
+  {
+    id: '31', cat: 'laporan', badge: 'Induk Sub-Tab: Laporan > [⚙ Atur]',
+    title: '31. Pengaturan Kasir, Device, Printer & Sistem',
+    sub: 'Diakses jelas dari sub-tab [⚙ Atur] di Laporan. Berisi tombol masuk langsung ke Manajemen Pengguna (32) dan Notifikasi & Backup WA (33).',
+    render() {
+      return `
+        ${topTabs('laporan')}
+        <div class="scroll-area">
+          ${laporanSubTabs('atur')}
+          <div class="card" style="display:flex;flex-direction:column;gap:4px;">
+            <div class="between"><span class="bold" style="font-size:9.5px;">${IC.user} Kasir Aktif &amp; Perangkat</span><span class="info-tag teal" style="background:var(--teal-soft);">HP 1 Utama</span></div>
+            <div class="row gap4">
+              <span class="pill" style="background:var(--teal);color:#fff;">Syifa (Owner)</span>
+              <span class="pill">Kasir 2 (Shift Sore)</span>
+            </div>
+          </div>
+          <div class="card between">
+            <div><div class="bold">${IC.printer} RPP02N Thermal 58mm</div><div class="muted">Bluetooth &middot; Auto-preview pasca jual</div></div>
+            <span class="info-tag teal" style="background:var(--teal-soft);">Terhubung</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;margin-top:2px;">
+            <button type="button" class="btn-act between" data-goto="32" style="width:100%;padding:8px 10px;background:var(--amber-soft);">
+              <span class="bold">${IC.user} Manajemen Pengguna &amp; PIN Owner</span>
+              <span class="amber bold">&rsaquo;</span>
+            </button>
+            <button type="button" class="btn-act between" data-goto="33" style="width:100%;padding:8px 10px;background:var(--teal-soft);">
+              <span class="bold teal">${IC.wa} Notifikasi Pagi &amp; Backup + WA</span>
+              <span class="teal bold">&rsaquo;</span>
+            </button>
+          </div>
+        </div>
+        <div class="thumb-dock">
+          <button type="button" class="btn-solid" data-goto="24" style="flex:1;background:var(--slate);">Simpan Pengaturan</button>
+        </div>
+      `;
+    }
+  },
+  {
+    id: '32', cat: 'laporan', badge: 'Akses: 31 Pengaturan > [Manajemen Pengguna]',
+    title: '32. Menu Manajemen Pengguna & PIN Otorisasi',
+    sub: 'Anak langsung dari Pengaturan (31). Kelola akun Owner/Kasir, matriks izin peran, dan modal PIN Owner untuk aksi sensitif.',
+    render() {
+      return `
+        ${topTabs('laporan')}
+        <div class="scroll-area">
+          <div class="between"><button type="button" class="back-nav" data-goto="31">&lsaquo; Manajemen Pengguna</button><span class="pill teal">+ Akun</span></div>
+          <div class="card">
+            <div class="between"><span class="bold">${IC.user} Syifa (Pemilik)</span><span class="info-tag" style="background:var(--slate);color:#fff;">Owner</span></div>
+            <div class="muted" style="margin-top:2px;">Akses penuh &middot; PIN aktif &middot; HP 1 Utama</div>
+          </div>
+          <div class="card">
+            <div class="between"><span class="bold">${IC.user} Kasir 2 (Siti)</span><span class="info-tag teal" style="background:var(--teal-soft);">Kasir</span></div>
+            <div class="muted" style="margin-top:2px;">Terkunci: Batal Nota, Ubah Harga, Laba Bersih</div>
+          </div>
+          <div class="card" style="background:var(--amber-soft);border-color:var(--amber);">
+            <div class="bold amber">Otorisasi PIN Owner (Aksi Sensitif)</div>
+            <div class="muted" style="margin-top:2px;">Kasir 2 mengetuk <strong>Batal Nota #SYF001</strong></div>
+            <div class="row gap4" style="margin-top:6px;justify-content:center;">
+              <span class="pill">&#9679;</span><span class="pill">&#9679;</span><span class="pill">&#9679;</span><span class="pill">&#9679;</span><span class="pill">_</span><span class="pill">_</span>
+            </div>
+          </div>
+        </div>
+        <div class="thumb-dock"><button type="button" class="btn-solid" data-goto="31" style="flex:1;background:var(--slate);">Kembali ke Pengaturan</button></div>
+      `;
+    }
+  },
+  {
+    id: '33', cat: 'laporan', badge: 'Akses: 31 Pengaturan > [Notifikasi & Backup WA]',
+    title: '33. Notifikasi Pagi & Backup Terenkripsi + WA',
+    sub: 'Anak langsung dari Pengaturan (31). Pengingat lokal 07:30 WIB dan Backup terenkripsi dengan tombol langsung Kirim ke WA.',
+    render() {
+      return `
+        ${topTabs('laporan')}
+        <div class="scroll-area">
+          <div class="between"><button type="button" class="back-nav" data-goto="31">&lsaquo; Notifikasi &amp; Backup Data</button><span class="info-tag">Owner</span></div>
+          <div class="card">
+            <div class="between"><span class="bold">Pengingat Pagi Otomatis</span><span class="info-tag teal" style="background:var(--teal-soft);">07:30 WIB</span></div>
+            <div class="muted" style="margin-top:3px;">Cek offline barang Hampir Basi (&le;3h) &amp; Stok Menipis sebelum toko buka.</div>
+          </div>
+          <div class="card" style="background:var(--teal-soft);">
+            <div class="between"><span class="bold teal">Backup Terenkripsi Selesai!</span><span class="info-tag teal" style="background:#fff;">PIN Aman</span></div>
+            <div class="muted num" style="margin-top:3px;">POS-Syifa_Backup_20261227_0930.zip (1.4 MB)</div>
+            <button type="button" class="btn-solid" data-goto="31" style="background:var(--teal);width:100%;margin-top:8px;">${IC.wa} Kirim File Backup ke WhatsApp</button>
+            <div class="row gap6" style="margin-top:6px;">
+              <span class="pill" style="flex:1;justify-content:center;">Simpan di HP Saja</span>
+              <span class="pill amber" style="background:var(--amber-soft);flex:1;justify-content:center;">Pulihkan Data</span>
+            </div>
+          </div>
+        </div>
+        <div class="thumb-dock"><button type="button" class="btn-solid" data-goto="31" style="flex:1;background:var(--slate);">Kembali ke Pengaturan</button></div>
+      `;
+    }
+  }
+];
+
+const grid = document.getElementById('grid');
+const toastEl = document.getElementById('toast');
+let tmr = null;
+let flashTmr = null;
+
+function showToast(msg, backId) {
+  toastEl.innerHTML = '';
+  const span = document.createElement('span');
+  span.textContent = msg;
+  toastEl.appendChild(span);
+  if (backId) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'toast-back';
+    b.textContent = 'Kembali ke Layar ' + backId;
+    b.addEventListener('click', () => jumpToScreen(backId, null));
+    toastEl.appendChild(b);
+  }
+  toastEl.classList.add('show');
+  if (tmr) clearTimeout(tmr);
+  tmr = setTimeout(() => toastEl.classList.remove('show'), backId ? 4200 : 2400);
+}
+
+function jumpToScreen(targetId, fromId) {
+  const targetObj = SCREENS.find(x => x.id === targetId);
+  if (!targetObj) return;
+  if (state.cat !== 'all' && targetObj.cat !== state.cat) {
+    state.cat = 'all';
+    document.querySelectorAll('#catFilters .fpill').forEach(x => {
+      x.classList.toggle('active', x.dataset.cat === 'all');
+    });
+    render();
+  }
+  const el = document.getElementById('screen-' + targetId);
+  if (!el) return;
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+  document.querySelectorAll('.phone-card-box.flash').forEach(x => x.classList.remove('flash'));
+  el.classList.add('flash');
+  if (flashTmr) clearTimeout(flashTmr);
+  flashTmr = setTimeout(() => el.classList.remove('flash'), 1800);
+  if (fromId && fromId !== targetId) {
+    showToast('Navigasi: Layar ' + fromId + ' -> Layar ' + targetId, fromId);
+  } else {
+    showToast('Layar ' + targetId + ': ' + targetObj.title.replace(/^\d+\.\s*/, ''));
+  }
+}
+
+function render() {
+  const list = state.cat === 'all' ? SCREENS : SCREENS.filter(s => s.cat === state.cat);
+  grid.innerHTML = list.map(s => `
+    <article class="phone-card-box" id="screen-${s.id}" data-screen="${s.id}">
+      <div class="phone-meta">
+        <span class="phone-meta-title">${s.title}</span>
+        <span class="phone-meta-badge">${s.badge}</span>
+      </div>
+      <div class="phone-meta-sub">${s.sub}</div>
+      <div class="phone">
+        <div class="statusbar"><span>09:15</span><div class="notch"></div><span>5G 98%</span></div>
+        <div class="screen-body">${s.render()}</div>
+      </div>
+    </article>
+  `).join('');
+}
+
+document.getElementById('catFilters').addEventListener('click', e => {
+  const b = e.target.closest('[data-cat]');
+  if (!b) return;
+  document.querySelectorAll('#catFilters .fpill').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  state.cat = b.dataset.cat;
+  render();
+});
+
+grid.addEventListener('click', e => {
+  const pv = e.target.closest('[data-pv]');
+  if (pv) {
+    state.prodView = pv.dataset.pv;
+    render();
+    return;
+  }
+  const nav = e.target.closest('[data-goto]');
+  if (nav) {
+    const host = nav.closest('[data-screen]');
+    jumpToScreen(nav.dataset.goto, host ? host.dataset.screen : null);
+  }
+});
+
+render();
+
+const EPISODES = [
+  {
+    id: 1, dur: '0:48',
+    title: 'Ep 1: Buka Toko, Notifikasi Pagi, Pengaturan & Pengguna',
+    desc: 'Pengingat pagi 07:30 WIB, sub-tab Laporan > Atur (Syifa HP 1 & printer 58mm), serta Menu Manajemen Pengguna & batas PIN Owner.',
+    localSrc: '../video-demo/output/POS-Syifa_V7_Ep1_Buka_Toko_Notif_Pengaturan_Pengguna.mp4',
+    driveUrl: 'https://drive.google.com/file/d/1lj3ZYdJsap7AVTh1XtEnQmcqvPQzAEVd/view'
+  },
+  {
+    id: 2, dur: '1:11',
+    title: 'Ep 2: Produk, Label 58mm, Riwayat Harga & Belanja Stok',
+    desc: 'Toko > Produk (Grid/List & Hampir Basi), tambah Kangkung +15 ikat, Detail Produk, cetak Label Barcode 58mm, Riwayat Harga, Belanja Stok Eceran (+18L) & Multi-Satuan (2 Dus -> +80 pcs).',
+    localSrc: '../video-demo/output/POS-Syifa_V7_Ep2_Produk_Label_Harga_Belanja_Stok.mp4',
+    driveUrl: 'https://drive.google.com/file/d/1U8WFiqan-nSYYWgH6eojBO_PQbgF_XNS/view'
+  },
+  {
+    id: 3, dur: '1:07',
+    title: 'Ep 3: Kasir Cepat, Curah Desimal, Tahan Nota, Struk & PIN',
+    desc: 'Scan barcode Beras & Minyak, Bawang Merah curah (preset + custom desimal 0.35 kg), Tahan Nota, Diskon Rp3.000, Struk 58mm otomatis, Kirim WA, dan PIN Owner saat batal nota.',
+    localSrc: '../video-demo/output/POS-Syifa_V7_Ep3_Kasir_Scan_Curah_Tahan_Struk_PIN.mp4',
+    driveUrl: 'https://drive.google.com/file/d/1oKAA4BqZh2Ra-d8AdVb-szkTubAfbizv/view'
+  },
+  {
+    id: 4, dur: '0:44',
+    title: 'Ep 4: Catat Basi, Stok Opname & Daftar Belanja WA',
+    desc: 'Catat Bawang Merah basi -0.5 kg (rugi -Rp16.000), jejak transaksi produk, Stok Opname cepat (4.5 -> 4.2 kg, selisih masuk Audit), dan Daftar Belanja Stok kirim ke WA.',
+    localSrc: '../video-demo/output/POS-Syifa_V7_Ep4_Catat_Basi_Opname_Daftar_Belanja.mp4',
+    driveUrl: 'https://drive.google.com/file/d/1YKTSf3gV0eSB_K2Ml_k7f8X3456TLSOz/view'
+  },
+  {
+    id: 5, dur: '0:43',
+    title: 'Ep 5: Jasa Saldo Agen, Kelola Sumber & Transfer Internal',
+    desc: 'Dropdown DANA/BRI, modal Kelola Sumber, Top-Up & Tarik Tunai dengan pratinjau dampak kas/saldo, serta Transfer Internal BRI -> DANA + biaya bank Rp2.500 (omzet Rp0).',
+    localSrc: '../video-demo/output/POS-Syifa_V7_Ep5_Jasa_Saldo_Kelola_Transfer_Internal.mp4',
+    driveUrl: 'https://drive.google.com/file/d/1C-fbDQWJWdJm3yI977zkVOQqMJMQs8j6/view'
+  },
+  {
+    id: 6, dur: '0:35',
+    title: 'Ep 6: Kasbon Hybrid, Filter Umur Piutang, Plafon & Cicil',
+    desc: 'Satu layar Kasbon tanpa sub-menu: filter cepat >14 Hari, bar plafon Bu Sari (92% merah -> 50% aman), pengingat WA, dan cicil tunai Rp85.000 (sisa Rp100.000).',
+    localSrc: '../video-demo/output/POS-Syifa_V7_Ep6_Kasbon_Hybrid_Aging_Plafon_Cicil.mp4',
+    driveUrl: 'https://drive.google.com/file/d/17VJ2p6oHAV9GJRDA_RhgnzhfJjPn05XP/view'
+  },
+  {
+    id: 7, dur: '1:02',
+    title: 'Ep 7: Tutup Hari, Laporan, Audit, Kas Ops, Ekspor & Backup WA',
+    desc: 'Grafik omzet 7 hari, Top 5, Rekap HP 1/2, Audit & Auto-Sync, Tutup Kas + Kas Ops/Setor Laci (-Rp215rb, selisih Rp0), Ekspor Excel/PDF, WA Owner, & Backup Terenkripsi + WA.',
+    localSrc: '../video-demo/output/POS-Syifa_V7_Ep7_Tutup_Hari_Laporan_Audit_Kas_Backup.mp4',
+    driveUrl: 'https://drive.google.com/file/d/1F9bzi_MgBelag_UpowcKbPSqKr0rbhqR/view'
+  }
+];
+
+let currentEpId = 1;
+const demoPlayer = document.getElementById('demoPlayer');
+const videoFallback = document.getElementById('videoFallback');
+const fallbackDriveLink = document.getElementById('fallbackDriveLink');
+const activeDriveLink = document.getElementById('activeDriveLink');
+const activeEpDetail = document.getElementById('activeEpDetail');
+const epListEl = document.getElementById('epList');
+
+function selectEpisode(id, shouldPlay) {
+  const ep = EPISODES.find(x => x.id === id) || EPISODES[0];
+  currentEpId = ep.id;
+  videoFallback.classList.remove('show');
+  demoPlayer.src = ep.localSrc;
+  demoPlayer.load();
+  if (shouldPlay) {
+    demoPlayer.play().catch(() => {});
+  }
+  fallbackDriveLink.href = ep.driveUrl;
+  activeDriveLink.href = ep.driveUrl;
+  activeDriveLink.textContent = 'Buka Episode ' + ep.id + ' di Google Drive';
+  activeEpDetail.innerHTML = '<strong>' + ep.title + ' (' + ep.dur + ')</strong><br>' + ep.desc;
+  renderPlaylist();
+}
+
+function renderPlaylist() {
+  epListEl.innerHTML = EPISODES.map(ep => `
+    <button type="button" class="ep-btn ${ep.id === currentEpId ? 'active' : ''}" data-ep="${ep.id}" aria-pressed="${ep.id === currentEpId}">
+      <div class="ep-meta"><span>EPISODE ${ep.id} / 7</span><span>${ep.dur}</span></div>
+      <div class="ep-title">${ep.title.replace(/^Ep \d+: /, '')}</div>
+      <div class="ep-desc">${ep.desc}</div>
+    </button>
+  `).join('');
+  epListEl.querySelectorAll('.ep-btn').forEach(btn => {
+    btn.addEventListener('click', () => selectEpisode(Number(btn.dataset.ep), true));
+  });
+}
+
+demoPlayer.addEventListener('error', () => {
+  videoFallback.classList.add('show');
+});
+
+selectEpisode(1, false);
+
+</script>
+</body>
+</html>

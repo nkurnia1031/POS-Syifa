@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, initial-scale=1.0" />
+<title>POS-Syifa V2 Part 3/5</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+
+:root {
+  --bg-stage: #111817;
+  --canvas: #F6F7F5;
+  --surface: #FFFFFF;
+  --surface-muted: #EFF2EE;
+  --border: #DCE3DF;
+  --primary: #0F766E;
+  --primary-soft: #E6F4F1;
+  --jasa: #0369A1;
+  --jasa-soft: #E0F2FE;
+  --kasbon: #92400E;
+  --kasbon-soft: #FEF3C7;
+  --danger: #B91C1C;
+  --danger-soft: #FEE2E2;
+  --text: #0F172A;
+  --text-sec: #475569;
+  --accent-active: #0F766E;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: var(--bg-stage);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.stage {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(15, 118, 110, 0.24), transparent 44%),
+    radial-gradient(circle at 82% 84%, rgba(3, 105, 161, 0.18), transparent 42%),
+    linear-gradient(165deg, #0D1413 0%, #162220 52%, #0F171A 100%);
+  overflow: hidden;
+}
+
+/* Top Progress & Episode Header */
+.top-progress-track {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 8px;
+  background: rgba(255,255,255,0.12);
+  z-index: 60;
+}
+.top-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #14B8A6, #38BDF8);
+}
+
+.episode-header {
+  position: absolute;
+  top: 34px;
+  left: 56px;
+  right: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 30;
+}
+.ep-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.18);
+  color: #F8FAFC;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+.ep-dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: #14B8A6;
+}
+.ep-step-pill {
+  padding: 10px 20px;
+  border-radius: 12px;
+  background: rgba(15, 118, 110, 0.26);
+  border: 1px solid rgba(20, 184, 166, 0.45);
+  color: #CCFBF1;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+/* Phone Mockup Frame (Single Phone Center) */
+.phone-wrap {
+  position: absolute;
+  top: 118px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 720px;
+  height: 1468px;
+  border-radius: 54px;
+  background: #0B0F10;
+  padding: 16px;
+  box-shadow: 0 34px 90px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(255,255,255,0.14);
+  z-index: 10;
+}
+.phone-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 40px;
+  background: var(--canvas);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Status Bar inside Phone */
+.status-bar {
+  height: 44px;
+  padding: 0 26px;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  flex-shrink: 0;
+}
+
+/* AppBar 1:1 Flutter PosShellScreen */
+.app-bar {
+  background: var(--surface);
+  padding: 10px 20px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 4px solid var(--accent-active);
+  flex-shrink: 0;
+}
+.app-bar-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.15;
+}
+.app-bar-sub {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-sec);
+  margin-top: 2px;
+}
+.app-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.conn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid rgba(15, 118, 110, 0.25);
+}
+.conn-pill.offline {
+  background: var(--kasbon-soft);
+  color: var(--kasbon);
+  border-color: rgba(146, 64, 14, 0.35);
+}
+.conn-dot {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Main Content Area */
+.phone-body {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--canvas);
+}
+
+/* Bottom Nav 1:1 Flutter PosShellScreen */
+.bottom-nav {
+  height: 92px;
+  background: var(--surface);
+  border-top: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 10px 8px;
+  flex-shrink: 0;
+}
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: var(--text-sec);
+  font-size: 13px;
+  font-weight: 600;
+  position: relative;
+  height: 100%;
+}
+.nav-item .nav-indicator {
+  width: 34px;
+  height: 4px;
+  border-radius: 3px;
+  background: transparent;
+  margin-bottom: 4px;
+}
+.nav-item.active { font-weight: 800; }
+.nav-item.active.teal { color: var(--primary); }
+.nav-item.active.teal .nav-indicator { background: var(--primary); }
+.nav-item.active.sky { color: var(--jasa); }
+.nav-item.active.sky .nav-indicator { background: var(--jasa); }
+.nav-item.active.amber { color: var(--kasbon); }
+.nav-item.active.amber .nav-indicator { background: var(--kasbon); }
+.nav-item.active.slate { color: var(--text); }
+.nav-item.active.slate .nav-indicator { background: var(--text); }
+
+.nav-scan-btn {
+  width: 82px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--primary);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  letter-spacing: 0.6px;
+  font-weight: 800;
+  box-shadow: 0 6px 16px rgba(15, 118, 110, 0.3);
+}
+
+/* Shared Flutter UI Primitives */
+.tabular { font-variant-numeric: tabular-nums; }
+.panel {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+}
+.strip {
+  background: var(--surface-muted);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+.chip-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+.chip {
+  padding: 9px 16px;
+  border-radius: 12px;
+  background: var(--canvas);
+  border: 1.5px solid var(--border);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+.chip.active-teal { background: var(--primary); border-color: var(--primary); color: #FFF; }
+.chip.active-sky { background: var(--jasa); border-color: var(--jasa); color: #FFF; }
+.chip.active-amber { background: var(--kasbon); border-color: var(--kasbon); color: #FFF; }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.badge-teal { background: var(--primary-soft); color: var(--primary); }
+.badge-sky { background: var(--jasa-soft); color: var(--jasa); }
+.badge-amber { background: var(--kasbon-soft); color: var(--kasbon); }
+.badge-red { background: var(--danger-soft); color: var(--danger); }
+.badge-neutral { background: var(--surface-muted); color: var(--text-sec); }
+
+.btn-primary {
+  width: 100%;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: var(--primary);
+  color: #FFF;
+  font-size: 19px;
+  font-weight: 800;
+  text-align: center;
+}
+.btn-sky { background: var(--jasa); }
+.btn-amber { background: var(--kasbon); }
+.btn-outline {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.input-box {
+  background: var(--surface);
+  border: 1.8px solid var(--border);
+  border-radius: 13px;
+  padding: 12px 14px;
+}
+.input-box.focused {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+}
+.input-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-sec);
+  margin-bottom: 4px;
+}
+.input-val {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+}
+.input-val.placeholder { color: #94A3B8; font-weight: 500; }
+.cursor-blink {
+  display: inline-block;
+  width: 2.5px;
+  height: 22px;
+  background: var(--primary);
+  margin-left: 2px;
+  vertical-align: middle;
+}
+
+/* Product Grid 1:1 Flutter */
+.prod-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 14px 16px;
+}
+.prod-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.prod-card.in-cart {
+  border-color: var(--primary);
+  border-width: 2.2px;
+}
+.prod-thumb {
+  height: 94px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.prod-qty-pill {
+  position: absolute;
+  top: 8px; right: 8px;
+  background: var(--primary);
+  color: #FFF;
+  font-size: 14px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 8px;
+}
+.prod-info {
+  padding: 10px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.prod-name { font-size: 17px; font-weight: 800; color: var(--text); line-height: 1.2; }
+.prod-stock { font-size: 14px; font-weight: 600; color: var(--text-sec); }
+.prod-price { font-size: 18px; font-weight: 800; color: var(--primary); }
+
+/* Sticky Cart Bar */
+.cart-bar {
+  margin-top: auto;
+  background: var(--surface);
+  border-top: 2px solid var(--primary);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Modal Bottom Sheet inside Phone */
+.sheet-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.48);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  z-index: 25;
+}
+.sheet-box {
+  background: var(--surface);
+  border-radius: 28px 28px 0 0;
+  padding: 20px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 92%;
+  overflow: hidden;
+}
+.sheet-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sheet-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+/* Virtual Keyboard / Numpad inside Phone */
+.vk-tray {
+  background: #E2E8F0;
+  padding: 10px 8px 14px;
+  border-top: 1px solid #CBD5E1;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex-shrink: 0;
+}
+.vk-row {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+.vk-key {
+  min-width: 56px;
+  height: 44px;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 0 rgba(15, 23, 42, 0.16);
+}
+.vk-key.wide { min-width: 112px; background: #CBD5E1; font-size: 15px; }
+.vk-key.pressed {
+  background: var(--primary);
+  color: #FFFFFF;
+  transform: scale(0.95);
+}
+
+/* Splash Screen Overlay inside Phone */
+.splash-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #0F766E 0%, #0B5550 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  color: #FFF;
+  z-index: 40;
+}
+.splash-icon {
+  width: 112px; height: 112px;
+  border-radius: 28px;
+  background: rgba(255,255,255,0.16);
+  border: 2px solid rgba(255,255,255,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 52px;
+  font-weight: 800;
+}
+
+/* Scanner Overlay inside Phone */
+.scanner-overlay {
+  position: absolute;
+  inset: 0;
+  background: #0F172A;
+  color: #FFF;
+  display: flex;
+  flex-direction: column;
+  z-index: 35;
+}
+.scanner-viewfinder {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #1E293B 0%, #090D16 75%);
+}
+.scan-frame {
+  width: 440px;
+  height: 250px;
+  border: 4px solid #14B8A6;
+  border-radius: 22px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20, 184, 166, 0.08);
+}
+.scan-laser {
+  position: absolute;
+  left: 16px; right: 16px;
+  height: 4px;
+  background: #2DD4BF;
+  box-shadow: 0 0 14px #2DD4BF;
+}
+.barcode-bars {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 20px;
+  letter-spacing: 3px;
+  color: #E2E8F0;
+  margin-top: 10px;
+}
+
+/* Thermal 58mm Paper */
+.receipt-paper {
+  background: #FFFDF9;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 10px;
+  padding: 18px 18px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 15px;
+  line-height: 1.48;
+  color: #0F172A;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+}
+.receipt-dash {
+  text-align: center;
+  color: #64748B;
+  letter-spacing: 1px;
+  margin: 4px 0;
+}
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Dual Phone Layout (Part 5 Offline Split Screen) */
+.dual-phone-wrap {
+  position: absolute;
+  top: 168px;
+  left: 34px;
+  right: 34px;
+  display: flex;
+  gap: 24px;
+  z-index: 10;
+}
+.mini-phone {
+  flex: 1;
+  height: 1280px;
+  border-radius: 40px;
+  background: #0B0F10;
+  padding: 12px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.48), 0 0 0 2px rgba(255,255,255,0.14);
+}
+.mini-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 30px;
+  background: var(--canvas);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Dynamic Pointer / Spotlight / Arrow Layer (Full 1080x1920) */
+.fx-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 45;
+}
+.spotlight-ring {
+  position: absolute;
+  border-radius: 18px;
+  border: 5px solid #FACC15;
+  box-shadow: 0 0 0 6px rgba(250, 204, 21, 0.25), 0 0 28px rgba(250, 204, 21, 0.55);
+  display: none;
+}
+.tap-ripple {
+  position: absolute;
+  width: 68px;
+  height: 68px;
+  margin-left: -34px;
+  margin-top: -34px;
+  border-radius: 50%;
+  background: rgba(250, 204, 21, 0.35);
+  border: 4px solid #FACC15;
+  display: none;
+}
+.callout-pill {
+  position: absolute;
+  padding: 12px 20px;
+  border-radius: 14px;
+  background: #0F172A;
+  color: #FEF08A;
+  border: 2px solid #FACC15;
+  font-size: 22px;
+  font-weight: 800;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  max-width: 420px;
+  line-height: 1.25;
+  display: none;
+}
+
+/* Intro Bumper Overlay */
+.bumper-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(155deg, #0D1B1A 0%, #0F766E 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px;
+  text-align: center;
+  color: #FFF;
+  z-index: 55;
+}
+.bumper-ep {
+  padding: 10px 24px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.16);
+  border: 1.5px solid rgba(255,255,255,0.3);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  margin-bottom: 24px;
+}
+.bumper-title {
+  font-size: 62px;
+  font-weight: 800;
+  line-height: 1.12;
+  margin-bottom: 20px;
+}
+.bumper-sub {
+  font-size: 28px;
+  font-weight: 600;
+  color: #CCFBF1;
+  line-height: 1.38;
+}
+
+/* CapCut Auto-Caption Bar */
+.caption-wrap {
+  position: absolute;
+  left: 48px;
+  right: 48px;
+  bottom: 52px;
+  display: flex;
+  justify-content: center;
+  z-index: 50;
+}
+.caption-box {
+  background: rgba(15, 23, 42, 0.9);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  border-radius: 20px;
+  padding: 18px 26px;
+  text-align: center;
+  max-width: 980px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  min-height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+.cap-word {
+  font-size: 32px;
+  font-weight: 800;
+  color: #F8FAFC;
+  line-height: 1.24;
+  transition: none;
+}
+.cap-word.active {
+  color: #FACC15;
+  transform: scale(1.06);
+}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="top-progress-track"><div id="top-progress" class="top-progress-fill"></div></div>
+  <div class="episode-header">
+    <div class="ep-badge"><span class="ep-dot"></span><span>PART 3 / 5</span></div>
+    <div id="ep-step-pill" class="ep-step-pill">POS-Syifa V2</div>
+  </div>
+
+  <div id="stage-content"></div>
+
+  <div class="fx-layer">
+    <div id="spotlight-ring" class="spotlight-ring"></div>
+    <div id="tap-ripple" class="tap-ripple"></div>
+    <div id="callout-pill" class="callout-pill"></div>
+    <svg width="1080" height="1920" style="position:absolute;inset:0;overflow:visible;">
+      <path id="arrow-path" d="" fill="none" stroke="#FACC15" stroke-width="6" stroke-linecap="round" />
+      <polygon id="arrow-head" points="0,0 -18,-10 -14,0 -18,10" fill="#FACC15" style="display:none;" />
+    </svg>
+  </div>
+
+  <div id="bumper" class="bumper-overlay">
+    <div class="bumper-ep">PART 3 / 5</div>
+    <div class="bumper-title">Jasa Saldo Multi-Sumber</div>
+    <div class="bumper-sub">Top-Up &amp; Tarik Tunai DANA Terpisah dari Omzet</div>
+  </div>
+
+  <div class="caption-wrap">
+    <div id="caption-box" class="caption-box"></div>
+  </div>
+</div>
+
+<script>
+
+const TIMING_DATA = {"slug": "v2_part3_jasa_saldo", "duration": 77.56, "vo_start": 2.2, "vo_end": 75.46, "mix_wav": "/working_dir/c_c0433bea886374e9/POS-Syifa/video-demo/assets/audio/mix_v2_part3_jasa_saldo.wav", "words": [{"word": "Masuk", "start": 2.2, "end": 2.56}, {"word": "ke", "start": 2.56, "end": 2.704}, {"word": "bagian", "start": 2.704, "end": 3.135}, {"word": "tiga", "start": 3.135, "end": 3.423}, {"word": "dari", "start": 3.423, "end": 3.711}, {"word": "lima,", "start": 3.711, "end": 4.178}, {"word": "menu", "start": 4.178, "end": 4.466}, {"word": "Jasa", "start": 4.466, "end": 4.753}, {"word": "Saldo", "start": 4.753, "end": 5.113}, {"word": "untuk", "start": 5.113, "end": 5.473}, {"word": "Top-Up", "start": 5.473, "end": 5.904}, {"word": "dan", "start": 5.904, "end": 6.12}, {"word": "Tarik", "start": 6.12, "end": 6.48}, {"word": "Tunai", "start": 6.48, "end": 6.839}, {"word": "yang", "start": 6.839, "end": 7.127}, {"word": "terpisah", "start": 7.127, "end": 7.703}, {"word": "rapi", "start": 7.703, "end": 7.99}, {"word": "dari", "start": 7.99, "end": 8.278}, {"word": "omzet", "start": 8.278, "end": 8.638}, {"word": "toko,", "start": 8.638, "end": 9.105}, {"word": "Kak", "start": 9.105, "end": 9.321}, {"word": "Syifa.", "start": 9.321, "end": 10.04}, {"word": "Dari", "start": 10.04, "end": 10.328}, {"word": "Kasir", "start": 10.328, "end": 10.688}, {"word": "Toko,", "start": 10.688, "end": 11.155}, {"word": "kita", "start": 11.155, "end": 11.443}, {"word": "pindah", "start": 11.443, "end": 11.874}, {"word": "ke", "start": 11.874, "end": 12.018}, {"word": "tab", "start": 12.018, "end": 12.234}, {"word": "Jasa", "start": 12.234, "end": 12.522}, {"word": "Saldo", "start": 12.522, "end": 12.882}, {"word": "di", "start": 12.882, "end": 13.025}, {"word": "menu", "start": 13.025, "end": 13.313}, {"word": "bawah,", "start": 13.313, "end": 13.853}, {"word": "warna", "start": 13.853, "end": 14.212}, {"word": "penanda", "start": 14.212, "end": 14.716}, {"word": "langsung", "start": 14.716, "end": 15.291}, {"word": "berubah", "start": 15.291, "end": 15.795}, {"word": "biru", "start": 15.795, "end": 16.082}, {"word": "agar", "start": 16.082, "end": 16.37}, {"word": "kasir", "start": 16.37, "end": 16.73}, {"word": "tidak", "start": 16.73, "end": 17.089}, {"word": "tertukar.", "start": 17.089, "end": 18.024}, {"word": "Pertama,", "start": 18.024, "end": 18.708}, {"word": "pelanggan", "start": 18.708, "end": 19.355}, {"word": "mau", "start": 19.355, "end": 19.571}, {"word": "Top-Up", "start": 19.571, "end": 20.003}, {"word": "DANA", "start": 20.003, "end": 20.29}, {"word": "lima", "start": 20.29, "end": 20.578}, {"word": "puluh", "start": 20.578, "end": 20.938}, {"word": "ribu", "start": 20.938, "end": 21.225}, {"word": "rupiah", "start": 21.225, "end": 21.657}, {"word": "dengan", "start": 21.657, "end": 22.088}, {"word": "biaya", "start": 22.088, "end": 22.448}, {"word": "admin", "start": 22.448, "end": 22.808}, {"word": "dua", "start": 22.808, "end": 23.024}, {"word": "ribu", "start": 23.024, "end": 23.311}, {"word": "rupiah.", "start": 23.311, "end": 24.102}, {"word": "Pilih", "start": 24.102, "end": 24.462}, {"word": "sumber", "start": 24.462, "end": 24.894}, {"word": "saldo", "start": 24.894, "end": 25.253}, {"word": "DANA", "start": 25.253, "end": 25.541}, {"word": "yang", "start": 25.541, "end": 25.829}, {"word": "saldonya", "start": 25.829, "end": 26.404}, {"word": "satu", "start": 26.404, "end": 26.692}, {"word": "juta", "start": 26.692, "end": 26.98}, {"word": "lima", "start": 26.98, "end": 27.267}, {"word": "ratus", "start": 27.267, "end": 27.627}, {"word": "ribu,", "start": 27.627, "end": 28.095}, {"word": "ketik", "start": 28.095, "end": 28.454}, {"word": "pokok", "start": 28.454, "end": 28.814}, {"word": "lima", "start": 28.814, "end": 29.102}, {"word": "puluh", "start": 29.102, "end": 29.461}, {"word": "ribu", "start": 29.461, "end": 29.749}, {"word": "dan", "start": 29.749, "end": 29.965}, {"word": "admin", "start": 29.965, "end": 30.324}, {"word": "dua", "start": 30.324, "end": 30.54}, {"word": "ribu,", "start": 30.54, "end": 31.008}, {"word": "lalu", "start": 31.008, "end": 31.295}, {"word": "pilih", "start": 31.295, "end": 31.655}, {"word": "metode", "start": 31.655, "end": 32.087}, {"word": "bayar", "start": 32.087, "end": 32.446}, {"word": "Tunai.", "start": 32.446, "end": 33.166}, {"word": "Opsi", "start": 33.166, "end": 33.453}, {"word": "Kasbon", "start": 33.453, "end": 33.885}, {"word": "juga", "start": 33.885, "end": 34.173}, {"word": "terlihat", "start": 34.173, "end": 34.748}, {"word": "jelas", "start": 34.748, "end": 35.108}, {"word": "jika", "start": 35.108, "end": 35.395}, {"word": "pelanggan", "start": 35.395, "end": 36.043}, {"word": "bayar", "start": 36.043, "end": 36.402}, {"word": "nanti.", "start": 36.402, "end": 37.122}, {"word": "Sebelum", "start": 37.122, "end": 37.625}, {"word": "simpan,", "start": 37.625, "end": 38.237}, {"word": "kotak", "start": 38.237, "end": 38.596}, {"word": "Preview", "start": 38.596, "end": 39.1}, {"word": "Dampak", "start": 39.1, "end": 39.531}, {"word": "langsung", "start": 39.531, "end": 40.107}, {"word": "menghitung", "start": 40.107, "end": 40.826}, {"word": "otomatis:", "start": 40.826, "end": 41.581}, {"word": "Kas", "start": 41.581, "end": 41.797}, {"word": "Tunai", "start": 41.797, "end": 42.157}, {"word": "naik", "start": 42.157, "end": 42.444}, {"word": "lima", "start": 42.444, "end": 42.732}, {"word": "puluh", "start": 42.732, "end": 43.092}, {"word": "dua", "start": 43.092, "end": 43.308}, {"word": "ribu", "start": 43.308, "end": 43.595}, {"word": "menjadi", "start": 43.595, "end": 44.099}, {"word": "enam", "start": 44.099, "end": 44.387}, {"word": "ratus", "start": 44.387, "end": 44.746}, {"word": "enam", "start": 44.746, "end": 45.034}, {"word": "puluh", "start": 45.034, "end": 45.394}, {"word": "ribu,", "start": 45.394, "end": 45.861}, {"word": "Saldo", "start": 45.861, "end": 46.221}, {"word": "DANA", "start": 46.221, "end": 46.508}, {"word": "turun", "start": 46.508, "end": 46.868}, {"word": "jadi", "start": 46.868, "end": 47.156}, {"word": "satu", "start": 47.156, "end": 47.444}, {"word": "juta", "start": 47.444, "end": 47.731}, {"word": "empat", "start": 47.731, "end": 48.091}, {"word": "ratus", "start": 48.091, "end": 48.451}, {"word": "lima", "start": 48.451, "end": 48.738}, {"word": "puluh", "start": 48.738, "end": 49.098}, {"word": "ribu,", "start": 49.098, "end": 49.565}, {"word": "dan", "start": 49.565, "end": 49.781}, {"word": "Laba", "start": 49.781, "end": 50.069}, {"word": "Jasa", "start": 50.069, "end": 50.357}, {"word": "tercatat", "start": 50.357, "end": 50.932}, {"word": "dua", "start": 50.932, "end": 51.148}, {"word": "ribu", "start": 51.148, "end": 51.436}, {"word": "rupiah.", "start": 51.436, "end": 52.227}, {"word": "Ketuk", "start": 52.227, "end": 52.586}, {"word": "simpan.", "start": 52.586, "end": 53.378}, {"word": "Kedua,", "start": 53.378, "end": 53.917}, {"word": "ganti", "start": 53.917, "end": 54.277}, {"word": "ke", "start": 54.277, "end": 54.421}, {"word": "tab", "start": 54.421, "end": 54.636}, {"word": "Tarik", "start": 54.636, "end": 54.996}, {"word": "Tunai,", "start": 54.996, "end": 55.536}, {"word": "pilih", "start": 55.536, "end": 55.895}, {"word": "DANA,", "start": 55.895, "end": 56.363}, {"word": "ketik", "start": 56.363, "end": 56.722}, {"word": "seratus", "start": 56.722, "end": 57.226}, {"word": "ribu", "start": 57.226, "end": 57.514}, {"word": "rupiah", "start": 57.514, "end": 57.945}, {"word": "dengan", "start": 57.945, "end": 58.377}, {"word": "admin", "start": 58.377, "end": 58.736}, {"word": "tiga", "start": 58.736, "end": 59.024}, {"word": "ribu.", "start": 59.024, "end": 59.672}, {"word": "Preview", "start": 59.672, "end": 60.175}, {"word": "langsung", "start": 60.175, "end": 60.75}, {"word": "membalik", "start": 60.75, "end": 61.326}, {"word": "aliran:", "start": 61.326, "end": 61.937}, {"word": "Saldo", "start": 61.937, "end": 62.297}, {"word": "DANA", "start": 62.297, "end": 62.585}, {"word": "naik", "start": 62.585, "end": 62.872}, {"word": "jadi", "start": 62.872, "end": 63.16}, {"word": "satu", "start": 63.16, "end": 63.448}, {"word": "juta", "start": 63.448, "end": 63.736}, {"word": "lima", "start": 63.736, "end": 64.023}, {"word": "ratus", "start": 64.023, "end": 64.383}, {"word": "lima", "start": 64.383, "end": 64.671}, {"word": "puluh", "start": 64.671, "end": 65.03}, {"word": "ribu,", "start": 65.03, "end": 65.498}, {"word": "Kas", "start": 65.498, "end": 65.714}, {"word": "Tunai", "start": 65.714, "end": 66.073}, {"word": "keluar", "start": 66.073, "end": 66.505}, {"word": "sembilan", "start": 66.505, "end": 67.08}, {"word": "puluh", "start": 67.08, "end": 67.44}, {"word": "tujuh", "start": 67.44, "end": 67.8}, {"word": "ribu", "start": 67.8, "end": 68.087}, {"word": "menjadi", "start": 68.087, "end": 68.591}, {"word": "lima", "start": 68.591, "end": 68.878}, {"word": "ratus", "start": 68.878, "end": 69.238}, {"word": "enam", "start": 69.238, "end": 69.526}, {"word": "puluh", "start": 69.526, "end": 69.885}, {"word": "tiga", "start": 69.885, "end": 70.173}, {"word": "ribu,", "start": 70.173, "end": 70.641}, {"word": "dan", "start": 70.641, "end": 70.857}, {"word": "total", "start": 70.857, "end": 71.216}, {"word": "Laba", "start": 71.216, "end": 71.504}, {"word": "Jasa", "start": 71.504, "end": 71.792}, {"word": "menjadi", "start": 71.792, "end": 72.295}, {"word": "lima", "start": 72.295, "end": 72.583}, {"word": "ribu", "start": 72.583, "end": 72.871}, {"word": "rupiah.", "start": 72.871, "end": 73.662}, {"word": "Semua", "start": 73.662, "end": 74.021}, {"word": "saldo", "start": 74.021, "end": 74.381}, {"word": "pasti", "start": 74.381, "end": 74.741}, {"word": "cocok!", "start": 74.741, "end": 75.46}]};
+window.__HYPERFRAMES_DURATION__ = TIMING_DATA.duration;
+
+function renderCaption(t) {
+  const box = document.getElementById('caption-box');
+  const words = TIMING_DATA.words;
+  if (!words || !words.length) { box.style.visibility = 'hidden'; return; }
+  let activeIdx = -1;
+  for (let i = 0; i < words.length; i++) {
+    if (t >= words[i].start && t <= words[i].end + 0.12) { activeIdx = i; break; }
+  }
+  if (activeIdx === -1) {
+    if (t < words[0].start || t > words[words.length - 1].end + 0.45) {
+      box.style.visibility = 'hidden';
+      return;
+    }
+    for (let i = words.length - 1; i >= 0; i--) {
+      if (t >= words[i].start) { activeIdx = i; break; }
+    }
+  }
+  box.style.visibility = 'visible';
+  const chunkSize = 5;
+  const chunkStart = Math.floor(activeIdx / chunkSize) * chunkSize;
+  const chunk = words.slice(chunkStart, chunkStart + chunkSize);
+  box.innerHTML = chunk.map((w, idx) => {
+    const isAct = (chunkStart + idx) === activeIdx;
+    return `<span class="cap-word ${isAct ? 'active' : ''}">${w.word}</span>`;
+  }).join('');
+}
+
+function typedSlice(fullText, t, startT, endT) {
+  if (t <= startT) return '';
+  if (t >= endT) return fullText;
+  const p = (t - startT) / Math.max(0.01, endT - startT);
+  const n = Math.max(1, Math.min(fullText.length, Math.ceil(p * fullText.length)));
+  return fullText.slice(0, n);
+}
+
+function hidePointer() {
+  document.getElementById('spotlight-ring').style.display = 'none';
+  document.getElementById('tap-ripple').style.display = 'none';
+  document.getElementById('callout-pill').style.display = 'none';
+  document.getElementById('arrow-path').setAttribute('d', '');
+  document.getElementById('arrow-head').style.display = 'none';
+}
+
+function pointToTarget(selector, label, opts = {}) {
+  const el = document.querySelector(selector);
+  if (!el) { hidePointer(); return; }
+  const rect = el.getBoundingClientRect();
+  if (rect.width < 2 || rect.height < 2) { hidePointer(); return; }
+
+  const pad = opts.pad ?? 6;
+  const ring = document.getElementById('spotlight-ring');
+  ring.style.display = 'block';
+  ring.style.left = (rect.left - pad) + 'px';
+  ring.style.top = (rect.top - pad) + 'px';
+  ring.style.width = (rect.width + pad * 2) + 'px';
+  ring.style.height = (rect.height + pad * 2) + 'px';
+
+  const ripple = document.getElementById('tap-ripple');
+  if (opts.tap) {
+    ripple.style.display = 'block';
+    ripple.style.left = (rect.left + rect.width / 2) + 'px';
+    ripple.style.top = (rect.top + rect.height / 2) + 'px';
+    const sc = 0.85 + 0.3 * (opts.tapProgress ?? 0.5);
+    ripple.style.transform = `scale(${sc.toFixed(2)})`;
+  } else {
+    ripple.style.display = 'none';
+  }
+
+  const pill = document.getElementById('callout-pill');
+  const arrowPath = document.getElementById('arrow-path');
+  const arrowHead = document.getElementById('arrow-head');
+  if (!label) {
+    pill.style.display = 'none';
+    arrowPath.setAttribute('d', '');
+    arrowHead.style.display = 'none';
+    return;
+  }
+
+  pill.style.display = 'block';
+  pill.textContent = label;
+  const pillRect = pill.getBoundingClientRect();
+  const pw = pillRect.width || 280;
+  const ph = pillRect.height || 56;
+
+  // Position callout cleanly in open left/right margin or above/below target
+  const targetCx = rect.left + rect.width / 2;
+  const targetCy = rect.top + rect.height / 2;
+  const preferSide = opts.side || (targetCy > 1250 ? 'top' : (targetCx > 540 ? 'left' : 'right'));
+
+  let px, py, sx, sy, ex, ey, cx1, cy1;
+  if (preferSide === 'top') {
+    px = Math.max(36, Math.min(1044 - pw, targetCx - pw / 2));
+    py = Math.max(126, rect.top - ph - (opts.gap ?? 76));
+    sx = px + pw / 2; sy = py + ph;
+    ex = targetCx; ey = rect.top - pad - 4;
+    cx1 = (sx + ex) / 2 + 24; cy1 = (sy + ey) / 2;
+  } else if (preferSide === 'bottom') {
+    px = Math.max(36, Math.min(1044 - pw, targetCx - pw / 2));
+    py = Math.min(1640 - ph, rect.bottom + (opts.gap ?? 70));
+    sx = px + pw / 2; sy = py;
+    ex = targetCx; ey = rect.bottom + pad + 4;
+    cx1 = (sx + ex) / 2 - 24; cy1 = (sy + ey) / 2;
+  } else if (preferSide === 'left') {
+    px = 28;
+    py = Math.max(140, Math.min(1600 - ph, targetCy - ph / 2 - 44));
+    sx = px + pw; sy = py + ph / 2;
+    ex = rect.left - pad - 4; ey = targetCy;
+    cx1 = (sx + ex) / 2; cy1 = sy - 28;
+  } else {
+    px = Math.max(1052 - pw, 620);
+    py = Math.max(140, Math.min(1600 - ph, targetCy - ph / 2 - 44));
+    sx = px; sy = py + ph / 2;
+    ex = rect.right + pad + 4; ey = targetCy;
+    cx1 = (sx + ex) / 2; cy1 = sy - 28;
+  }
+
+  pill.style.left = px + 'px';
+  pill.style.top = py + 'px';
+  arrowPath.setAttribute('d', `M ${sx.toFixed(1)} ${sy.toFixed(1)} Q ${cx1.toFixed(1)} ${cy1.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`);
+  arrowHead.style.display = 'block';
+  const ang = Math.atan2(ey - cy1, ex - cx1) * 180 / Math.PI;
+  arrowHead.setAttribute('transform', `translate(${ex.toFixed(1)}, ${ey.toFixed(1)}) rotate(${ang.toFixed(1)})`);
+}
+
+function buildQwerty(pressedChar) {
+  const rows = [
+    ['Q','W','E','R','T','Y','U','I','O','P'],
+    ['A','S','D','F','G','H','J','K','L'],
+    ['Z','X','C','V','B','N','M','DEL'],
+  ];
+  const p = (pressedChar || '').toUpperCase();
+  return `<div class="vk-tray">` + rows.map(r =>
+    `<div class="vk-row">` + r.map(k =>
+      `<div class="vk-key ${k === 'DEL' ? 'wide' : ''} ${k === p ? 'pressed' : ''}">${k === 'DEL' ? 'Hapus' : k}</div>`
+    ).join('') + `</div>`
+  ).join('') + `</div>`;
+}
+
+function buildNumpad(pressedDigit) {
+  const rows = [['1','2','3'], ['4','5','6'], ['7','8','9'], ['000','0','OK']];
+  return `<div class="vk-tray">` + rows.map(r =>
+    `<div class="vk-row">` + r.map(k =>
+      `<div class="vk-key wide ${k === pressedDigit ? 'pressed' : ''}">${k}</div>`
+    ).join('') + `</div>`
+  ).join('') + `</div>`;
+}
+
+function bottomNavHtml(activeTab) {
+  const cls = (id, tone) => activeTab === id ? `active ${tone}` : '';
+  return `
+  <div class="bottom-nav">
+    <div id="nav-kasir" class="nav-item ${cls('kasir','teal')}"><div class="nav-indicator"></div><div>Kasir Toko</div></div>
+    <div id="nav-jasa" class="nav-item ${cls('jasa','sky')}"><div class="nav-indicator"></div><div>Jasa Saldo</div></div>
+    <div id="nav-scan" class="nav-scan-btn">SCAN</div>
+    <div id="nav-kasbon" class="nav-item ${cls('kasbon','amber')}"><div class="nav-indicator"></div><div>Kasbon</div></div>
+    <div id="nav-laporan" class="nav-item ${cls('laporan','slate')}"><div class="nav-indicator"></div><div>Laporan</div></div>
+  </div>`;
+}
+
+function thumbSvg(kind) {
+  const map = {
+    beras: ['#E6F4F1', '#0F766E', 'BERAS'],
+    minyak: ['#FEF3C7', '#92400E', 'MINYAK'],
+    indomie: ['#FEE2E2', '#B91C1C', 'MIE'],
+    bawang: ['#FCE7F3', '#9D174D', 'BAWANG'],
+    kangkung: ['#DCFCE7', '#166534', 'SAYUR'],
+    lele: ['#E0F2FE', '#0369A1', 'IKAN'],
+    kopi: ['#F1F5F9', '#334155', 'KOPI'],
+  };
+  const [bg, fg, lbl] = map[kind] || ['#EFF2EE', '#0F766E', 'ITEM'];
+  return `<div class="prod-thumb" style="background:${bg};">
+    <div style="width:54px;height:54px;border-radius:14px;background:#FFF;border:2px solid ${fg};display:flex;align-items:center;justify-content:center;color:${fg};font-size:11px;font-weight:800;letter-spacing:0.4px;">${lbl}</div>
+  </div>`;
+}
+
+
+function renderScene(t) {
+  const root = document.getElementById('stage-content');
+  const stepPill = document.getElementById('ep-step-pill');
+
+  // 2.2 - 12.0: Transisi tab Kasir Toko -> Jasa Saldo (accent biru)
+  if (t < 12.0) {
+    const switched = t >= 9.5;
+    stepPill.textContent = '1. Transisi ke Tab Jasa Saldo';
+    root.innerHTML = `<div class="phone-wrap"><div class="phone-screen" style="--accent-active:${switched ? '#0369A1' : '#0F766E'};">
+      <div class="status-bar"><span>09:32</span><span>5G  96%</span></div>
+      <div class="app-bar"><div><div class="app-bar-title">${switched ? 'Jasa Saldo' : 'Kasir Toko'}</div><div class="app-bar-sub">Toko Syifa</div></div><div class="conn-pill"><span class="conn-dot"></span>Online</div></div>
+      <div class="phone-body" style="padding:16px;gap:14px;">
+        <div class="strip">
+          <div style="font-size:18px;font-weight:800;">${switched ? 'Menu Jasa Saldo Aktif' : 'Posisi Awal Setelah Part 2'}</div>
+          <div style="font-size:15px;color:var(--text-sec);margin-top:4px;" class="tabular">Kas Tunai: Rp608.000 | DANA: Rp1.500.000 | BRI: Rp2.000.000</div>
+        </div>
+      </div>
+      ${bottomNavHtml(switched ? 'jasa' : 'kasir')}
+    </div></div>`;
+    pointToTarget('#nav-jasa', 'Ketuk tab Jasa Saldo (Biru)', { side: 'top', tap: t > 8.6 && t < 9.6 });
+    return;
+  }
+
+  // 12.0 - 50.5: Top-Up DANA Rp50.000 + Admin Rp2.000 (Tunai)
+  if (t < 50.5) {
+    const saved = t >= 48.0;
+    const pVal = typedSlice('50000', t, 24.5, 27.5);
+    const aVal = typedSlice('2000', t, 28.0, 29.8);
+    stepPill.textContent = saved ? '2. Top-Up DANA Tersimpan' : '2. Top-Up DANA Rp50.000 + Rp2.000';
+
+    root.innerHTML = `<div class="phone-wrap"><div class="phone-screen" style="--accent-active:#0369A1;">
+      <div class="status-bar"><span>09:33</span><span>5G  96%</span></div>
+      <div class="app-bar"><div><div class="app-bar-title">Jasa Saldo</div><div class="app-bar-sub">Toko Syifa</div></div><div class="conn-pill"><span class="conn-dot"></span>Online</div></div>
+      <div class="phone-body" style="padding:14px 16px;gap:12px;">
+        <div style="display:flex;gap:8px;background:var(--surface-muted);padding:6px;border-radius:14px;border:1.5px solid var(--border);">
+          <div class="chip active-sky" style="flex:1;text-align:center;">Top-Up / Transfer</div>
+          <div class="chip" style="flex:1;text-align:center;background:transparent;border:none;">Tarik Tunai</div>
+        </div>
+        <div id="src-dana-card" class="panel" style="border-color:var(--jasa);background:var(--jasa-soft);display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:18px;font-weight:800;">DANA</span>
+          <span class="tabular" style="font-size:19px;font-weight:800;color:var(--jasa);">${saved ? 'Rp1.450.000' : 'Rp1.500.000'}</span>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <div id="jasa-pokok" class="input-box" style="flex:1;"><div class="input-label">Nominal Pokok (Rp)</div><div class="input-val tabular">${pVal ? 'Rp' + Number(pVal).toLocaleString('id-ID') : '0'}</div></div>
+          <div id="jasa-admin" class="input-box" style="width:220px;"><div class="input-label">Biaya Admin (Rp)</div><div class="input-val tabular">${aVal ? 'Rp' + Number(aVal).toLocaleString('id-ID') : '0'}</div></div>
+        </div>
+        <div id="jasa-pay-row" style="display:flex;gap:8px;">
+          <div class="chip active-teal" style="flex:1;text-align:center;">Tunai</div>
+          <div class="chip" style="flex:1;text-align:center;">Kasbon</div>
+        </div>
+        <div id="jasa-preview-topup" class="strip" style="display:flex;flex-direction:column;gap:8px;">
+          <div style="font-size:16px;font-weight:800;">Preview Dampak Transaksi</div>
+          <div style="display:flex;justify-content:space-between;font-size:16px;"><span>Kas Tunai (akhir Rp660.000)</span><b class="tabular" style="color:var(--primary);">+Rp52.000</b></div>
+          <div style="display:flex;justify-content:space-between;font-size:16px;"><span>Saldo DANA (akhir Rp1.450.000)</span><b class="tabular" style="color:var(--danger);">-Rp50.000</b></div>
+          <div style="display:flex;justify-content:space-between;font-size:16px;"><span>Laba Jasa Saldo</span><b class="tabular" style="color:var(--primary);">+Rp2.000</b></div>
+        </div>
+        <div id="btn-jasa-save-1" class="btn-primary btn-sky">${saved ? 'Tersimpan! Laba Jasa +Rp2.000' : 'Simpan Transaksi Jasa Saldo'}</div>
+      </div>
+      ${bottomNavHtml('jasa')}
+    </div></div>`;
+
+    if (t < 24.0) pointToTarget('#src-dana-card', 'Pilih Sumber Saldo DANA', { side: 'bottom', tap: t > 22.0 });
+    else if (t < 31.0) pointToTarget('#jasa-pokok', 'Pokok Rp50.000 + Admin Rp2.000', { side: 'bottom' });
+    else if (t < 36.0) pointToTarget('#jasa-pay-row', 'Tunai dipilih (Kasbon juga siap)', { side: 'top', gap: 44 });
+    else if (t < 46.5) pointToTarget('#jasa-preview-topup', 'Kas +Rp52rb, DANA -Rp50rb', { side: 'top' });
+    else if (!saved) pointToTarget('#btn-jasa-save-1', 'Simpan Top-Up DANA', { side: 'top', tap: t > 47.4 });
+    else hidePointer();
+    return;
+  }
+
+  // 50.5 - end: Tarik Tunai DANA Rp100.000 + Admin Rp3.000 -> Kas Tunai Rp563.000, DANA Rp1.550.000, Laba Rp5.000
+  const saved2 = t >= 70.0;
+  stepPill.textContent = saved2 ? '4. Semua Saldo Cocok!' : '3. Tarik Tunai Rp100.000 + Rp3.000';
+  root.innerHTML = `<div class="phone-wrap"><div class="phone-screen" style="--accent-active:#0369A1;">
+    <div class="status-bar"><span>09:34</span><span>5G  96%</span></div>
+    <div class="app-bar"><div><div class="app-bar-title">Jasa Saldo</div><div class="app-bar-sub">Toko Syifa</div></div><div class="conn-pill"><span class="conn-dot"></span>Online</div></div>
+    <div class="phone-body" style="padding:14px 16px;gap:12px;">
+      <div style="display:flex;gap:8px;background:var(--surface-muted);padding:6px;border-radius:14px;border:1.5px solid var(--border);">
+        <div class="chip" style="flex:1;text-align:center;background:transparent;border:none;">Top-Up / Transfer</div>
+        <div id="tab-tarik-tunai" class="chip active-sky" style="flex:1;text-align:center;">Tarik Tunai</div>
+      </div>
+      <div class="panel" style="border-color:var(--jasa);background:var(--jasa-soft);display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:18px;font-weight:800;">DANA</span>
+        <span class="tabular" style="font-size:19px;font-weight:800;color:var(--jasa);">${saved2 ? 'Rp1.550.000' : 'Rp1.450.000'}</span>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <div class="input-box" style="flex:1;"><div class="input-label">Nominal Tarik Tunai</div><div class="input-val tabular">Rp100.000</div></div>
+        <div class="input-box" style="width:220px;"><div class="input-label">Biaya Admin</div><div class="input-val tabular">Rp3.000</div></div>
+      </div>
+      <div id="jasa-preview-tarik" class="strip" style="display:flex;flex-direction:column;gap:8px;">
+        <div style="font-size:16px;font-weight:800;">Preview Dampak (Aliran Terbalik)</div>
+        <div style="display:flex;justify-content:space-between;font-size:16px;"><span>Saldo DANA (akhir Rp1.550.000)</span><b class="tabular" style="color:var(--jasa);">+Rp100.000</b></div>
+        <div style="display:flex;justify-content:space-between;font-size:16px;"><span>Kas Tunai (akhir Rp563.000)</span><b class="tabular" style="color:var(--danger);">-Rp97.000</b></div>
+        <div style="display:flex;justify-content:space-between;font-size:16px;"><span>Total Laba Jasa Hari Ini</span><b class="tabular" style="color:var(--primary);">Rp5.000</b></div>
+      </div>
+      <div id="btn-jasa-save-2" class="btn-primary btn-sky">${saved2 ? 'Tersimpan! Kas Rp563.000 | DANA Rp1.550.000' : 'Simpan Tarik Tunai'}</div>
+    </div>
+    ${bottomNavHtml('jasa')}
+  </div></div>`;
+
+  if (t < 55.5) pointToTarget('#tab-tarik-tunai', 'Ganti ke Tarik Tunai', { side: 'bottom', tap: t < 53.0 });
+  else if (t < 68.5) pointToTarget('#jasa-preview-tarik', 'DANA +Rp100rb, Kas -Rp97rb', { side: 'top' });
+  else if (!saved2) pointToTarget('#btn-jasa-save-2', 'Simpan Tarik Tunai', { side: 'top', tap: true });
+  else hidePointer();
+}
+
+
+window.__HYPERFRAMES_SEEK__ = function(t) {
+  const dur = TIMING_DATA.duration || 75;
+  document.getElementById('top-progress').style.width = Math.min(100, (t / dur) * 100).toFixed(2) + '%';
+  const bumper = document.getElementById('bumper');
+  if (t < 2.2) {
+    bumper.style.display = 'flex';
+    bumper.style.opacity = t > 1.85 ? String(Math.max(0, (2.2 - t) / 0.35)) : '1';
+    hidePointer();
+  } else {
+    bumper.style.display = 'none';
+    renderScene(t);
+  }
+  renderCaption(t);
+};
+
+window.__HYPERFRAMES_SEEK__(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, initial-scale=1.0">
+<title>Ep 3: Kasir Cepat, Curah Desimal, Tahan Nota, Struk & PIN</title>
+<style>
+:root {
+  --teal: #0F766E; --teal-soft: #E6F4F2;
+  --sky: #0369A1; --sky-soft: #E0F2FE;
+  --amber: #92400E; --amber-soft: #FEF3C7;
+  --slate: #0F172A; --ink: #0F172A;
+  --muted: #64748B; --canvas: #F8FAFC;
+  --white: #FFFFFF; --line: #E2E8F0;
+  --danger: #DC2626; --danger-soft: #FEE2E2;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 1080px; height: 1920px; overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(circle at 20% 8%, #132A2E 0%, #0B141A 55%, #070C10 100%);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+.stage {
+  width: 1080px; height: 1920px; position: relative;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 34px 40px 40px;
+}
+.progress-track { position: absolute; top: 0; left: 0; right: 0; height: 8px; background: rgba(255,255,255,0.12); }
+.progress-fill { height: 100%; width: 0%; background: #2DD4BF; }
+
+.hud-top {
+  width: 960px; display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 20px;
+}
+.ep-pill {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 11px 24px; border-radius: 999px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 2px solid rgba(45, 212, 191, 0.5);
+  color: #F8FAFC; font-size: 24px; font-weight: 800; letter-spacing: 0.03em;
+}
+.ep-dot { width: 14px; height: 14px; border-radius: 50%; background: #2DD4BF; }
+.step-pill {
+  padding: 11px 22px; border-radius: 999px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 2px solid rgba(255,255,255,0.22);
+  color: #E2E8F0; font-size: 22px; font-weight: 700;
+}
+
+/* Phone Shell 760 x 1460 */
+.phone {
+  width: 760px; height: 1460px;
+  background: var(--canvas);
+  border-radius: 60px;
+  border: 14px solid #0F172A;
+  box-shadow: 0 36px 90px rgba(0,0,0,0.58), 0 0 0 2px rgba(255,255,255,0.14);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  position: relative;
+}
+.statusbar {
+  height: 54px; padding: 12px 34px 0;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 21px; font-weight: 800; background: var(--white);
+  flex-shrink: 0; z-index: 40;
+}
+.notch { width: 140px; height: 28px; border-radius: 999px; background: #0F172A; }
+
+.top-tabs {
+  position: relative; display: grid; grid-template-columns: repeat(4, 1fr);
+  background: var(--white); border-bottom: 3.5px solid var(--slate);
+  padding: 8px 14px 0; flex-shrink: 0; z-index: 35;
+}
+.ttab {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 13px 6px 15px; font-size: 22px; font-weight: 800; color: var(--muted);
+}
+.ttab svg { width: 24px; height: 24px; flex-shrink: 0; }
+.ttab.act-teal { color: var(--teal); }
+.ttab.act-sky { color: var(--sky); }
+.ttab.act-amber { color: var(--amber); }
+.ttab.act-slate { color: var(--slate); }
+.tab-slider {
+  position: absolute; bottom: -2px; height: 6px; width: 22%;
+  border-radius: 999px; background: var(--teal);
+}
+
+.viewport {
+  flex: 1; position: relative; overflow: hidden; background: var(--canvas);
+}
+.layer {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  background: var(--canvas);
+  will-change: transform, opacity;
+}
+.scroll-area {
+  flex: 1; padding: 18px 22px;
+  display: flex; flex-direction: column; gap: 14px;
+  overflow: hidden;
+}
+.thumb-dock {
+  background: var(--white); border-top: 3.5px solid var(--slate);
+  padding: 16px 20px 22px; display: flex; gap: 14px; align-items: center; flex-shrink: 0;
+}
+
+/* Neo-Brutalism Lite Primitives */
+.card {
+  background: var(--white); border: 3px solid var(--slate);
+  border-radius: 22px; padding: 16px 18px;
+  box-shadow: 5px 5px 0 var(--slate);
+}
+.card-flat {
+  background: var(--white); border: 2.5px solid var(--slate);
+  border-radius: 18px; padding: 14px 16px;
+}
+.inp {
+  background: var(--white); border: 3px solid var(--slate);
+  border-radius: 16px; padding: 12px 16px;
+}
+.pill {
+  border: 2.5px solid var(--slate); background: var(--white);
+  border-radius: 999px; padding: 7px 16px;
+  font-size: 19px; font-weight: 800;
+  box-shadow: 3px 3px 0 var(--slate);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.info-tag {
+  border: 2px solid #CBD5E1; background: var(--canvas);
+  border-radius: 12px; padding: 6px 13px;
+  font-size: 18px; font-weight: 700; color: var(--ink);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.btn-act {
+  border: 3px solid var(--slate); background: var(--white);
+  border-radius: 15px; padding: 10px 16px;
+  font-size: 19px; font-weight: 800; color: var(--ink);
+  box-shadow: 4px 4px 0 var(--slate);
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+}
+.btn-solid {
+  border: 3px solid var(--slate); border-radius: 18px;
+  padding: 16px 20px; font-weight: 800; font-size: 22px;
+  text-align: center; color: var(--white);
+  box-shadow: 5px 5px 0 var(--slate);
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+}
+
+.row { display: flex; align-items: center; }
+.between { display: flex; align-items: center; justify-content: space-between; }
+.g8 { gap: 8px; } .g12 { gap: 12px; } .g16 { gap: 16px; }
+.bold { font-weight: 800; } .semi { font-weight: 700; }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); font-size: 19px; }
+.lbl { color: var(--muted); font-size: 17px; font-weight: 700; }
+.h2 { font-size: 26px; font-weight: 900; letter-spacing: -0.02em; }
+.h3 { font-size: 22px; font-weight: 800; }
+.big { font-size: 32px; font-weight: 900; }
+.teal { color: var(--teal); } .sky { color: var(--sky); }
+.amber { color: var(--amber); } .danger { color: var(--danger); }
+
+/* Modals & Thermal Paper */
+.modal-backdrop {
+  position: absolute; inset: 0; background: rgba(15, 23, 42, 0.56);
+  display: flex; flex-direction: column; justify-content: flex-end; z-index: 45;
+}
+.sheet-modal {
+  background: var(--white); border-top: 4px solid var(--slate);
+  border-radius: 34px 34px 0 0; padding: 18px 24px 28px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.drag-bar { width: 84px; height: 8px; border-radius: 999px; background: #94A3B8; margin: 0 auto 4px; }
+.receipt-paper {
+  background: #FFFFFF; border: 3px dashed var(--slate);
+  border-radius: 18px; padding: 18px 20px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 20px; line-height: 1.5;
+  overflow: hidden;
+}
+
+/* Push notification banner */
+.notif-banner {
+  position: absolute; top: 64px; left: 20px; right: 20px; z-index: 60;
+  background: #0F172A; color: #FFFFFF;
+  border: 3px solid #2DD4BF; border-radius: 24px;
+  padding: 18px 20px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+}
+
+/* Tactile Touch Ring & Tap Ripple */
+.touch-cursor {
+  position: absolute; z-index: 90; pointer-events: none;
+  width: 66px; height: 66px; margin-left: -33px; margin-top: -33px;
+  border-radius: 50%;
+  background: rgba(45, 212, 191, 0.28);
+  border: 4px solid #0F766E;
+  box-shadow: 0 0 0 6px rgba(255,255,255,0.65), 0 8px 20px rgba(15,23,42,0.28);
+  display: flex; align-items: center; justify-content: center;
+}
+.touch-dot {
+  width: 16px; height: 16px; border-radius: 50%; background: #0F766E;
+}
+.touch-ripple {
+  position: absolute; z-index: 89; pointer-events: none;
+  width: 72px; height: 72px; margin-left: -36px; margin-top: -36px;
+  border-radius: 50%; border: 5px solid #0F766E;
+  opacity: 0;
+}
+
+/* Intro / Outro Overlay */
+.intro-card, .outro-card {
+  position: absolute; inset: 0; z-index: 80;
+  background: linear-gradient(155deg, #0F172A 0%, #0F766E 100%);
+  color: #FFFFFF; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  padding: 48px; gap: 22px;
+}
+.intro-badge {
+  padding: 10px 24px; border-radius: 999px;
+  background: rgba(255,255,255,0.16); border: 2px solid #2DD4BF;
+  font-size: 22px; font-weight: 800; letter-spacing: 0.05em;
+}
+.intro-title { font-size: 46px; font-weight: 900; line-height: 1.18; }
+.intro-sub { font-size: 24px; color: #CCFBF1; font-weight: 600; max-width: 600px; line-height: 1.4; }
+
+/* Bottom Dynamic Word Captions */
+.caption-box {
+  width: 960px; min-height: 168px; margin-top: 24px;
+  padding: 18px 28px; border-radius: 26px;
+  background: rgba(15, 23, 42, 0.88);
+  border: 2.5px solid rgba(45, 212, 191, 0.35);
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  color: #F8FAFC; font-size: 30px; font-weight: 800; line-height: 1.38;
+}
+.cap-word { display: inline-block; margin: 0 5px; color: #CBD5E1; }
+.cap-word.active { color: #2DD4BF; transform: scale(1.06); }
+.cap-word.past { color: #FFFFFF; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="progress-track"><div class="progress-fill" id="prog"></div></div>
+  <div class="hud-top">
+    <div class="ep-pill"><span class="ep-dot"></span><span>EP 3 / 7 &middot; POS-SYIFA</span></div>
+    <div class="step-pill" id="stepPill">Kasir · Curah Desimal, Tahan & Struk</div>
+  </div>
+  <div class="phone">
+    <div class="statusbar"><span>09:15</span><div class="notch"></div><span>5G 98%</span></div>
+    <div id="tabsHost"></div>
+    <div class="viewport" id="vp"></div>
+    <div class="intro-card" id="introCard">
+      <div class="intro-badge">EP 3 / 7 &middot; HYBRID 08+05</div>
+      <div class="intro-title">Kasir Cepat, Curah Desimal, Tahan Nota, Struk & PIN</div>
+      <div class="intro-sub">Toko Syifa &middot; Offline-First POS &middot; 33 Layar Terpadu</div>
+    </div>
+    <div class="outro-card" id="outroCard" style="opacity:0;pointer-events:none;">
+      <div class="intro-badge">POS-SYIFA &middot; SIAP PAKAI</div>
+      <div class="intro-title">Toko Syifa Lebih Rapi, Cepat &amp; Aman</div>
+      <div class="intro-sub">Offline-First &middot; Auto-Sync Cloud &middot; Cetak 58mm &amp; WhatsApp</div>
+    </div>
+  </div>
+  <div class="caption-box" id="capBox"></div>
+</div>
+<script>
+const DURATION = 66.61;
+const SCENES = [{"idx": 0, "start": 1.3, "end": 12.2, "text": "Saat melayani pembeli, tombol Scan di bagian bawah langsung membuka kamera. Arahkan ke barcode Beras dan Minyak, bunyi bip, barang otomatis masuk keranjang dan totalnya langsung terhitung."}, {"idx": 1, "start": 12.2, "end": 28.52, "text": "Untuk barang curah seperti Bawang Merah, ada tombol timbangan cepat seperempat, setengah, atau satu kilo. Kalau beratnya tanggung, cukup ketik angka desimal misalnya nol koma tiga lima kilo, harganya terhitung otomatis sesuai katalog tanpa merusak harga satuan."}, {"idx": 2, "start": 28.52, "end": 39.08, "text": "Pembeli masih ambil barang tambahan? Klik Tahan Nota. Keranjangnya disimpan sementara tanpa memotong stok, jadi kasir bisa langsung melayani pembeli di belakangnya tanpa antrean macet."}, {"idx": 3, "start": 39.08, "end": 53.28, "text": "Kalau ada tawar-menawar, potongan masuk rapi ke kolom Diskon tiga ribu, total jadi seratus lima ribu. Begitu dibayar, pratinjau struk lima puluh delapan milimeter langsung muncul untuk dicetak, atau tekan Kirim WA kalau pembeli mau struk digital."}, {"idx": 4, "start": 53.28, "end": 64.41, "text": "Semua transaksi terekam di Riwayat lengkap dengan nama kasir dan perangkatnya. Dan kalau kasir mencoba membatalkan nota, sistem langsung meminta PIN pemilik dulu supaya tidak ada celah kecurangan."}];
+const WORDS = [{"w": "Saat", "s": 1.3, "e": 1.569}, {"w": "melayani", "s": 1.569, "e": 2.107}, {"w": "pembeli,", "s": 2.107, "e": 2.646}, {"w": "tombol", "s": 2.646, "e": 3.049}, {"w": "Scan", "s": 3.049, "e": 3.319}, {"w": "di", "s": 3.319, "e": 3.453}, {"w": "bagian", "s": 3.453, "e": 3.857}, {"w": "bawah", "s": 3.857, "e": 4.193}, {"w": "langsung", "s": 4.193, "e": 4.731}, {"w": "membuka", "s": 4.731, "e": 5.202}, {"w": "kamera.", "s": 5.202, "e": 5.673}, {"w": "Arahkan", "s": 5.673, "e": 6.144}, {"w": "ke", "s": 6.144, "e": 6.279}, {"w": "barcode", "s": 6.279, "e": 6.75}, {"w": "Beras", "s": 6.75, "e": 7.086}, {"w": "dan", "s": 7.086, "e": 7.288}, {"w": "Minyak,", "s": 7.288, "e": 7.759}, {"w": "bunyi", "s": 7.759, "e": 8.096}, {"w": "bip,", "s": 8.096, "e": 8.365}, {"w": "barang", "s": 8.365, "e": 8.769}, {"w": "otomatis", "s": 8.769, "e": 9.307}, {"w": "masuk", "s": 9.307, "e": 9.643}, {"w": "keranjang", "s": 9.643, "e": 10.249}, {"w": "dan", "s": 10.249, "e": 10.451}, {"w": "totalnya", "s": 10.451, "e": 10.989}, {"w": "langsung", "s": 10.989, "e": 11.527}, {"w": "terhitung.", "s": 11.527, "e": 12.2}, {"w": "Untuk", "s": 12.2, "e": 12.563}, {"w": "barang", "s": 12.563, "e": 12.998}, {"w": "curah", "s": 12.998, "e": 13.361}, {"w": "seperti", "s": 13.361, "e": 13.868}, {"w": "Bawang", "s": 13.868, "e": 14.303}, {"w": "Merah,", "s": 14.303, "e": 14.739}, {"w": "ada", "s": 14.739, "e": 14.956}, {"w": "tombol", "s": 14.956, "e": 15.391}, {"w": "timbangan", "s": 15.391, "e": 16.044}, {"w": "cepat", "s": 16.044, "e": 16.407}, {"w": "seperempat,", "s": 16.407, "e": 17.205}, {"w": "setengah,", "s": 17.205, "e": 17.858}, {"w": "atau", "s": 17.858, "e": 18.148}, {"w": "satu", "s": 18.148, "e": 18.438}, {"w": "kilo.", "s": 18.438, "e": 18.801}, {"w": "Kalau", "s": 18.801, "e": 19.163}, {"w": "beratnya", "s": 19.163, "e": 19.743}, {"w": "tanggung,", "s": 19.743, "e": 20.396}, {"w": "cukup", "s": 20.396, "e": 20.759}, {"w": "ketik", "s": 20.759, "e": 21.122}, {"w": "angka", "s": 21.122, "e": 21.484}, {"w": "desimal", "s": 21.484, "e": 21.992}, {"w": "misalnya", "s": 21.992, "e": 22.572}, {"w": "nol", "s": 22.572, "e": 22.79}, {"w": "koma", "s": 22.79, "e": 23.08}, {"w": "tiga", "s": 23.08, "e": 23.37}, {"w": "lima", "s": 23.37, "e": 23.66}, {"w": "kilo,", "s": 23.66, "e": 24.023}, {"w": "harganya", "s": 24.023, "e": 24.603}, {"w": "terhitung", "s": 24.603, "e": 25.256}, {"w": "otomatis", "s": 25.256, "e": 25.836}, {"w": "sesuai", "s": 25.836, "e": 26.271}, {"w": "katalog", "s": 26.271, "e": 26.779}, {"w": "tanpa", "s": 26.779, "e": 27.142}, {"w": "merusak", "s": 27.142, "e": 27.65}, {"w": "harga", "s": 27.65, "e": 28.012}, {"w": "satuan.", "s": 28.012, "e": 28.52}, {"w": "Pembeli", "s": 28.52, "e": 28.982}, {"w": "masih", "s": 28.982, "e": 29.312}, {"w": "ambil", "s": 29.312, "e": 29.642}, {"w": "barang", "s": 29.642, "e": 30.038}, {"w": "tambahan?", "s": 30.038, "e": 30.632}, {"w": "Klik", "s": 30.632, "e": 30.896}, {"w": "Tahan", "s": 30.896, "e": 31.226}, {"w": "Nota.", "s": 31.226, "e": 31.556}, {"w": "Keranjangnya", "s": 31.556, "e": 32.348}, {"w": "disimpan", "s": 32.348, "e": 32.876}, {"w": "sementara", "s": 32.876, "e": 33.47}, {"w": "tanpa", "s": 33.47, "e": 33.8}, {"w": "memotong", "s": 33.8, "e": 34.328}, {"w": "stok,", "s": 34.328, "e": 34.658}, {"w": "jadi", "s": 34.658, "e": 34.922}, {"w": "kasir", "s": 34.922, "e": 35.252}, {"w": "bisa", "s": 35.252, "e": 35.516}, {"w": "langsung", "s": 35.516, "e": 36.044}, {"w": "melayani", "s": 36.044, "e": 36.572}, {"w": "pembeli", "s": 36.572, "e": 37.034}, {"w": "di", "s": 37.034, "e": 37.166}, {"w": "belakangnya", "s": 37.166, "e": 37.892}, {"w": "tanpa", "s": 37.892, "e": 38.222}, {"w": "antrean", "s": 38.222, "e": 38.684}, {"w": "macet.", "s": 38.684, "e": 39.08}, {"w": "Kalau", "s": 39.08, "e": 39.418}, {"w": "ada", "s": 39.418, "e": 39.621}, {"w": "tawar-menawar,", "s": 39.621, "e": 40.568}, {"w": "potongan", "s": 40.568, "e": 41.109}, {"w": "masuk", "s": 41.109, "e": 41.447}, {"w": "rapi", "s": 41.447, "e": 41.717}, {"w": "ke", "s": 41.717, "e": 41.852}, {"w": "kolom", "s": 41.852, "e": 42.19}, {"w": "Diskon", "s": 42.19, "e": 42.596}, {"w": "tiga", "s": 42.596, "e": 42.867}, {"w": "ribu,", "s": 42.867, "e": 43.205}, {"w": "total", "s": 43.205, "e": 43.543}, {"w": "jadi", "s": 43.543, "e": 43.813}, {"w": "seratus", "s": 43.813, "e": 44.287}, {"w": "lima", "s": 44.287, "e": 44.557}, {"w": "ribu.", "s": 44.557, "e": 44.895}, {"w": "Begitu", "s": 44.895, "e": 45.301}, {"w": "dibayar,", "s": 45.301, "e": 45.842}, {"w": "pratinjau", "s": 45.842, "e": 46.45}, {"w": "struk", "s": 46.45, "e": 46.789}, {"w": "lima", "s": 46.789, "e": 47.059}, {"w": "puluh", "s": 47.059, "e": 47.397}, {"w": "delapan", "s": 47.397, "e": 47.87}, {"w": "milimeter", "s": 47.87, "e": 48.479}, {"w": "langsung", "s": 48.479, "e": 49.02}, {"w": "muncul", "s": 49.02, "e": 49.426}, {"w": "untuk", "s": 49.426, "e": 49.764}, {"w": "dicetak,", "s": 49.764, "e": 50.305}, {"w": "atau", "s": 50.305, "e": 50.575}, {"w": "tekan", "s": 50.575, "e": 50.913}, {"w": "Kirim", "s": 50.913, "e": 51.251}, {"w": "WA", "s": 51.251, "e": 51.387}, {"w": "kalau", "s": 51.387, "e": 51.725}, {"w": "pembeli", "s": 51.725, "e": 52.198}, {"w": "mau", "s": 52.198, "e": 52.401}, {"w": "struk", "s": 52.401, "e": 52.739}, {"w": "digital.", "s": 52.739, "e": 53.28}, {"w": "Semua", "s": 53.28, "e": 53.609}, {"w": "transaksi", "s": 53.609, "e": 54.202}, {"w": "terekam", "s": 54.202, "e": 54.663}, {"w": "di", "s": 54.663, "e": 54.795}, {"w": "Riwayat", "s": 54.795, "e": 55.256}, {"w": "lengkap", "s": 55.256, "e": 55.717}, {"w": "dengan", "s": 55.717, "e": 56.112}, {"w": "nama", "s": 56.112, "e": 56.375}, {"w": "kasir", "s": 56.375, "e": 56.705}, {"w": "dan", "s": 56.705, "e": 56.902}, {"w": "perangkatnya.", "s": 56.902, "e": 57.758}, {"w": "Dan", "s": 57.758, "e": 57.956}, {"w": "kalau", "s": 57.956, "e": 58.285}, {"w": "kasir", "s": 58.285, "e": 58.614}, {"w": "mencoba", "s": 58.614, "e": 59.076}, {"w": "membatalkan", "s": 59.076, "e": 59.8}, {"w": "nota,", "s": 59.8, "e": 60.129}, {"w": "sistem", "s": 60.129, "e": 60.524}, {"w": "langsung", "s": 60.524, "e": 61.051}, {"w": "meminta", "s": 61.051, "e": 61.512}, {"w": "PIN", "s": 61.512, "e": 61.71}, {"w": "pemilik", "s": 61.71, "e": 62.171}, {"w": "dulu", "s": 62.171, "e": 62.434}, {"w": "supaya", "s": 62.434, "e": 62.829}, {"w": "tidak", "s": 62.829, "e": 63.159}, {"w": "ada", "s": 63.159, "e": 63.356}, {"w": "celah", "s": 63.356, "e": 63.686}, {"w": "kecurangan.", "s": 63.686, "e": 64.41}];
+window.__HYPERFRAMES_DURATION__ = DURATION;
+
+const IC = {
+  store: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l2-5h14l2 5"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/></svg>',
+  wallet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M16 12h4"/></svg>',
+  receipt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>',
+  chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+  scan: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M20 7V5a1 1 0 0 0-1-1h-2M4 17v2a1 1 0 0 0 1 1h2M20 17v2a1 1 0 0 1-1 1h-2M5 12h14"/></svg>',
+  printer: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>',
+  wa: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5z"/></svg>',
+  trash: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>',
+  user: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>',
+  gear: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>'
+};
+
+const clamp = (x, a=0, b=1) => Math.max(a, Math.min(b, x));
+const invLerp = (t, t0, t1) => clamp((t - t0) / Math.max(0.0001, t1 - t0));
+const easeOut = u => 1 - Math.pow(1 - clamp(u), 3);
+const easeInOut = u => { u = clamp(u); return u < 0.5 ? 4*u*u*u : 1 - Math.pow(-2*u+2, 3)/2; };
+const spring = u => {
+  u = clamp(u);
+  const c1 = 1.70158, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2);
+};
+const fmtRp = n => 'Rp' + Math.round(n).toLocaleString('id-ID');
+const rollRp = (a, b, u) => fmtRp(a + (b - a) * easeOut(u));
+const typeStr = (str, u) => str.slice(0, Math.floor(clamp(u) * (str.length + 0.001)));
+
+function pressStyle(t, tapT, dur=0.28) {
+  if (t < tapT || t > tapT + dur) return '';
+  const u = (t - tapT) / dur;
+  const down = u < 0.42 ? easeOut(u / 0.42) : 1 - spring((u - 0.42) / 0.58);
+  const d = Math.max(0, down);
+  const px = (3.5 * d).toFixed(1);
+  const sh = (5 * (1 - d)).toFixed(1);
+  return `transform:translate(${px}px,${px}px) scale(${(1 - 0.025*d).toFixed(3)});box-shadow:${sh}px ${sh}px 0 var(--slate);`;
+}
+
+function popStyle(t, t0, dur=0.38) {
+  const u = invLerp(t, t0, t0 + dur);
+  const s = 0.86 + 0.14 * spring(u);
+  const o = easeOut(u * 1.4);
+  return `opacity:${o.toFixed(3)};transform:scale(${s.toFixed(3)});`;
+}
+
+function staggerStyle(t, t0, idx, step=0.055) {
+  const u = invLerp(t, t0 + idx * step, t0 + idx * step + 0.34);
+  const y = 26 * (1 - spring(u));
+  const o = easeOut(u * 1.5);
+  return `opacity:${o.toFixed(3)};transform:translateY(${y.toFixed(1)}px);`;
+}
+
+function renderTopTabs(activeIdx, prevIdx, transU) {
+  const colors = ['#0F766E', '#0369A1', '#92400E', '#0F172A'];
+  const cls = ['act-teal', 'act-sky', 'act-amber', 'act-slate'];
+  const pos = (prevIdx + (activeIdx - prevIdx) * spring(transU));
+  const leftPct = (pos * 25 + 1.5).toFixed(2);
+  const col = colors[activeIdx];
+  return `
+    <div class="top-tabs">
+      <div class="ttab ${activeIdx===0?cls[0]:''}">${IC.store}<span>Toko</span></div>
+      <div class="ttab ${activeIdx===1?cls[1]:''}">${IC.wallet}<span>Saldo</span></div>
+      <div class="ttab ${activeIdx===2?cls[2]:''}">${IC.receipt}<span>Kasbon</span></div>
+      <div class="ttab ${activeIdx===3?cls[3]:''}">${IC.chart}<span>Laporan</span></div>
+      <div class="tab-slider" style="left:${leftPct}%;background:${col};"></div>
+    </div>
+  `;
+}
+
+function renderLaporanSub(active) {
+  const items = [
+    ['ringkasan', 'Ringkasan'], ['rekap', 'Rekap'], ['audit', 'Audit'],
+    ['tutupkas', 'Tutup Kas'], ['atur', 'Atur']
+  ];
+  return `<div class="row g8" style="flex-wrap:wrap;">` + items.map(([k, l]) =>
+    `<span class="pill" style="${active===k?'background:var(--slate);color:#fff;':''}padding:6px 13px;font-size:17px;">${k==='atur'?IC.gear+' ':''}${l}</span>`
+  ).join('') + `</div>`;
+}
+
+function renderTokoSub(active) {
+  const items = [['katalog','Katalog'],['riwayat','Riwayat (4)'],['produk','Produk']];
+  return `<div class="row g8">` + items.map(([k, l]) =>
+    `<span class="pill" style="${active===k?'background:var(--teal);color:#fff;':''}">${l}</span>`
+  ).join('') + `</div>`;
+}
+
+function renderTouch(t, pts) {
+  // pts: [{t, x, y, tap}]
+  if (!pts || !pts.length) return '';
+  if (t < pts[0].t - 0.5 || t > pts[pts.length-1].t + 1.1) return '';
+  let x = pts[0].x, y = pts[0].y, tapAge = 99;
+  for (let i = 0; i < pts.length; i++) {
+    if (pts[i].tap && t >= pts[i].t && t - pts[i].t < tapAge) tapAge = t - pts[i].t;
+    if (i < pts.length - 1 && t >= pts[i].t && t <= pts[i+1].t) {
+      const dur = pts[i+1].t - pts[i].t;
+      const moveStart = Math.max(pts[i].t + 0.25, pts[i+1].t - 0.55);
+      const u = easeInOut(invLerp(t, moveStart, pts[i+1].t));
+      x = pts[i].x + (pts[i+1].x - pts[i].x) * u;
+      y = pts[i].y + (pts[i+1].y - pts[i].y) * u;
+      break;
+    } else if (t > pts[pts.length-1].t) {
+      x = pts[pts.length-1].x; y = pts[pts.length-1].y;
+    }
+  }
+  const tapScale = tapAge < 0.22 ? (1 - 0.22 * Math.sin((tapAge / 0.22) * Math.PI)) : 1;
+  let ripple = '';
+  if (tapAge < 0.45) {
+    const ru = tapAge / 0.45;
+    ripple = `<div class="touch-ripple" style="left:${x}px;top:${y}px;transform:scale(${(0.5 + 1.6*easeOut(ru)).toFixed(2)});opacity:${(0.85*(1-ru)).toFixed(2)};"></div>`;
+  }
+  return ripple + `<div class="touch-cursor" style="left:${x}px;top:${y}px;transform:scale(${tapScale.toFixed(3)});"><div class="touch-dot"></div></div>`;
+}
+
+function renderCaptions(t, words) {
+  if (!words || !words.length) return '';
+  let activeIdx = -1;
+  for (let i = 0; i < words.length; i++) {
+    if (t >= words[i].start && t <= words[i].end + 0.15) activeIdx = i;
+  }
+  if (activeIdx === -1) {
+    if (t < words[0].start) return `<span style="color:#94A3B8;font-size:26px;">POS-Syifa &middot; Hybrid 08+05</span>`;
+    return `<span style="color:#2DD4BF;font-size:26px;">Toko Syifa &middot; Offline-First POS</span>`;
+  }
+  const winSize = 11;
+  const page = Math.floor(activeIdx / winSize);
+  const slice = words.slice(page * winSize, (page + 1) * winSize);
+  return slice.map((w, idx) => {
+    const gi = page * winSize + idx;
+    const cls = gi === activeIdx ? 'active' : (gi < activeIdx ? 'past' : '');
+    return `<span class="cap-word ${cls}">${w.w}</span>`;
+  }).join('');
+}
+
+
+function renderFrame(t, S) {
+  const s0 = S[0], s1 = S[1], s2 = S[2], s3 = S[3], s4 = S[4];
+  let stepLabel = '1/5 · Scan Barcode Cepat';
+  if (t >= s1.start) stepLabel = '2/5 · Barang Curah Preset & Desimal';
+  if (t >= s2.start) stepLabel = '3/5 · Tahan Nota (Hold Cart)';
+  if (t >= s3.start) stepLabel = '4/5 · Diskon, Struk 58mm & WA';
+  if (t >= s4.start) stepLabel = '5/5 · Riwayat & PIN Batal Owner';
+
+  const scanTotal = rollRp(68000, 86000, invLerp(t, s0.start + 4.5, s0.start + 6.2));
+  const laserY = 240 + 180 * Math.sin(t * 3.5);
+
+  const curahU = spring(invLerp(t, s1.start, s1.start + 0.42));
+  const typedW = typeStr('0.35', invLerp(t, s1.start + 4.8, s1.start + 7.5));
+  const decPrice = typedW === '0.35' ? 'Rp14.000' : (typedW.length >= 3 ? 'Rp12.000' : 'Rp0');
+
+  const holdU = spring(invLerp(t, s2.start, s2.start + 0.42));
+
+  const ckU = spring(invLerp(t, s3.start, s3.start + 0.4));
+  const discU = invLerp(t, s3.start + 2.2, s3.start + 4.2);
+  const totalPay = rollRp(108000, 105000, discU);
+  const showStruk = t >= s3.start + 6.5 && t < s3.start + 11.2;
+  const strukRoll = easeOut(invLerp(t, s3.start + 6.8, s3.start + 9.2));
+  const showWA = t >= s3.start + 11.2 && t < s4.start;
+  const waU = spring(invLerp(t, s3.start + 11.2, s3.start + 11.6));
+
+  const pushRiw = spring(invLerp(t, s4.start, s4.start + 0.4));
+  const pinU = spring(invLerp(t, s4.start + 6.2, s4.start + 6.6));
+  const pinDots = Math.min(6, Math.floor(invLerp(t, s4.start + 7.4, s4.start + 10.6) * 6.5));
+
+  const layer02 = t < s1.start ? `
+    <div class="layer" style="background:#0F172A;color:#fff;padding:28px;justify-content:space-between;">
+      <div class="between"><span class="h2">Scan Barcode Produk</span><span class="pill" style="background:transparent;color:#fff;border-color:#94A3B8;">Tutup</span></div>
+      <div style="position:relative;border:5px solid #2DD4BF;border-radius:32px;height:460px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(15,118,110,0.16);overflow:hidden;">
+        <div style="position:absolute;top:${laserY.toFixed(0)}px;width:88%;height:4px;background:#2DD4BF;box-shadow:0 0 22px #2DD4BF;"></div>
+        <div class="pill" style="background:#0F766E;color:#fff;border-color:#fff;font-size:22px;">899100210112</div>
+      </div>
+      <div class="card" style="color:var(--ink);box-shadow:6px 6px 0 #2DD4BF;">
+        <div class="between">
+          <div><div class="h3">Minyak Goreng 1L</div><div class="muted">Masuk keranjang (x1) &middot; Rp18.000</div></div>
+          <div class="h2 teal num">${scanTotal}</div>
+        </div>
+        <div class="btn-solid" style="background:var(--teal);width:100%;margin-top:16px;">Selesai Scan (2 item)</div>
+      </div>
+    </div>` : '';
+
+  const base01 = `
+    <div class="layer">
+      <div class="scroll-area">
+        <div class="between">${renderTokoSub('katalog')}<div class="btn-act amber" style="background:var(--amber-soft);">Tertahan (2) &rsaquo;</div></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="card"><div class="muted">Sembako</div><div class="h3">Beras 5 kg</div><div class="h3 teal num">Rp68.000</div></div>
+          <div class="card"><div class="muted">Curah &rsaquo;</div><div class="h3">Bawang Merah</div><div class="h3 teal num">Rp40.000/kg</div></div>
+        </div>
+        <div class="card" style="margin-top:auto;">
+          <div class="between" style="padding-bottom:10px;border-bottom:2.5px solid var(--slate);">
+            <span class="h3">Keranjang (5 item)</span>
+            <div class="btn-act amber" style="background:var(--amber-soft);padding:6px 14px;">Tahan</div>
+          </div>
+          <div class="between" style="margin-top:10px;"><span class="semi" style="font-size:20px;">Beras 5 kg x1</span><span class="bold num" style="font-size:20px;">Rp68.000</span></div>
+          <div class="between" style="margin-top:8px;"><span class="semi" style="font-size:20px;">Minyak 1L x1 + Indomie x2</span><span class="bold num" style="font-size:20px;">Rp25.000</span></div>
+          <div class="between" style="margin-top:8px;"><span class="semi" style="font-size:20px;">Kangkung x1 + Bawang 1/4 kg</span><span class="bold num" style="font-size:20px;">Rp15.000</span></div>
+        </div>
+      </div>
+      <div class="thumb-dock">
+        <div class="btn-solid" style="background:var(--slate);">${IC.scan} SCAN</div>
+        <div class="btn-solid" style="flex:1;background:var(--teal);justify-content:space-between;"><span>5 item</span><span class="num">Bayar Rp108.000</span></div>
+      </div>
+    </div>`;
+
+  const modal03 = (t >= s1.start && t < s2.start) ? `
+    <div class="modal-backdrop" style="opacity:${clamp(curahU).toFixed(2)};">
+      <div class="sheet-modal" style="transform:translateY(${((1-curahU)*100).toFixed(1)}%);">
+        <div class="drag-bar"></div>
+        <div class="between"><span class="h2">Timbangan Barang Curah</span><span class="info-tag teal" style="background:var(--teal-soft);">Katalog Utuh</span></div>
+        <div class="card-flat" style="background:var(--teal-soft);">
+          <div class="between"><span class="h3 teal">Bawang Merah</span><span class="h3 num">Rp40.000 / kg</span></div>
+          <div class="lbl" style="margin-top:12px;">Preset Timbangan Cepat</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:8px;">
+            <span class="pill" style="background:var(--teal);color:#fff;justify-content:center;">1/4 kg</span>
+            <span class="pill" style="justify-content:center;">1/2 kg</span>
+            <span class="pill" style="justify-content:center;">1 kg</span>
+          </div>
+          <div style="margin-top:16px;padding-top:12px;border-top:2px dashed var(--teal);">
+            <div class="bold teal" style="font-size:19px;">Atau Isi Berat Custom Desimal (kg)</div>
+            <div class="inp between" style="margin-top:8px;">
+              <span class="big num">${typedW || '0.00'} kg</span>
+              <span class="big teal num">${decPrice}</span>
+            </div>
+          </div>
+        </div>
+        <div class="btn-solid" style="background:var(--teal);width:100%;">Tambah ke Keranjang (+Rp10.000)</div>
+      </div>
+    </div>` : '';
+
+  const modal04 = (t >= s2.start && t < s3.start) ? `
+    <div class="modal-backdrop" style="opacity:${clamp(holdU).toFixed(2)};">
+      <div class="sheet-modal" style="transform:translateY(${((1-holdU)*100).toFixed(1)}%);">
+        <div class="drag-bar"></div>
+        <div class="between"><span class="h2">Daftar Nota Tertahan (2)</span><span class="info-tag amber" style="background:var(--amber-soft);">Belum Potong Stok</span></div>
+        <div class="card-flat" style="background:var(--teal-soft);${staggerStyle(t, s2.start+0.2, 0)}">
+          <div class="between"><span class="h3">Ibu Baju Biru</span><span class="h3 teal num">Rp42.000</span></div>
+          <div class="muted" style="margin-top:4px;">3 item &middot; 09:22 &middot; Beras 2kg, Kangkung x2</div>
+          <div class="row g12" style="margin-top:12px;">
+            <span class="pill" style="background:var(--teal);color:#fff;flex:1;justify-content:center;">Lanjutkan ke Kasir</span>
+            <span class="pill danger" style="background:var(--danger-soft);">Hapus</span>
+          </div>
+        </div>
+        <div class="card-flat" style="${staggerStyle(t, s2.start+0.2, 1)}">
+          <div class="between"><span class="h3">Pak RT (Bumbu)</span><span class="h3 teal num">Rp25.000</span></div>
+          <div class="muted" style="margin-top:4px;">2 item &middot; 09:24 &middot; Bawang 1/4 kg, Minyak 1L</div>
+        </div>
+      </div>
+    </div>` : '';
+
+  const modal05 = (t >= s3.start && !showStruk && !showWA && t < s4.start) ? `
+    <div class="modal-backdrop" style="opacity:${clamp(ckU).toFixed(2)};">
+      <div class="sheet-modal" style="transform:translateY(${((1-ckU)*100).toFixed(1)}%);">
+        <div class="drag-bar"></div>
+        <div class="between"><span class="h2">Checkout Penjualan</span><span class="muted">Syifa &middot; HP 1</span></div>
+        <div class="card-flat" style="background:var(--canvas);">
+          <div class="between"><span class="muted">Subtotal (5 item)</span><span class="h3 num">Rp108.000</span></div>
+          <div class="between" style="margin-top:8px;"><span class="h3">Total Bayar</span><span class="big teal num">${totalPay}</span></div>
+        </div>
+        <div class="inp between"><span class="muted">Diskon / Tawar-menawar</span><span class="h2 danger num">-${rollRp(0, 3000, discU)}</span></div>
+        <div class="inp between"><span class="h3 num">Tunai: Rp150.000</span><span class="h3 teal num">Kembali Rp45.000</span></div>
+        <div class="btn-solid" style="background:var(--teal);width:100%;${pressStyle(t, s3.start+6.2)}">Bayar &amp; Pratinjau Struk 58mm</div>
+      </div>
+    </div>` : '';
+
+  const modal06 = showStruk ? `
+    <div class="modal-backdrop">
+      <div class="sheet-modal">
+        <div class="drag-bar"></div>
+        <div class="between"><span class="h2 teal">Penjualan Tersimpan!</span><span class="info-tag teal" style="background:var(--teal-soft);">${IC.printer} RPP02N Siap</span></div>
+        <div class="receipt-paper" style="clip-path:inset(0 0 ${((1-strukRoll)*100).toFixed(1)}% 0);">
+          <div style="text-align:center;font-weight:900;font-size:24px;">TOKO SYIFA</div>
+          <div style="text-align:center;">Nota #SYF001 &middot; Syifa (HP 1)</div>
+          <div style="border-top:2px dashed #0F172A;margin:10px 0;"></div>
+          <div class="between"><span>Beras 5 kg x1</span><span>68.000</span></div>
+          <div class="between"><span>Minyak 1L x1</span><span>18.000</span></div>
+          <div class="between"><span>Indomie x2</span><span>7.000</span></div>
+          <div class="between"><span>Kangkung x1 ikat</span><span>5.000</span></div>
+          <div class="between"><span>Bawang 1/4 kg</span><span>10.000</span></div>
+          <div style="border-top:2px dashed #0F172A;margin:10px 0;"></div>
+          <div class="between"><span>Diskon</span><span>-3.000</span></div>
+          <div class="between bold"><span>TOTAL</span><span>Rp105.000</span></div>
+          <div class="between"><span>Tunai / Kembali</span><span>150rb / 45rb</span></div>
+        </div>
+        <div class="row g12">
+          <div class="btn-solid" style="flex:1;background:var(--teal);">${IC.printer} Cetak 58mm</div>
+          <div class="btn-act teal" style="background:var(--teal-soft);padding:16px 20px;${pressStyle(t, s3.start+11.0)}">${IC.wa} Kirim WA</div>
+        </div>
+      </div>
+    </div>` : '';
+
+  const modal07 = showWA ? `
+    <div class="modal-backdrop" style="opacity:${clamp(waU).toFixed(2)};">
+      <div class="sheet-modal" style="transform:translateY(${((1-waU)*100).toFixed(1)}%);">
+        <div class="drag-bar"></div>
+        <div class="between"><span class="h2 teal">${IC.wa} Struk Digital WA</span><span class="info-tag">Nota #SYF001</span></div>
+        <div class="inp between"><span class="muted">No. WhatsApp</span><span class="h3 num">0812-3456-7890</span></div>
+        <div class="card-flat" style="background:var(--teal-soft);font-family:monospace;font-size:19px;line-height:1.5;">
+          <div class="bold">*TOKO SYIFA - NOTA #SYF001*</div>
+          <div>Kasir: Syifa (HP 1) &middot; Diskon -Rp3.000</div>
+          <div class="bold">TOTAL: Rp105.000 (LUNAS)</div>
+        </div>
+        <div class="btn-solid" style="background:var(--teal);width:100%;">${IC.wa} Buka WhatsApp &amp; Kirim</div>
+      </div>
+    </div>` : '';
+
+  const layer08 = t >= s4.start - 0.05 ? `
+    <div class="layer" style="transform:translateX(${((1-pushRiw)*100).toFixed(1)}%);">
+      <div class="scroll-area">
+        ${renderTokoSub('riwayat')}
+        <div class="card">
+          <div class="between"><span class="h3">Nota #SYF001 &middot; TUNAI</span><span class="info-tag teal" style="background:var(--teal-soft);">Syifa &middot; HP 1</span></div>
+          <div class="muted" style="margin-top:8px;">Beras 5kg, Minyak 1L, Indomie x2, Kangkung, Bawang 1/4 kg</div>
+          <div class="between" style="margin-top:12px;"><span class="muted">09:16 &middot; Diskon Rp3.000</span><span class="h2 teal num">Rp105.000</span></div>
+          <div class="row g12" style="margin-top:16px;">
+            <div class="btn-act" style="flex:1;">${IC.printer} Cetak</div>
+            <div class="btn-act teal" style="flex:1;background:var(--teal-soft);">${IC.wa} WA</div>
+            <div class="btn-act danger" style="background:var(--danger-soft);${pressStyle(t, s4.start+5.9)}">Batalkan</div>
+          </div>
+        </div>
+      </div>
+    </div>` : '';
+
+  const modalPin = t >= s4.start + 6.1 ? `
+    <div class="modal-backdrop" style="opacity:${clamp(pinU).toFixed(2)};">
+      <div class="sheet-modal" style="transform:translateY(${((1-pinU)*100).toFixed(1)}%);">
+        <div class="drag-bar"></div>
+        <div class="h2 amber">Otorisasi PIN Owner</div>
+        <div class="muted" style="color:var(--ink);">Kasir 2 (Siti) mencoba <strong>Batalkan Nota #SYF001</strong></div>
+        <div class="row g12" style="justify-content:center;margin:18px 0;">
+          ${[0,1,2,3,4,5].map(i => `<span class="pill" style="width:68px;height:68px;justify-content:center;font-size:30px;${i<pinDots?'background:var(--slate);color:#fff;':''}">${i<pinDots?'&#9679;':'_'}</span>`).join('')}
+        </div>
+        <div class="btn-solid" style="background:var(--amber);width:100%;">Verifikasi PIN Pemilik</div>
+      </div>
+    </div>` : '';
+
+  const touch = renderTouch(t, [
+    {t: s1.start + 4.8, x: 320, y: 1050, tap: true},
+    {t: s3.start + 6.2, x: 380, y: 1320, tap: true},
+    {t: s3.start + 11.0, x: 580, y: 1320, tap: true},
+    {t: s4.start + 5.9, x: 610, y: 490, tap: true},
+  ]);
+
+  return { stepLabel, tabs: renderTopTabs(0, 0, 1), body: base01 + layer02 + modal03 + modal04 + modal05 + modal06 + modal07 + layer08 + modalPin + touch };
+}
+
+
+const progEl = document.getElementById('prog');
+const stepEl = document.getElementById('stepPill');
+const tabsHost = document.getElementById('tabsHost');
+const vp = document.getElementById('vp');
+const introEl = document.getElementById('introCard');
+const outroEl = document.getElementById('outroCard');
+const capBox = document.getElementById('capBox');
+
+window.__HYPERFRAMES_SEEK__ = function(t) {
+  progEl.style.width = (clamp(t / DURATION) * 100).toFixed(2) + '%';
+  const introOp = t < 1.0 ? 1 : (1 - easeOut(invLerp(t, 1.0, 1.45)));
+  introEl.style.opacity = introOp.toFixed(3);
+  introEl.style.transform = 'scale(' + (1 + 0.06 * (1 - introOp)).toFixed(3) + ')';
+  const outroOp = easeOut(invLerp(t, DURATION - 1.6, DURATION - 0.9));
+  outroEl.style.opacity = outroOp.toFixed(3);
+
+  const res = renderFrame(t, SCENES);
+  stepEl.textContent = res.stepLabel;
+  tabsHost.innerHTML = res.tabs;
+  vp.innerHTML = res.body;
+  capBox.innerHTML = renderCaptions(t, WORDS);
+};
+
+window.__HYPERFRAMES_SEEK__(0);
+</script>
+</body>
+</html>

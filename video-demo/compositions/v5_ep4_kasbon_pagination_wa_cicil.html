@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>POS-Syifa V5 ep4</title>
+<style>
+:root {
+  --teal: #0F766E;
+  --teal-soft: #E6F4F2;
+  --sky: #0369A1;
+  --sky-soft: #E0F2FE;
+  --amber: #92400E;
+  --amber-soft: #FEF3C7;
+  --slate: #0F172A;
+  --ink: #0F172A;
+  --muted: #64748B;
+  --canvas: #F8FAFC;
+  --white: #FFFFFF;
+  --line: #E2E8F0;
+  --danger: #DC2626;
+  --danger-soft: #FEE2E2;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 1080px; height: 1920px; overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(circle at 20% 10%, #132A2E 0%, #0B141A 55%, #070C10 100%);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+.stage {
+  width: 1080px; height: 1920px; position: relative;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 36px 40px 44px;
+}
+.progress-track {
+  position: absolute; top: 0; left: 0; right: 0; height: 8px;
+  background: rgba(255,255,255,0.10);
+}
+.progress-fill { height: 100%; width: 0%; background: #2DD4BF; }
+
+.hud-top {
+  width: 960px; display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 22px;
+}
+.ep-pill {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 12px 24px; border-radius: 999px;
+  background: rgba(15, 23, 42, 0.78);
+  border: 2px solid rgba(45, 212, 191, 0.45);
+  color: #F8FAFC; font-size: 24px; font-weight: 800; letter-spacing: 0.04em;
+}
+.ep-dot { width: 14px; height: 14px; border-radius: 50%; background: #2DD4BF; }
+.step-pill {
+  padding: 12px 24px; border-radius: 999px;
+  background: rgba(15, 23, 42, 0.78);
+  border: 2px solid rgba(255,255,255,0.22);
+  color: #E2E8F0; font-size: 23px; font-weight: 700;
+}
+
+/* Phone Frame (760 x 1460 crisp 9:16 inner device) */
+.phone {
+  width: 760px; height: 1460px;
+  background: var(--canvas);
+  border-radius: 62px;
+  border: 14px solid #0F172A;
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(255,255,255,0.12);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  position: relative;
+}
+.statusbar {
+  height: 54px; padding: 12px 34px 0;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 22px; font-weight: 800; background: var(--white);
+  flex-shrink: 0; z-index: 30;
+}
+.notch { width: 140px; height: 28px; border-radius: 999px; background: #0F172A; }
+
+/* Top-Tab Hybrid 08+05 with sliding indicator */
+.top-tabs {
+  position: relative;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  background: var(--white); border-bottom: 3.5px solid var(--slate);
+  padding: 10px 14px 0; flex-shrink: 0; z-index: 25;
+}
+.ttab {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  padding: 14px 6px 16px; font-size: 23px; font-weight: 800; color: var(--muted);
+}
+.ttab svg { width: 25px; height: 25px; flex-shrink: 0; }
+.ttab.act-teal { color: var(--teal); }
+.ttab.act-sky { color: var(--sky); }
+.ttab.act-amber { color: var(--amber); }
+.ttab.act-slate { color: var(--slate); }
+.tab-slider {
+  position: absolute; bottom: 0; left: 14px;
+  width: calc((100% - 28px) / 4); height: 6px;
+  border-radius: 6px 6px 0 0; background: var(--teal);
+}
+
+/* Viewport layers for smooth push/pop & modal tweens */
+.viewport {
+  flex: 1; position: relative; overflow: hidden;
+  background: var(--canvas);
+}
+.layer {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  background: var(--canvas);
+  will-change: transform, opacity;
+}
+.scroll-area {
+  flex: 1; padding: 20px 24px;
+  display: flex; flex-direction: column; gap: 16px;
+  overflow: hidden;
+}
+.thumb-dock {
+  background: var(--white); border-top: 3.5px solid var(--slate);
+  padding: 16px 22px 22px; display: flex; gap: 14px; align-items: center;
+  flex-shrink: 0;
+}
+
+/* Hybrid 08+05 Neo-Brutalism Lite Primitives */
+.card {
+  background: var(--white); border: 3.5px solid var(--slate);
+  border-radius: 24px; padding: 18px 20px;
+  box-shadow: 6px 6px 0 var(--slate);
+}
+.card-flat {
+  background: var(--white); border: 3px solid var(--slate);
+  border-radius: 20px; padding: 14px 18px;
+}
+.inp {
+  background: var(--white); border: 3.5px solid var(--slate);
+  border-radius: 18px; padding: 13px 18px;
+}
+.pill {
+  border: 3px solid var(--slate); background: var(--white);
+  border-radius: 999px; padding: 7px 16px;
+  font-size: 20px; font-weight: 800; color: var(--ink);
+  box-shadow: 3px 3px 0 var(--slate);
+  display: inline-flex; align-items: center; gap: 7px;
+  white-space: nowrap; flex-shrink: 0;
+}
+.pill svg { width: 20px; height: 20px; flex-shrink: 0; }
+.btn-solid {
+  border: 3.5px solid var(--slate); border-radius: 20px;
+  padding: 16px 22px; font-weight: 800; font-size: 22px;
+  color: var(--white); text-align: center;
+  box-shadow: 5px 5px 0 var(--slate);
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  white-space: nowrap;
+}
+.btn-solid svg { width: 24px; height: 24px; flex-shrink: 0; }
+.step {
+  width: 44px; height: 44px; border-radius: 13px;
+  border: 3px solid var(--slate); background: var(--white);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 26px; font-weight: 800;
+  box-shadow: 3px 3px 0 var(--slate);
+}
+.step.plus { background: var(--teal); color: var(--white); }
+
+/* Bottom Sheet Modal Layer */
+.modal-scrim {
+  position: absolute; inset: 0; z-index: 40;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  pointer-events: none;
+}
+.sheet-modal {
+  background: var(--white); border-top: 4.5px solid var(--slate);
+  border-radius: 38px 38px 0 0; padding: 20px 26px 28px;
+  display: flex; flex-direction: column; gap: 15px;
+  box-shadow: 0 -16px 40px rgba(15, 23, 42, 0.22);
+}
+.drag-bar { width: 82px; height: 9px; border-radius: 999px; background: #94A3B8; margin: 0 auto 4px; }
+
+/* Utilities */
+.ic { width: 24px; height: 24px; display: inline-block; flex-shrink: 0; }
+.ic-sm { width: 20px; height: 20px; display: inline-block; flex-shrink: 0; }
+.row { display: flex; align-items: center; }
+.between { display: flex; align-items: center; justify-content: space-between; }
+.gap8 { gap: 8px; }
+.gap12 { gap: 12px; }
+.bold { font-weight: 800; }
+.semi { font-weight: 700; }
+.muted { color: var(--muted); font-size: 20px; }
+.num { font-variant-numeric: tabular-nums; }
+.teal { color: var(--teal); }
+.sky { color: var(--sky); }
+.amber { color: var(--amber); }
+.danger { color: var(--danger); }
+
+.receipt-paper {
+  background: #FFFFFF; border: 3.5px dashed var(--slate);
+  border-radius: 20px; padding: 18px 22px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 20px; line-height: 1.5;
+}
+
+/* Bottom synced captions */
+.caption-wrap {
+  width: 960px; margin-top: 26px; min-height: 112px;
+  display: flex; align-items: center; justify-content: center;
+}
+.caption-box {
+  background: rgba(15, 23, 42, 0.90);
+  border: 2.5px solid rgba(255,255,255,0.16);
+  border-radius: 26px; padding: 18px 30px;
+  color: #F8FAFC; font-size: 31px; font-weight: 800;
+  text-align: center; line-height: 1.35;
+  box-shadow: 0 14px 36px rgba(0,0,0,0.35);
+}
+.caption-box .hi { color: #FACC15; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="progress-track"><div id="progFill" class="progress-fill"></div></div>
+  <div class="hud-top">
+    <div class="ep-pill"><span class="ep-dot"></span><span>EP 4 / 6</span></div>
+    <div id="stepPill" class="step-pill">Ep 4: Kasbon Terpadu, Pagination, WA & Cicil</div>
+  </div>
+  <div class="phone">
+    <div class="statusbar"><span>09:15</span><div class="notch"></div><span>5G &middot; 98%</span></div>
+    <div class="top-tabs">
+      <div class="ttab act-teal" data-t="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l2-5h14l2 5"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/></svg><span>Toko</span></div>
+      <div class="ttab" data-t="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M16 12h4"/></svg><span>Saldo</span></div>
+      <div class="ttab" data-t="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>Kasbon</span></div>
+      <div class="ttab" data-t="3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Laporan</span></div>
+      <div id="tabSlider" class="tab-slider"></div>
+    </div>
+    <div id="viewport" class="viewport"></div>
+  </div>
+  <div class="caption-wrap"><div id="captionBox" class="caption-box"></div></div>
+</div>
+<script>
+const DATA = {"title": "Ep 4: Kasbon Terpadu, Pagination, WA & Cicil", "duration": 42.33, "lead_in": 1.4, "audio": "assets/audio/mix_v5_ep4.wav", "scenes": [{"idx": 0, "start": 1.4, "end": 15.14, "text": "Transaksi kasbon dicatat langsung dari tab Toko maupun tab Saldo. Belanja Bu Sari empat puluh lima ribu dan top-up DANA lima puluh dua ribu otomatis digabung menjadi total piutang sembilan puluh tujuh ribu rupiah."}, {"idx": 1, "start": 15.14, "end": 25.21, "text": "Di tab Kasbon, daftar pelanggan dibagi tiga nama per halaman. Daftar aktivitas kasbon harian dan filternya di bawah tetap terlihat tanpa harus menggulir terlalu jauh."}, {"idx": 2, "start": 25.21, "end": 39.93, "text": "Ketuk nama Bu Sari untuk melihat rincian belanja dan jasa saldo, lalu kirim pengingat tagihan ke WhatsApp. Saat Bu Sari membayar cicilan empat puluh tujuh ribu tunai, sisa piutang turun ke lima puluh ribu dan kas laci bertambah otomatis."}], "words": [{"w": "Transaksi", "s": 1.4, "e": 2.087}, {"w": "kasbon", "s": 2.087, "e": 2.545}, {"w": "dicatat", "s": 2.545, "e": 3.079}, {"w": "langsung", "s": 3.079, "e": 3.69}, {"w": "dari", "s": 3.69, "e": 3.995}, {"w": "tab", "s": 3.995, "e": 4.224}, {"w": "Toko", "s": 4.224, "e": 4.53}, {"w": "maupun", "s": 4.53, "e": 4.988}, {"w": "tab", "s": 4.988, "e": 5.217}, {"w": "Saldo.", "s": 5.217, "e": 5.675}, {"w": "Belanja", "s": 5.675, "e": 6.209}, {"w": "Bu", "s": 6.209, "e": 6.362}, {"w": "Sari", "s": 6.362, "e": 6.667}, {"w": "empat", "s": 6.667, "e": 7.049}, {"w": "puluh", "s": 7.049, "e": 7.43}, {"w": "lima", "s": 7.43, "e": 7.736}, {"w": "ribu", "s": 7.736, "e": 8.041}, {"w": "dan", "s": 8.041, "e": 8.27}, {"w": "top-up", "s": 8.27, "e": 8.728}, {"w": "DANA", "s": 8.728, "e": 9.033}, {"w": "lima", "s": 9.033, "e": 9.339}, {"w": "puluh", "s": 9.339, "e": 9.72}, {"w": "dua", "s": 9.72, "e": 9.949}, {"w": "ribu", "s": 9.949, "e": 10.255}, {"w": "otomatis", "s": 10.255, "e": 10.865}, {"w": "digabung", "s": 10.865, "e": 11.476}, {"w": "menjadi", "s": 11.476, "e": 12.01}, {"w": "total", "s": 12.01, "e": 12.392}, {"w": "piutang", "s": 12.392, "e": 12.926}, {"w": "sembilan", "s": 12.926, "e": 13.537}, {"w": "puluh", "s": 13.537, "e": 13.919}, {"w": "tujuh", "s": 13.919, "e": 14.3}, {"w": "ribu", "s": 14.3, "e": 14.606}, {"w": "rupiah.", "s": 14.606, "e": 15.14}, {"w": "Di", "s": 15.14, "e": 15.282}, {"w": "tab", "s": 15.282, "e": 15.495}, {"w": "Kasbon,", "s": 15.495, "e": 15.991}, {"w": "daftar", "s": 15.991, "e": 16.416}, {"w": "pelanggan", "s": 16.416, "e": 17.055}, {"w": "dibagi", "s": 17.055, "e": 17.48}, {"w": "tiga", "s": 17.48, "e": 17.764}, {"w": "nama", "s": 17.764, "e": 18.048}, {"w": "per", "s": 18.048, "e": 18.26}, {"w": "halaman.", "s": 18.26, "e": 18.828}, {"w": "Daftar", "s": 18.828, "e": 19.253}, {"w": "aktivitas", "s": 19.253, "e": 19.891}, {"w": "kasbon", "s": 19.891, "e": 20.317}, {"w": "harian", "s": 20.317, "e": 20.742}, {"w": "dan", "s": 20.742, "e": 20.955}, {"w": "filternya", "s": 20.955, "e": 21.593}, {"w": "di", "s": 21.593, "e": 21.735}, {"w": "bawah", "s": 21.735, "e": 22.09}, {"w": "tetap", "s": 22.09, "e": 22.444}, {"w": "terlihat", "s": 22.444, "e": 23.012}, {"w": "tanpa", "s": 23.012, "e": 23.366}, {"w": "harus", "s": 23.366, "e": 23.721}, {"w": "menggulir", "s": 23.721, "e": 24.359}, {"w": "terlalu", "s": 24.359, "e": 24.855}, {"w": "jauh.", "s": 24.855, "e": 25.21}, {"w": "Ketuk", "s": 25.21, "e": 25.58}, {"w": "nama", "s": 25.58, "e": 25.876}, {"w": "Bu", "s": 25.876, "e": 26.024}, {"w": "Sari", "s": 26.024, "e": 26.32}, {"w": "untuk", "s": 26.32, "e": 26.689}, {"w": "melihat", "s": 26.689, "e": 27.207}, {"w": "rincian", "s": 27.207, "e": 27.725}, {"w": "belanja", "s": 27.725, "e": 28.243}, {"w": "dan", "s": 28.243, "e": 28.465}, {"w": "jasa", "s": 28.465, "e": 28.761}, {"w": "saldo,", "s": 28.761, "e": 29.204}, {"w": "lalu", "s": 29.204, "e": 29.5}, {"w": "kirim", "s": 29.5, "e": 29.87}, {"w": "pengingat", "s": 29.87, "e": 30.536}, {"w": "tagihan", "s": 30.536, "e": 31.054}, {"w": "ke", "s": 31.054, "e": 31.202}, {"w": "WhatsApp.", "s": 31.202, "e": 31.867}, {"w": "Saat", "s": 31.867, "e": 32.163}, {"w": "Bu", "s": 32.163, "e": 32.311}, {"w": "Sari", "s": 32.311, "e": 32.607}, {"w": "membayar", "s": 32.607, "e": 33.199}, {"w": "cicilan", "s": 33.199, "e": 33.717}, {"w": "empat", "s": 33.717, "e": 34.086}, {"w": "puluh", "s": 34.086, "e": 34.456}, {"w": "tujuh", "s": 34.456, "e": 34.826}, {"w": "ribu", "s": 34.826, "e": 35.122}, {"w": "tunai,", "s": 35.122, "e": 35.566}, {"w": "sisa", "s": 35.566, "e": 35.862}, {"w": "piutang", "s": 35.862, "e": 36.379}, {"w": "turun", "s": 36.379, "e": 36.749}, {"w": "ke", "s": 36.749, "e": 36.897}, {"w": "lima", "s": 36.897, "e": 37.193}, {"w": "puluh", "s": 37.193, "e": 37.563}, {"w": "ribu", "s": 37.563, "e": 37.859}, {"w": "dan", "s": 37.859, "e": 38.081}, {"w": "kas", "s": 38.081, "e": 38.303}, {"w": "laci", "s": 38.303, "e": 38.599}, {"w": "bertambah", "s": 38.599, "e": 39.264}, {"w": "otomatis.", "s": 39.264, "e": 39.93}]};
+
+const IC = {
+  store: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l2-5h14l2 5"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/></svg>',
+  wallet: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M16 12h4"/></svg>',
+  scan: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M20 7V5a1 1 0 0 0-1-1h-2M4 17v2a1 1 0 0 0 1 1h2M20 17v2a1 1 0 0 1-1 1h-2M5 12h14"/></svg>',
+  receipt: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>',
+  chart: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+  search: '<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
+  chev: '<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg>',
+  grid: '<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
+  list: '<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',
+  trash: '<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>',
+  printer: '<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>',
+  wa: '<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5z"/></svg>',
+  sliders: '<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M4 7h16M7 12h10M10 17h4"/></svg>',
+  sync: '<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 11a8 8 0 0 0-14-5M4 5v4h4M4 13a8 8 0 0 0 14 5M20 19v-4h-4"/></svg>',
+  user: '<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>',
+  phone: '<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/></svg>'
+};
+
+const clamp = (x, a=0, b=1) => Math.max(a, Math.min(b, x));
+const easeOutCubic = x => 1 - Math.pow(1 - clamp(x), 3);
+const easeInOutCubic = x => { const t = clamp(x); return t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2; };
+const easeOutBack = x => { const t = clamp(x), c1 = 1.70158, c3 = c1 + 1; return 1 + c3*Math.pow(t - 1, 3) + c1*Math.pow(t - 1, 2); };
+const prog = (t, t0, dur) => clamp((t - t0) / Math.max(0.001, dur));
+const tapScale = (t, tTap, dur=0.18) => {
+  const p = prog(t, tTap, dur);
+  if (p <= 0 || p >= 1) return 1;
+  return 1 - 0.045 * Math.sin(p * Math.PI);
+};
+
+function setTopTab(tabPos, activeName) {
+  const tabs = document.querySelectorAll('.ttab');
+  const colors = ['#0F766E', '#0369A1', '#92400E', '#0F172A'];
+  const cls = ['act-teal', 'act-sky', 'act-amber', 'act-slate'];
+  const names = ['toko', 'saldo', 'kasbon', 'laporan'];
+  tabs.forEach((el, idx) => {
+    el.classList.remove('act-teal', 'act-sky', 'act-amber', 'act-slate');
+    if (names[idx] === activeName) el.classList.add(cls[idx]);
+  });
+  const slider = document.getElementById('tabSlider');
+  if (slider) {
+    slider.style.transform = `translateX(${tabPos * 100}%)`;
+    const ci = Math.round(clamp(tabPos, 0, 3));
+    slider.style.background = colors[ci];
+  }
+}
+
+function updateCaption(t) {
+  const words = DATA.words || [];
+  const box = document.getElementById('captionBox');
+  if (!words.length) { box.style.opacity = '0'; return; }
+  let activeIdx = -1;
+  for (let i = 0; i < words.length; i++) {
+    if (t >= words[i].s && t <= words[i].e + 0.12) { activeIdx = i; break; }
+  }
+  if (activeIdx < 0) {
+    box.style.opacity = '0';
+    return;
+  }
+  box.style.opacity = '1';
+  const chunkSize = 7;
+  const start = Math.floor(activeIdx / chunkSize) * chunkSize;
+  const slice = words.slice(start, start + chunkSize);
+  box.innerHTML = slice.map((w, j) =>
+    (start + j === activeIdx) ? `<span class="hi">${w.w}</span>` : w.w
+  ).join(' ');
+}
+
+function tokoSubTabs(active) {
+  return `
+    <div class="row gap8">
+      <span class="pill" style="${active==='katalog'?'background:var(--teal);color:#fff;':''}">Katalog</span>
+      <span class="pill" style="${active==='riwayat'?'background:var(--teal);color:#fff;':''}">Riwayat</span>
+      <span class="pill" style="${active==='produk'?'background:var(--teal);color:#fff;':''}">Produk</span>
+    </div>
+  `;
+}
+
+function modalWrap(innerHtml, pOpen) {
+  const e = easeOutCubic(pOpen);
+  if (e <= 0.005) return '';
+  const y = (1 - e) * 100;
+  return `
+    <div class="modal-scrim" style="background:rgba(15,23,42,${(0.52 * e).toFixed(3)});">
+      <div class="sheet-modal" style="transform:translateY(${y.toFixed(2)}%);">
+        <div class="drag-bar"></div>
+        ${innerHtml}
+      </div>
+    </div>
+  `;
+}
+
+function pushLayerWrap(baseHtml, pushHtml, pPush) {
+  const e = easeOutCubic(pPush);
+  if (e <= 0.005) return `<div class="layer">${baseHtml}</div>`;
+  const xIn = (1 - e) * 100;
+  const xOut = -18 * e;
+  return `
+    <div class="layer" style="transform:translateX(${xOut.toFixed(2)}%);opacity:${(1 - 0.25*e).toFixed(3)};">${baseHtml}</div>
+    <div class="layer" style="transform:translateX(${xIn.toFixed(2)}%);box-shadow:-18px 0 40px rgba(15,23,42,0.25);">${pushHtml}</div>
+  `;
+}
+
+
+function renderScene(t) {
+  const S = DATA.scenes;
+  const s0 = S[0].start, s1 = S[1].start, s2 = S[2].start;
+  const vp = document.getElementById('viewport');
+  const pill = document.getElementById('stepPill');
+
+  const kasbonBase = (page2, filterUnpaid, remTotal) => `
+    <div class="scroll-area">
+      <div class="card between" style="background:var(--amber-soft);">
+        <div><div class="amber bold" style="font-size:19px;">Total Kasbon Aktif</div><div class="bold amber num" style="font-size:32px;">${remTotal}</div></div>
+        <span class="pill amber">${page2?'Hal 2 / 2':'Hal 1 / 2'}</span>
+      </div>
+      <div class="card">
+        <div class="between" style="margin-bottom:10px;"><span class="bold" style="font-size:22px;">Piutang Pelanggan (5)</span><span class="muted">3 / hal</span></div>
+        ${page2 ? `
+          <div class="between" style="padding:10px 0;border-bottom:2px solid var(--line);"><span class="semi" style="font-size:21px;">Pak Hendra (1 aktif)</span><span class="bold amber num" style="font-size:22px;">Rp20.000</span></div>
+          <div class="between" style="padding:10px 0;"><span class="semi" style="font-size:21px;">Bu Rina (Lunas)</span><span class="bold teal num" style="font-size:22px;">Rp0</span></div>
+        ` : `
+          <div class="between" style="padding:10px 0;border-bottom:2px solid var(--line);"><span class="bold" style="font-size:22px;">Bu Sari (2 aktif)</span><span class="bold amber num" style="font-size:23px;">${remTotal}</span></div>
+          <div class="between" style="padding:10px 0;border-bottom:2px solid var(--line);"><span class="semi" style="font-size:21px;">Pak Dedi (1 aktif)</span><span class="bold amber num" style="font-size:22px;">Rp35.000</span></div>
+          <div class="between" style="padding:10px 0;"><span class="semi" style="font-size:21px;">Bu Tini (Lunas)</span><span class="bold teal num" style="font-size:22px;">Rp0</span></div>
+        `}
+        <div class="between" style="margin-top:12px;padding-top:10px;border-top:2.5px solid var(--slate);font-size:20px;font-weight:800;">
+          <span class="${page2?'amber':'muted'}">&lsaquo; Prev</span>
+          <span>${page2?'Hal 2 / 2':'Hal 1 / 2'}</span>
+          <span class="${page2?'muted':'amber'}">Next &rsaquo;</span>
+        </div>
+      </div>
+      <div class="card" style="margin-top:auto;">
+        <div class="bold" style="font-size:21px;margin-bottom:10px;">Aktivitas Kasbon Hari Ini</div>
+        <div class="row gap8" style="margin-bottom:12px;">
+          <span class="pill" style="${!filterUnpaid?'background:var(--amber);color:#fff;':''}">Semua</span>
+          <span class="pill">Toko</span>
+          <span class="pill">Jasa</span>
+          <span class="pill" style="${filterUnpaid?'background:var(--amber);color:#fff;':''}">Belum Lunas</span>
+        </div>
+        <div class="between"><div><div class="semi" style="font-size:21px;">Bu Sari &middot; Toko + DANA</div><div class="muted">Syifa &middot; HP 1 &middot; Ketuk detail / WA</div></div><span class="bold amber num" style="font-size:23px;">${remTotal}</span></div>
+      </div>
+    </div>
+    <div class="thumb-dock"><div class="btn-solid" style="flex:1;background:var(--amber);">+ Tambah Pelanggan Kasbon</div></div>
+  `;
+
+  const detailBuSariInner = (waSent, paid) => `
+    <div class="between"><div><div class="bold" style="font-size:26px;">Bu Sari</div><div class="muted">0812-3456-7890</div></div><span class="bold amber num" style="font-size:28px;">${paid?'Rp50.000':'Rp97.000'}</span></div>
+    <div class="card-flat" style="background:var(--canvas);display:flex;flex-direction:column;gap:8px;">
+      <div class="between"><span class="semi" style="font-size:21px;">Kasir Toko (Lele + Minyak)</span><span class="bold num" style="font-size:21px;">Rp45.000</span></div>
+      <div class="between"><span class="semi" style="font-size:21px;">Jasa Saldo (Top-Up DANA)</span><span class="bold num" style="font-size:21px;">Rp52.000</span></div>
+    </div>
+    <div class="pill teal" style="background:${waSent?'var(--teal)':'var(--teal-soft)'};color:${waSent?'#fff':'var(--teal)'};justify-content:center;padding:12px;">${IC.wa} ${waSent?'Pengingat WhatsApp Terkirim!':'Kirim Pengingat Tagihan WhatsApp'}</div>
+    <div>
+      <div class="semi" style="font-size:20px;margin-bottom:6px;">Bayar Cicilan Tunai</div>
+      <div class="inp between"><span class="bold num" style="font-size:24px;">Rp47.000</span><span class="amber bold num" style="font-size:22px;">Sisa Rp50.000</span></div>
+    </div>
+    <div class="btn-solid" style="background:var(--amber);width:100%;">${paid?'Cicilan Tersimpan (Kas Rp607.000)':'Simpan Pembayaran Cicilan'}</div>
+  `;
+
+  if (t < s1) {
+    pill.textContent = 'Kasbon Konsisten dari Toko & Saldo';
+    const inSaldo = t >= s0 + 7.2;
+    const pSlide = easeInOutCubic(prog(t, s0 + 7.2, 0.35));
+    setTopTab(inSaldo ? pSlide : 0, inSaldo ? 'saldo' : 'toko');
+    vp.innerHTML = `<div class="layer"><div class="scroll-area">
+      <div class="card" style="background:${inSaldo?'var(--sky-soft)':'var(--teal-soft)'};">
+        <div class="bold ${inSaldo?'sky':'teal'}" style="font-size:24px;">${inSaldo?'Jasa Saldo: Top-Up DANA (Kasbon)':'Kasir Toko: Checkout Kasbon'}</div>
+        <div class="muted" style="margin-top:6px;">Pelanggan: Bu Sari</div>
+        <div class="bold num" style="font-size:34px;margin-top:10px;">${inSaldo?'Rp52.000':'Rp45.000'}</div>
+      </div>
+      <div class="card" style="margin-top:auto;background:var(--amber-soft);">
+        <div class="amber bold" style="font-size:21px;">Total Piutang Gabungan Bu Sari</div>
+        <div class="bold amber num" style="font-size:34px;margin-top:6px;">${inSaldo?'Rp97.000':'Rp45.000'}</div>
+      </div>
+    </div><div class="thumb-dock"><div class="btn-solid" style="flex:1;background:${inSaldo?'var(--sky)':'var(--teal)'};">Catat ke Kasbon Bu Sari</div></div></div>`;
+  } else if (t < s2) {
+    pill.textContent = 'Pagination 3/hal & Filter Kasbon';
+    const pTab = easeInOutCubic(prog(t, s1, 0.35));
+    setTopTab(1 + pTab, 'kasbon');
+    const page2 = t >= s1 + 3.5 && t < s1 + 7.0;
+    const filterUnpaid = t >= s1 + 7.2;
+    vp.innerHTML = `<div class="layer">${kasbonBase(page2, filterUnpaid, 'Rp97.000')}</div>`;
+  } else {
+    pill.textContent = 'Detail Bu Sari, WA & Bayar Cicilan';
+    setTopTab(2, 'kasbon');
+    const pOpen = prog(t, s2, 0.36);
+    const waSent = t >= s2 + 5.0;
+    const paid = t >= s2 + 11.5;
+    vp.innerHTML = `<div class="layer">${kasbonBase(false, false, paid ? 'Rp50.000' : 'Rp97.000')}</div>` + modalWrap(detailBuSariInner(waSent, paid), pOpen);
+  }
+}
+
+window.__renderAt = function(t) {
+  const pct = clamp(t / DATA.duration) * 100;
+  document.getElementById('progFill').style.width = pct.toFixed(2) + '%';
+  renderScene(t);
+  updateCaption(t);
+};
+window.__HYPERFRAMES_SEEK__ = window.__renderAt;
+window.__HYPERFRAMES_DURATION__ = DATA.duration;
+window.__renderAt(1.6);
+</script>
+</body>
+</html>

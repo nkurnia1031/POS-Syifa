@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<title>POS-Syifa V3 Part 2</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+
+:root {
+  --bg-stage: #111817;
+  --canvas: #F6F7F5;
+  --surface: #FFFFFF;
+  --surface-muted: #EFF2EE;
+  --border: #DCE3DF;
+  --primary: #0F766E;
+  --primary-soft: #E6F4F1;
+  --jasa: #0369A1;
+  --jasa-soft: #E0F2FE;
+  --kasbon: #92400E;
+  --kasbon-soft: #FEF3C7;
+  --danger: #B91C1C;
+  --danger-soft: #FEE2E2;
+  --text: #0F172A;
+  --text-sec: #475569;
+  --accent-active: #0F766E;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: var(--bg-stage);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.stage {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(15, 118, 110, 0.24), transparent 44%),
+    radial-gradient(circle at 82% 84%, rgba(3, 105, 161, 0.18), transparent 42%),
+    linear-gradient(165deg, #0D1413 0%, #162220 52%, #0F171A 100%);
+  overflow: hidden;
+}
+
+.top-progress-track {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 8px;
+  background: rgba(255,255,255,0.12);
+  z-index: 60;
+}
+.top-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #14B8A6, #38BDF8);
+}
+
+.episode-header {
+  position: absolute;
+  top: 34px;
+  left: 56px;
+  right: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 30;
+}
+.ep-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.18);
+  color: #F8FAFC;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+.ep-dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: #14B8A6;
+}
+.ep-step-pill {
+  padding: 10px 20px;
+  border-radius: 12px;
+  background: rgba(15, 118, 110, 0.26);
+  border: 1px solid rgba(20, 184, 166, 0.45);
+  color: #CCFBF1;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+/* Single Phone Mockup */
+.phone-wrap {
+  position: absolute;
+  top: 118px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 720px;
+  height: 1468px;
+  border-radius: 54px;
+  background: #0B0F10;
+  padding: 16px;
+  box-shadow: 0 34px 90px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(255,255,255,0.14);
+  z-index: 10;
+}
+.phone-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 40px;
+  background: var(--canvas);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.status-bar {
+  height: 44px;
+  padding: 0 26px;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  flex-shrink: 0;
+}
+
+.app-bar {
+  background: var(--surface);
+  padding: 10px 20px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 4px solid var(--accent-active);
+  flex-shrink: 0;
+}
+.app-bar-title { font-size: 26px; font-weight: 800; color: var(--text); line-height: 1.15; }
+.app-bar-sub { font-size: 14px; font-weight: 600; color: var(--text-sec); margin-top: 2px; }
+.app-bar-actions { display: flex; align-items: center; gap: 10px; }
+
+.gear-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--surface-muted);
+  border: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: var(--text);
+  font-weight: 800;
+}
+
+.conn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid rgba(15, 118, 110, 0.25);
+}
+.conn-pill.offline {
+  background: var(--kasbon-soft);
+  color: var(--kasbon);
+  border-color: rgba(146, 64, 14, 0.35);
+}
+.conn-dot { width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+
+.phone-body {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--canvas);
+}
+
+.bottom-nav {
+  height: 92px;
+  background: var(--surface);
+  border-top: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 10px 8px;
+  flex-shrink: 0;
+}
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: var(--text-sec);
+  font-size: 13px;
+  font-weight: 600;
+  height: 100%;
+}
+.nav-item .nav-indicator {
+  width: 34px; height: 4px; border-radius: 3px; background: transparent; margin-bottom: 4px;
+}
+.nav-item.active { font-weight: 800; }
+.nav-item.active.teal { color: var(--primary); }
+.nav-item.active.teal .nav-indicator { background: var(--primary); }
+.nav-item.active.sky { color: var(--jasa); }
+.nav-item.active.sky .nav-indicator { background: var(--jasa); }
+.nav-item.active.amber { color: var(--kasbon); }
+.nav-item.active.amber .nav-indicator { background: var(--kasbon); }
+.nav-item.active.slate { color: var(--text); }
+.nav-item.active.slate .nav-indicator { background: var(--text); }
+
+.nav-scan-btn {
+  width: 82px; height: 56px; border-radius: 16px; background: var(--primary);
+  color: #FFFFFF; display: flex; align-items: center; justify-content: center;
+  font-size: 18px; letter-spacing: 0.6px; font-weight: 800;
+  box-shadow: 0 6px 16px rgba(15, 118, 110, 0.3);
+}
+
+/* Primitives */
+.tabular { font-variant-numeric: tabular-nums; }
+.panel { background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 14px 16px; }
+.strip { background: var(--surface-muted); border: 1.5px solid var(--border); border-radius: 14px; padding: 12px 14px; }
+.chip-row { display: flex; gap: 8px; flex-wrap: nowrap; overflow: hidden; }
+.chip {
+  padding: 8px 14px; border-radius: 11px; background: var(--surface);
+  border: 1.5px solid var(--border); font-size: 15px; font-weight: 700;
+  color: var(--text); white-space: nowrap;
+}
+.chip.active-teal { background: var(--primary); border-color: var(--primary); color: #FFF; }
+.chip.active-sky { background: var(--jasa); border-color: var(--jasa); color: #FFF; }
+.chip.active-amber { background: var(--kasbon); border-color: var(--kasbon); color: #FFF; }
+.chip.active-slate { background: var(--text); border-color: var(--text); color: #FFF; }
+
+.subtab-bar {
+  display: flex;
+  gap: 8px;
+  padding: 10px 16px 6px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.subtab-pill {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text-sec);
+  background: var(--surface-muted);
+}
+.subtab-pill.active {
+  background: var(--primary);
+  color: #FFF;
+}
+.subtab-pill.active-slate {
+  background: var(--text);
+  color: #FFF;
+}
+
+.badge {
+  display: inline-flex; align-items: center; padding: 4px 10px;
+  border-radius: 8px; font-size: 13px; font-weight: 700;
+}
+.badge-teal { background: var(--primary-soft); color: var(--primary); }
+.badge-sky { background: var(--jasa-soft); color: var(--jasa); }
+.badge-amber { background: var(--kasbon-soft); color: var(--kasbon); }
+.badge-red { background: var(--danger-soft); color: var(--danger); }
+.badge-neutral { background: var(--surface-muted); color: var(--text-sec); }
+
+.btn-primary {
+  width: 100%; padding: 14px 18px; border-radius: 14px; background: var(--primary);
+  color: #FFF; font-size: 18px; font-weight: 800; text-align: center;
+}
+.btn-sky { background: var(--jasa); }
+.btn-amber { background: var(--kasbon); }
+.btn-wa { background: #15803D; }
+.btn-outline {
+  width: 100%; padding: 12px 16px; border-radius: 14px; background: var(--surface);
+  border: 1.5px solid var(--border); color: var(--text); font-size: 16px; font-weight: 700; text-align: center;
+}
+.btn-danger-soft {
+  padding: 8px 12px; border-radius: 10px; background: var(--danger-soft);
+  border: 1px solid rgba(185,28,28,0.25); color: var(--danger); font-size: 13px; font-weight: 800;
+}
+.btn-teal-soft {
+  padding: 8px 12px; border-radius: 10px; background: var(--primary-soft);
+  border: 1px solid rgba(15,118,110,0.28); color: var(--primary); font-size: 13px; font-weight: 800;
+}
+
+.input-box { background: var(--surface); border: 1.8px solid var(--border); border-radius: 13px; padding: 10px 14px; }
+.input-box.focused { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14); }
+.input-label { font-size: 13px; font-weight: 700; color: var(--text-sec); margin-bottom: 4px; }
+.input-val { font-size: 19px; font-weight: 700; color: var(--text); min-height: 26px; display: flex; align-items: center; }
+.input-val.placeholder { color: #94A3B8; font-weight: 500; }
+.cursor-blink { display: inline-block; width: 2.5px; height: 20px; background: var(--primary); margin-left: 2px; }
+
+/* Live-Backdrop Modal Sheet (ZERO dead grey void!) */
+.sheet-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.42);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  z-index: 25;
+}
+.sheet-box {
+  background: var(--surface);
+  border-radius: 28px 28px 0 0;
+  padding: 12px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  box-shadow: 0 -16px 40px rgba(15, 23, 42, 0.25);
+  overflow: hidden;
+}
+.sheet-handle {
+  width: 46px;
+  height: 5px;
+  border-radius: 99px;
+  background: #CBD5E1;
+  margin: 0 auto 4px;
+  flex-shrink: 0;
+}
+.sheet-title-row { display: flex; align-items: center; justify-content: space-between; }
+.sheet-title { font-size: 22px; font-weight: 800; color: var(--text); }
+
+/* Product Grid */
+.prod-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; padding: 12px 16px; }
+.prod-card {
+  background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px;
+  overflow: hidden; display: flex; flex-direction: column;
+}
+.prod-card.in-cart { border-color: var(--primary); border-width: 2.2px; }
+.prod-thumb { height: 84px; position: relative; display: flex; align-items: center; justify-content: center; }
+.prod-qty-pill {
+  position: absolute; top: 8px; right: 8px; background: var(--primary); color: #FFF;
+  font-size: 13px; font-weight: 800; padding: 3px 8px; border-radius: 8px;
+}
+.prod-info { padding: 9px 12px 11px; display: flex; flex-direction: column; gap: 4px; }
+.prod-name { font-size: 16px; font-weight: 800; color: var(--text); line-height: 1.2; }
+.prod-stock { font-size: 13px; font-weight: 600; color: var(--text-sec); }
+.prod-price { font-size: 17px; font-weight: 800; color: var(--primary); }
+
+.cart-bar {
+  margin-top: auto; background: var(--surface); border-top: 2px solid var(--primary);
+  padding: 12px 16px; display: flex; align-items: center; justify-content: space-between;
+}
+
+/* Scanner Overlay */
+.scanner-overlay {
+  position: absolute; inset: 0; background: #0F172A; color: #FFF;
+  display: flex; flex-direction: column; z-index: 35;
+}
+.scanner-viewfinder {
+  flex: 1; position: relative; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at center, #1E293B 0%, #090D16 75%);
+}
+.scan-frame {
+  width: 440px; height: 240px; border: 4px solid #14B8A6; border-radius: 22px;
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: rgba(20, 184, 166, 0.08);
+}
+.scan-laser {
+  position: absolute; left: 16px; right: 16px; height: 4px;
+  background: #2DD4BF; box-shadow: 0 0 14px #2DD4BF;
+}
+.barcode-bars {
+  font-family: 'JetBrains Mono', monospace; font-size: 20px; letter-spacing: 3px;
+  color: #E2E8F0; margin-top: 10px;
+}
+
+/* Thermal 58mm Paper */
+.receipt-paper {
+  background: #FFFDF9; border: 1.5px solid #CBD5E1; border-radius: 10px;
+  padding: 14px 16px; font-family: 'JetBrains Mono', monospace; font-size: 14px;
+  line-height: 1.44; color: #0F172A; width: 100%; max-width: 460px; margin: 0 auto;
+}
+.receipt-dash { text-align: center; color: #64748B; letter-spacing: 1px; margin: 3px 0; }
+.receipt-row { display: flex; justify-content: space-between; gap: 8px; }
+
+/* Dual Phone Layout (Part 5 Offline -> Online Sync) */
+.dual-phone-wrap {
+  position: absolute; top: 158px; left: 30px; right: 30px;
+  display: flex; gap: 20px; z-index: 10;
+}
+.mini-phone {
+  flex: 1; height: 1320px; border-radius: 38px; background: #0B0F10; padding: 11px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.48), 0 0 0 2px rgba(255,255,255,0.14);
+}
+.mini-screen {
+  width: 100%; height: 100%; border-radius: 28px; background: var(--canvas);
+  overflow: hidden; display: flex; flex-direction: column;
+}
+
+/* Dynamic Pointer / Spotlight / Arrow Layer */
+.fx-layer { position: absolute; inset: 0; pointer-events: none; z-index: 45; }
+.spotlight-ring {
+  position: absolute; border-radius: 18px; border: 5px solid #FACC15;
+  box-shadow: 0 0 0 6px rgba(250, 204, 21, 0.25), 0 0 28px rgba(250, 204, 21, 0.55);
+  display: none;
+}
+.tap-ripple {
+  position: absolute; width: 68px; height: 68px; margin-left: -34px; margin-top: -34px;
+  border-radius: 50%; background: rgba(250, 204, 21, 0.35); border: 4px solid #FACC15;
+  display: none;
+}
+.callout-pill {
+  position: absolute; padding: 11px 18px; border-radius: 14px; background: #0F172A;
+  color: #FEF08A; border: 2px solid #FACC15; font-size: 21px; font-weight: 800;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45); max-width: 420px; line-height: 1.25;
+  display: none;
+}
+
+/* Intro Bumper Overlay */
+.bumper-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(155deg, #0D1B1A 0%, #0F766E 100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 80px; text-align: center; color: #FFF; z-index: 55;
+}
+.bumper-ep {
+  padding: 10px 24px; border-radius: 999px; background: rgba(255,255,255,0.16);
+  border: 1.5px solid rgba(255,255,255,0.3); font-size: 24px; font-weight: 800;
+  letter-spacing: 0.6px; margin-bottom: 24px;
+}
+.bumper-title { font-size: 58px; font-weight: 800; line-height: 1.12; margin-bottom: 20px; }
+.bumper-sub { font-size: 27px; font-weight: 600; color: #CCFBF1; line-height: 1.38; }
+
+/* Auto-Caption Bar */
+.caption-wrap {
+  position: absolute; left: 48px; right: 48px; bottom: 50px;
+  display: flex; justify-content: center; z-index: 50;
+}
+.caption-box {
+  background: rgba(15, 23, 42, 0.9); border: 1.5px solid rgba(255, 255, 255, 0.16);
+  border-radius: 20px; padding: 16px 24px; text-align: center; max-width: 980px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45); min-height: 88px;
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 7px 10px;
+}
+.cap-word { font-size: 31px; font-weight: 800; color: #F8FAFC; line-height: 1.24; }
+.cap-word.active { color: #FACC15; transform: scale(1.06); }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="top-progress-track"><div class="top-progress-fill" id="top-progress-fill"></div></div>
+
+  <div class="episode-header">
+    <div class="ep-badge"><span class="ep-dot"></span><span>PART 2 / 5</span></div>
+    <div class="ep-step-pill" id="ep-step-pill">POS-Syifa V3</div>
+  </div>
+
+  <div class="phone-wrap" id="single-phone-wrap">
+    <div class="phone-screen">
+      <div class="status-bar">
+        <span>09:15</span>
+        <span>5G &bull; 98%</span>
+      </div>
+      <div class="app-bar">
+        <div>
+          <div class="app-bar-title" id="ab-title">Kasir Toko</div>
+          <div class="app-bar-sub" id="ab-sub">Toko Syifa</div>
+        </div>
+        <div class="app-bar-actions">
+          <div class="conn-pill" id="conn-pill"><span class="conn-dot"></span><span id="conn-text">Online</span></div>
+          <div class="gear-btn" id="ab-gear" style="display:none;" title="Pengaturan Toko">&#9881;</div>
+        </div>
+      </div>
+
+      <div class="phone-body" id="phone-body"></div>
+
+      <div class="bottom-nav">
+        <div class="nav-item active teal" data-tab="kasir" data-color="teal"><div class="nav-indicator"></div><span>Kasir Toko</span></div>
+        <div class="nav-item" data-tab="jasa" data-color="sky"><div class="nav-indicator"></div><span>Jasa Saldo</span></div>
+        <div class="nav-scan-btn" id="nav-scan-btn">SCAN</div>
+        <div class="nav-item" data-tab="kasbon" data-color="amber"><div class="nav-indicator"></div><span>Kasbon</span></div>
+        <div class="nav-item" data-tab="laporan" data-color="slate"><div class="nav-indicator"></div><span>Laporan</span></div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <div class="fx-layer">
+    <svg width="1080" height="1920" style="position:absolute;inset:0;overflow:visible;">
+      <path id="arrow-path" d="" fill="none" stroke="#FACC15" stroke-width="5" stroke-linecap="round" />
+      <polygon id="arrow-head" points="" fill="#FACC15" style="display:none;" />
+    </svg>
+    <div class="spotlight-ring" id="spotlight-ring"></div>
+    <div class="tap-ripple" id="tap-ripple"></div>
+    <div class="callout-pill" id="callout-pill"></div>
+  </div>
+
+  <div class="caption-wrap">
+    <div class="caption-box" id="caption-box"></div>
+  </div>
+
+  <div class="bumper-overlay" id="bumper-overlay">
+    <div class="bumper-ep">PART 2 / 5</div>
+    <div class="bumper-title">Kasir Toko, Qty Custom &amp; Riwayat</div>
+    <div class="bumper-sub">Scan cepat, pilihan berat pecahan + input custom terbuka, uang cepat Rp150rb, dan riwayat transaksi.</div>
+  </div>
+</div>
+
+<script>
+
+const TIMING_DATA = {"duration": 73.76, "words": [{"word": "Di", "start": 2.0, "end": 2.132}, {"word": "bagian", "start": 2.132, "end": 2.529}, {"word": "kedua,", "start": 2.529, "end": 3.024}, {"word": "kita", "start": 3.024, "end": 3.289}, {"word": "praktikkan", "start": 3.289, "end": 3.95}, {"word": "transaksi", "start": 3.95, "end": 4.544}, {"word": "Kasir", "start": 4.544, "end": 4.875}, {"word": "Toko", "start": 4.875, "end": 5.139}, {"word": "sehari-hari", "start": 5.139, "end": 5.866}, {"word": "lengkap", "start": 5.866, "end": 6.329}, {"word": "dengan", "start": 6.329, "end": 6.725}, {"word": "barang", "start": 6.725, "end": 7.122}, {"word": "pecahan", "start": 7.122, "end": 7.584}, {"word": "dan", "start": 7.584, "end": 7.783}, {"word": "riwayat", "start": 7.783, "end": 8.245}, {"word": "transaksi.", "start": 8.245, "end": 8.84}, {"word": "Di", "start": 9.48, "end": 9.623}, {"word": "tab", "start": 9.623, "end": 9.837}, {"word": "Kasir", "start": 9.837, "end": 10.194}, {"word": "Toko,", "start": 10.194, "end": 10.658}, {"word": "kita", "start": 10.658, "end": 10.943}, {"word": "sudah", "start": 10.943, "end": 11.3}, {"word": "bisa", "start": 11.3, "end": 11.585}, {"word": "langsung", "start": 11.585, "end": 12.156}, {"word": "melihat", "start": 12.156, "end": 12.656}, {"word": "dua", "start": 12.656, "end": 12.87}, {"word": "sub", "start": 12.87, "end": 13.084}, {"word": "tab:", "start": 13.084, "end": 13.477}, {"word": "Katalog", "start": 13.477, "end": 13.976}, {"word": "dan", "start": 13.976, "end": 14.19}, {"word": "Riwayat.", "start": 14.19, "end": 14.69}, {"word": "Pertama,", "start": 15.39, "end": 15.998}, {"word": "pindai", "start": 15.998, "end": 16.383}, {"word": "barcode", "start": 16.383, "end": 16.831}, {"word": "Beras", "start": 16.831, "end": 17.151}, {"word": "lima", "start": 17.151, "end": 17.407}, {"word": "kilogram", "start": 17.407, "end": 17.919}, {"word": "enam", "start": 17.919, "end": 18.176}, {"word": "puluh", "start": 18.176, "end": 18.496}, {"word": "delapan", "start": 18.496, "end": 18.944}, {"word": "ribu", "start": 18.944, "end": 19.2}, {"word": "rupiah", "start": 19.2, "end": 19.584}, {"word": "dan", "start": 19.584, "end": 19.776}, {"word": "Minyak", "start": 19.776, "end": 20.161}, {"word": "Goreng", "start": 20.161, "end": 20.545}, {"word": "satu", "start": 20.545, "end": 20.801}, {"word": "liter", "start": 20.801, "end": 21.121}, {"word": "delapan", "start": 21.121, "end": 21.569}, {"word": "belas", "start": 21.569, "end": 21.89}, {"word": "ribu", "start": 21.89, "end": 22.146}, {"word": "rupiah.", "start": 22.146, "end": 22.53}, {"word": "Lalu", "start": 23.04, "end": 23.26}, {"word": "tambahkan", "start": 23.26, "end": 23.754}, {"word": "dua", "start": 23.754, "end": 23.918}, {"word": "bungkus", "start": 23.918, "end": 24.303}, {"word": "Indomie", "start": 24.303, "end": 24.687}, {"word": "Goreng", "start": 24.687, "end": 25.016}, {"word": "tujuh", "start": 25.016, "end": 25.291}, {"word": "ribu", "start": 25.291, "end": 25.511}, {"word": "rupiah.", "start": 25.511, "end": 25.84}, {"word": "Nah,", "start": 26.34, "end": 26.66}, {"word": "untuk", "start": 26.66, "end": 26.951}, {"word": "Bawang", "start": 26.951, "end": 27.3}, {"word": "Merah", "start": 27.3, "end": 27.591}, {"word": "yang", "start": 27.591, "end": 27.824}, {"word": "dibeli", "start": 27.824, "end": 28.173}, {"word": "seperempat", "start": 28.173, "end": 28.755}, {"word": "kilogram,", "start": 28.755, "end": 29.365}, {"word": "ketuk", "start": 29.365, "end": 29.656}, {"word": "produknya.", "start": 29.656, "end": 30.18}, {"word": "Di", "start": 30.98, "end": 31.103}, {"word": "jendela", "start": 31.103, "end": 31.534}, {"word": "jumlah", "start": 31.534, "end": 31.903}, {"word": "pecahan", "start": 31.903, "end": 32.334}, {"word": "yang", "start": 32.334, "end": 32.58}, {"word": "muncul,", "start": 32.58, "end": 33.103}, {"word": "kamu", "start": 33.103, "end": 33.349}, {"word": "bisa", "start": 33.349, "end": 33.595}, {"word": "langsung", "start": 33.595, "end": 34.087}, {"word": "pilih", "start": 34.087, "end": 34.395}, {"word": "tombol", "start": 34.395, "end": 34.764}, {"word": "cepat", "start": 34.764, "end": 35.072}, {"word": "seperempat", "start": 35.072, "end": 35.687}, {"word": "kilogram,", "start": 35.687, "end": 36.333}, {"word": "atau", "start": 36.333, "end": 36.579}, {"word": "ketik", "start": 36.579, "end": 36.887}, {"word": "langsung", "start": 36.887, "end": 37.379}, {"word": "berat", "start": 37.379, "end": 37.687}, {"word": "custom", "start": 37.687, "end": 38.056}, {"word": "di", "start": 38.056, "end": 38.179}, {"word": "kolom", "start": 38.179, "end": 38.487}, {"word": "input", "start": 38.487, "end": 38.794}, {"word": "yang", "start": 38.794, "end": 39.04}, {"word": "terbuka", "start": 39.04, "end": 39.471}, {"word": "di", "start": 39.471, "end": 39.594}, {"word": "bawahnya", "start": 39.594, "end": 40.086}, {"word": "tanpa", "start": 40.086, "end": 40.394}, {"word": "perlu", "start": 40.394, "end": 40.702}, {"word": "klik", "start": 40.702, "end": 40.948}, {"word": "tambahan.", "start": 40.948, "end": 41.44}, {"word": "Tambahkan", "start": 42.12, "end": 42.629}, {"word": "juga", "start": 42.629, "end": 42.855}, {"word": "satu", "start": 42.855, "end": 43.081}, {"word": "ikat", "start": 43.081, "end": 43.307}, {"word": "Kangkung", "start": 43.307, "end": 43.759}, {"word": "lima", "start": 43.759, "end": 43.985}, {"word": "ribu", "start": 43.985, "end": 44.211}, {"word": "rupiah.", "start": 44.211, "end": 44.55}, {"word": "Total", "start": 44.98, "end": 45.284}, {"word": "belanja", "start": 45.284, "end": 45.71}, {"word": "seratus", "start": 45.71, "end": 46.136}, {"word": "delapan", "start": 46.136, "end": 46.562}, {"word": "ribu", "start": 46.562, "end": 46.805}, {"word": "rupiah.", "start": 46.805, "end": 47.17}, {"word": "Ketuk", "start": 47.77, "end": 48.084}, {"word": "Bayar", "start": 48.084, "end": 48.398}, {"word": "Sekarang.", "start": 48.398, "end": 48.9}, {"word": "Di", "start": 49.52, "end": 49.642}, {"word": "layar", "start": 49.642, "end": 49.946}, {"word": "checkout,", "start": 49.946, "end": 50.585}, {"word": "cukup", "start": 50.585, "end": 50.889}, {"word": "ketuk", "start": 50.889, "end": 51.194}, {"word": "tombol", "start": 51.194, "end": 51.559}, {"word": "uang", "start": 51.559, "end": 51.802}, {"word": "cepat", "start": 51.802, "end": 52.107}, {"word": "seratus", "start": 52.107, "end": 52.533}, {"word": "lima", "start": 52.533, "end": 52.776}, {"word": "puluh", "start": 52.776, "end": 53.08}, {"word": "ribu", "start": 53.08, "end": 53.324}, {"word": "rupiah,", "start": 53.324, "end": 53.841}, {"word": "kembalian", "start": 53.841, "end": 54.389}, {"word": "empat", "start": 54.389, "end": 54.693}, {"word": "puluh", "start": 54.693, "end": 54.997}, {"word": "dua", "start": 54.997, "end": 55.18}, {"word": "ribu", "start": 55.18, "end": 55.423}, {"word": "rupiah", "start": 55.423, "end": 55.789}, {"word": "langsung", "start": 55.789, "end": 56.275}, {"word": "terhitung", "start": 56.275, "end": 56.823}, {"word": "otomatis.", "start": 56.823, "end": 57.31}, {"word": "Tekan", "start": 57.82, "end": 58.17}, {"word": "Konfirmasi", "start": 58.17, "end": 58.87}, {"word": "Bayar.", "start": 58.87, "end": 59.22}, {"word": "Saldo", "start": 60.26, "end": 60.579}, {"word": "kas", "start": 60.579, "end": 60.771}, {"word": "tunai", "start": 60.771, "end": 61.09}, {"word": "naik", "start": 61.09, "end": 61.345}, {"word": "jadi", "start": 61.345, "end": 61.601}, {"word": "enam", "start": 61.601, "end": 61.856}, {"word": "ratus", "start": 61.856, "end": 62.175}, {"word": "delapan", "start": 62.175, "end": 62.622}, {"word": "ribu", "start": 62.622, "end": 62.878}, {"word": "rupiah,", "start": 62.878, "end": 63.42}, {"word": "dan", "start": 63.42, "end": 63.612}, {"word": "kalau", "start": 63.612, "end": 63.931}, {"word": "kita", "start": 63.931, "end": 64.187}, {"word": "buka", "start": 64.187, "end": 64.442}, {"word": "sub", "start": 64.442, "end": 64.633}, {"word": "tab", "start": 64.633, "end": 64.825}, {"word": "Riwayat", "start": 64.825, "end": 65.272}, {"word": "di", "start": 65.272, "end": 65.4}, {"word": "Kasir", "start": 65.4, "end": 65.719}, {"word": "Toko,", "start": 65.719, "end": 66.134}, {"word": "transaksi", "start": 66.134, "end": 66.708}, {"word": "tadi", "start": 66.708, "end": 66.964}, {"word": "langsung", "start": 66.964, "end": 67.475}, {"word": "tampil", "start": 67.475, "end": 67.858}, {"word": "lengkap", "start": 67.858, "end": 68.305}, {"word": "dengan", "start": 68.305, "end": 68.688}, {"word": "tombol", "start": 68.688, "end": 69.071}, {"word": "Cetak", "start": 69.071, "end": 69.39}, {"word": "Struk", "start": 69.39, "end": 69.709}, {"word": "dan", "start": 69.709, "end": 69.901}, {"word": "tombol", "start": 69.901, "end": 70.284}, {"word": "Batalkan", "start": 70.284, "end": 70.795}, {"word": "jika", "start": 70.795, "end": 71.05}, {"word": "ada", "start": 71.05, "end": 71.242}, {"word": "salah", "start": 71.242, "end": 71.561}, {"word": "input.", "start": 71.561, "end": 71.88}], "sentences": [{"idx": 1, "start": 2.0, "end": 8.84, "text": "Di bagian kedua, kita praktikkan transaksi Kasir Toko sehari-hari lengkap dengan barang pecahan dan riwayat transaksi."}, {"idx": 2, "start": 9.48, "end": 14.69, "text": "Di tab Kasir Toko, kita sudah bisa langsung melihat dua sub tab: Katalog dan Riwayat."}, {"idx": 3, "start": 15.39, "end": 22.53, "text": "Pertama, pindai barcode Beras lima kilogram enam puluh delapan ribu rupiah dan Minyak Goreng satu liter delapan belas ribu rupiah."}, {"idx": 4, "start": 23.04, "end": 25.84, "text": "Lalu tambahkan dua bungkus Indomie Goreng tujuh ribu rupiah."}, {"idx": 5, "start": 26.34, "end": 30.18, "text": "Nah, untuk Bawang Merah yang dibeli seperempat kilogram, ketuk produknya."}, {"idx": 6, "start": 30.98, "end": 41.44, "text": "Di jendela jumlah pecahan yang muncul, kamu bisa langsung pilih tombol cepat seperempat kilogram, atau ketik langsung berat custom di kolom input yang terbuka di bawahnya tanpa perlu klik tambahan."}, {"idx": 7, "start": 42.12, "end": 44.55, "text": "Tambahkan juga satu ikat Kangkung lima ribu rupiah."}, {"idx": 8, "start": 44.98, "end": 47.17, "text": "Total belanja seratus delapan ribu rupiah."}, {"idx": 9, "start": 47.77, "end": 48.9, "text": "Ketuk Bayar Sekarang."}, {"idx": 10, "start": 49.52, "end": 57.31, "text": "Di layar checkout, cukup ketuk tombol uang cepat seratus lima puluh ribu rupiah, kembalian empat puluh dua ribu rupiah langsung terhitung otomatis."}, {"idx": 11, "start": 57.82, "end": 59.22, "text": "Tekan Konfirmasi Bayar."}, {"idx": 12, "start": 60.26, "end": 71.88, "text": "Saldo kas tunai naik jadi enam ratus delapan ribu rupiah, dan kalau kita buka sub tab Riwayat di Kasir Toko, transaksi tadi langsung tampil lengkap dengan tombol Cetak Struk dan tombol Batalkan jika ada salah input."}]};
+window.__HYPERFRAMES_DURATION__ = TIMING_DATA.duration;
+function S(n) { return TIMING_DATA.sentences[n - 1]; }
+function at(n, frac) { const x = S(n); return x.start + frac * (x.end - x.start); }
+
+function renderCaption(t) {
+  const box = document.getElementById('caption-box');
+  const words = TIMING_DATA.words;
+  if (!words || !words.length) { box.style.visibility = 'hidden'; return; }
+  let activeIdx = -1;
+  for (let i = 0; i < words.length; i++) {
+    if (t >= words[i].start && t <= words[i].end + 0.12) { activeIdx = i; break; }
+  }
+  if (activeIdx === -1) {
+    if (t < words[0].start || t > words[words.length - 1].end + 0.45) {
+      box.style.visibility = 'hidden';
+      return;
+    }
+    for (let i = words.length - 1; i >= 0; i--) {
+      if (t >= words[i].start) { activeIdx = i; break; }
+    }
+  }
+  box.style.visibility = 'visible';
+  const chunkSize = 5;
+  const chunkStart = Math.floor(activeIdx / chunkSize) * chunkSize;
+  const chunk = words.slice(chunkStart, chunkStart + chunkSize);
+  box.innerHTML = chunk.map((w, idx) => {
+    const isAct = (chunkStart + idx) === activeIdx;
+    return `<span class="cap-word ${isAct ? 'active' : ''}">${w.word}</span>`;
+  }).join('');
+}
+
+function typedSlice(fullText, t, startT, endT) {
+  if (t <= startT) return '';
+  if (t >= endT) return fullText;
+  const p = (t - startT) / Math.max(0.01, endT - startT);
+  const n = Math.max(1, Math.min(fullText.length, Math.ceil(p * fullText.length)));
+  return fullText.slice(0, n);
+}
+
+function hidePointer() {
+  document.getElementById('spotlight-ring').style.display = 'none';
+  document.getElementById('tap-ripple').style.display = 'none';
+  document.getElementById('callout-pill').style.display = 'none';
+  document.getElementById('arrow-path').setAttribute('d', '');
+  document.getElementById('arrow-head').style.display = 'none';
+}
+
+function pointToTarget(selector, label, opts = {}) {
+  const el = document.querySelector(selector);
+  if (!el) { hidePointer(); return; }
+  const rect = el.getBoundingClientRect();
+  if (rect.width < 2 || rect.height < 2) { hidePointer(); return; }
+
+  const pad = opts.pad ?? 6;
+  const ring = document.getElementById('spotlight-ring');
+  ring.style.display = 'block';
+  ring.style.left = (rect.left - pad) + 'px';
+  ring.style.top = (rect.top - pad) + 'px';
+  ring.style.width = (rect.width + pad * 2) + 'px';
+  ring.style.height = (rect.height + pad * 2) + 'px';
+
+  const ripple = document.getElementById('tap-ripple');
+  if (opts.tap) {
+    ripple.style.display = 'block';
+    ripple.style.left = (rect.left + rect.width / 2) + 'px';
+    ripple.style.top = (rect.top + rect.height / 2) + 'px';
+    const sc = 0.85 + 0.3 * (opts.tapProgress ?? 0.5);
+    ripple.style.transform = `scale(${sc.toFixed(2)})`;
+  } else {
+    ripple.style.display = 'none';
+  }
+
+  const pill = document.getElementById('callout-pill');
+  const arrowPath = document.getElementById('arrow-path');
+  const arrowHead = document.getElementById('arrow-head');
+  if (!label) {
+    pill.style.display = 'none';
+    arrowPath.setAttribute('d', '');
+    arrowHead.style.display = 'none';
+    return;
+  }
+
+  pill.style.display = 'block';
+  pill.textContent = label;
+  const pillRect = pill.getBoundingClientRect();
+  const pw = pillRect.width || 280;
+  const ph = pillRect.height || 54;
+
+  const targetCx = rect.left + rect.width / 2;
+  const targetCy = rect.top + rect.height / 2;
+  const preferSide = opts.side || (targetCy > 1250 ? 'top' : (targetCx > 540 ? 'left' : 'right'));
+
+  let px, py, sx, sy, ex, ey, cx1, cy1;
+  if (preferSide === 'top') {
+    px = Math.max(36, Math.min(1044 - pw, targetCx - pw / 2));
+    py = Math.max(126, rect.top - ph - (opts.gap ?? 72));
+    sx = px + pw / 2; sy = py + ph;
+    ex = targetCx; ey = rect.top - pad - 4;
+    cx1 = (sx + ex) / 2 + 22; cy1 = (sy + ey) / 2;
+  } else if (preferSide === 'bottom') {
+    px = Math.max(36, Math.min(1044 - pw, targetCx - pw / 2));
+    py = Math.min(1630 - ph, rect.bottom + (opts.gap ?? 68));
+    sx = px + pw / 2; sy = py;
+    ex = targetCx; ey = rect.bottom + pad + 4;
+    cx1 = (sx + ex) / 2 - 22; cy1 = (sy + ey) / 2;
+  } else if (preferSide === 'left') {
+    px = 28;
+    py = Math.max(140, Math.min(1590 - ph, targetCy - ph / 2 - 36));
+    sx = px + pw; sy = py + ph / 2;
+    ex = rect.left - pad - 4; ey = targetCy;
+    cx1 = (sx + ex) / 2; cy1 = sy - 24;
+  } else {
+    px = Math.max(1052 - pw, 620);
+    py = Math.max(140, Math.min(1590 - ph, targetCy - ph / 2 - 36));
+    sx = px; sy = py + ph / 2;
+    ex = rect.right + pad + 4; ey = targetCy;
+    cx1 = (sx + ex) / 2; cy1 = sy - 24;
+  }
+
+  pill.style.left = px + 'px';
+  pill.style.top = py + 'px';
+
+  arrowPath.setAttribute('d', `M ${sx} ${sy} Q ${cx1} ${cy1} ${ex} ${ey}`);
+  const ang = Math.atan2(ey - cy1, ex - cx1);
+  const sz = 14;
+  const x1 = ex - sz * Math.cos(ang - 0.5);
+  const y1 = ey - sz * Math.sin(ang - 0.5);
+  const x2 = ex - sz * Math.cos(ang + 0.5);
+  const y2 = ey - sz * Math.sin(ang + 0.5);
+  arrowHead.setAttribute('points', `${ex},${ey} ${x1},${y1} ${x2},${y2}`);
+  arrowHead.style.display = 'block';
+}
+
+function setShell(tabKey, title, subtitle, accentColor, onlineText, isOffline, showGear) {
+  document.documentElement.style.setProperty('--accent-active', accentColor);
+  document.getElementById('ab-title').textContent = title;
+  document.getElementById('ab-sub').textContent = subtitle;
+  const pill = document.getElementById('conn-pill');
+  pill.className = 'conn-pill' + (isOffline ? ' offline' : '');
+  document.getElementById('conn-text').textContent = onlineText;
+  const gear = document.getElementById('ab-gear');
+  if (gear) gear.style.display = showGear ? 'flex' : 'none';
+
+  document.querySelectorAll('.nav-item').forEach(el => {
+    const k = el.getAttribute('data-tab');
+    el.className = 'nav-item' + (k === tabKey ? ' active ' + el.getAttribute('data-color') : '');
+  });
+}
+
+function withSheet(parentHtml, sheetHtml, heightPct) {
+  return `
+    <div style="position:relative;flex:1;display:flex;flex-direction:column;overflow:hidden;">
+      <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;">${parentHtml}</div>
+      <div class="sheet-scrim">
+        <div class="sheet-box" style="height:auto;max-height:${heightPct}%;padding-bottom:24px;">
+          <div class="sheet-handle"></div>
+          ${sheetHtml}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+window.__HYPERFRAMES_SEEK__ = function(t) {
+  const dur = window.__HYPERFRAMES_DURATION__;
+  const pct = Math.max(0, Math.min(100, (t / dur) * 100));
+  document.getElementById('top-progress-fill').style.width = pct.toFixed(2) + '%';
+  renderScene(t);
+  renderCaption(t);
+};
+
+
+function kasirCatalogHtml(opts = {}) {
+  const count = opts.count ?? 0;
+  const total = opts.total ?? 'Rp0';
+  const beras = opts.beras ?? 0;
+  const minyak = opts.minyak ?? 0;
+  const indomie = opts.indomie ?? 0;
+  const bawang = opts.bawang ?? '';
+  const kangkung = opts.kangkung ?? 0;
+  return `
+    <div class="subtab-bar">
+      <div class="subtab-pill active">Katalog</div>
+      <div class="subtab-pill" id="subtab-riwayat-kasir">Riwayat (${opts.historyCount ?? 0})</div>
+    </div>
+    <div style="padding:10px 16px 2px;">
+      <div class="input-box" style="padding:9px 12px;"><span style="color:#94A3B8;font-size:15px;font-weight:600;">Cari nama produk atau scan barcode...</span></div>
+    </div>
+    <div class="prod-grid">
+      <div class="prod-card ${beras ? 'in-cart' : ''}">
+        <div class="prod-thumb" style="background:#ECFDF5;">
+          <span style="font-size:32px;font-weight:800;color:#0F766E;">BRS</span>
+          ${beras ? `<span class="prod-qty-pill">${beras}x</span>` : ''}
+        </div>
+        <div class="prod-info">
+          <div class="prod-name">Beras Ramos 5kg</div>
+          <div class="prod-stock">Stok 14 karung</div>
+          <div class="prod-price tabular">Rp68.000</div>
+        </div>
+      </div>
+      <div class="prod-card ${minyak ? 'in-cart' : ''}">
+        <div class="prod-thumb" style="background:#FEF3C7;">
+          <span style="font-size:32px;font-weight:800;color:#B45309;">MYK</span>
+          ${minyak ? `<span class="prod-qty-pill">${minyak}x</span>` : ''}
+        </div>
+        <div class="prod-info">
+          <div class="prod-name">Minyak Goreng 1L</div>
+          <div class="prod-stock">Stok 30 liter</div>
+          <div class="prod-price tabular">Rp18.000</div>
+        </div>
+      </div>
+      <div class="prod-card ${indomie ? 'in-cart' : ''}">
+        <div class="prod-thumb" style="background:#FEE2E2;">
+          <span style="font-size:32px;font-weight:800;color:#B91C1C;">IND</span>
+          ${indomie ? `<span class="prod-qty-pill">${indomie}x</span>` : ''}
+        </div>
+        <div class="prod-info">
+          <div class="prod-name">Indomie Goreng</div>
+          <div class="prod-stock">Stok 48 pcs</div>
+          <div class="prod-price tabular">Rp3.500</div>
+        </div>
+      </div>
+      <div id="card-bawang" class="prod-card ${bawang ? 'in-cart' : ''}">
+        <div class="prod-thumb" style="background:#FCE7F3;">
+          <span style="font-size:32px;font-weight:800;color:#9D174D;">BWG</span>
+          ${bawang ? `<span class="prod-qty-pill">${bawang}</span>` : ''}
+        </div>
+        <div class="prod-info">
+          <div class="prod-name">Bawang Merah</div>
+          <div class="prod-stock">Timbangan &bull; 5 kg</div>
+          <div class="prod-price tabular">Rp40.000/kg</div>
+        </div>
+      </div>
+      <div id="card-kangkung" class="prod-card ${kangkung ? 'in-cart' : ''}">
+        <div class="prod-thumb" style="background:#DCFCE7;">
+          <span style="font-size:32px;font-weight:800;color:#15803D;">KNG</span>
+          ${kangkung ? `<span class="prod-qty-pill">${kangkung}x</span>` : ''}
+        </div>
+        <div class="prod-info">
+          <div class="prod-name">Kangkung Segar</div>
+          <div class="prod-stock">Sayur &bull; 12 ikat</div>
+          <div class="prod-price tabular">Rp5.000</div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-thumb" style="background:#E0F2FE;">
+          <span style="font-size:32px;font-weight:800;color:#0369A1;">KPI</span>
+        </div>
+        <div class="prod-info">
+          <div class="prod-name">Kopi Kapal Api</div>
+          <div class="prod-stock">Minuman &bull; pcs</div>
+          <div class="prod-price tabular">Rp2.500</div>
+        </div>
+      </div>
+    </div>
+    <div class="cart-bar">
+      <div>
+        <div style="font-size:14px;color:var(--text-sec);font-weight:700;">${count} item di keranjang</div>
+        <div class="tabular" style="font-size:24px;font-weight:800;color:var(--text);">${total}</div>
+      </div>
+      <div id="btn-bayar-bar" class="btn-primary" style="width:auto;padding:13px 24px;">Bayar Sekarang</div>
+    </div>
+  `;
+}
+
+function kasirRiwayatHtml() {
+  return `
+    <div class="subtab-bar">
+      <div class="subtab-pill">Katalog</div>
+      <div class="subtab-pill active">Riwayat (1)</div>
+    </div>
+    <div style="padding:14px 16px;display:flex;flex-direction:column;gap:12px;">
+      <div class="strip" style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div style="font-size:13px;color:var(--text-sec);font-weight:700;">Omzet Toko Hari Ini</div>
+          <div class="tabular" style="font-size:22px;font-weight:800;color:var(--primary);">Rp108.000</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:13px;color:var(--text-sec);font-weight:700;">Kas Tunai</div>
+          <div class="tabular" style="font-size:22px;font-weight:800;color:var(--text);">Rp608.000</div>
+        </div>
+      </div>
+      <div id="riwayat-tx-card" class="panel" style="border-color:var(--primary);display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+          <div>
+            <div style="font-size:17px;font-weight:800;">#TX-001 &bull; Tunai</div>
+            <div style="font-size:13px;color:var(--text-sec);font-weight:600;">09:16 &bull; 5 item (Beras, Minyak, Indomie 2x, Bawang 1/4 kg, Kangkung)</div>
+          </div>
+          <div class="tabular" style="font-size:19px;font-weight:800;color:var(--primary);">Rp108.000</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid var(--border);">
+          <span class="badge badge-teal">Tunai Rp150rb &bull; Kembali Rp42rb</span>
+          <div style="display:flex;gap:8px;">
+            <div id="btn-riwayat-struk" class="btn-teal-soft">Struk 58mm</div>
+            <div id="btn-riwayat-void" class="btn-danger-soft">Batalkan</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderScene(t) {
+  const bumper = document.getElementById('bumper-overlay');
+  const body = document.getElementById('phone-body');
+  const stepPill = document.getElementById('ep-step-pill');
+
+  if (t < 2.0) {
+    bumper.style.display = 'flex';
+    bumper.style.opacity = t > 1.55 ? String(Math.max(0, 1 - (t - 1.55) / 0.45)) : '1';
+    hidePointer();
+    return;
+  }
+  bumper.style.display = 'none';
+  setShell('kasir', 'Kasir Toko', 'Toko Syifa', '#0F766E', 'Online', false, false);
+
+  // S1-S2: Katalog & Sub-tab Riwayat
+  if (t < S(3).start) {
+    stepPill.textContent = '1. Katalog & Sub-tab Riwayat';
+    body.innerHTML = kasirCatalogHtml({ count: 0, total: 'Rp0' });
+    if (t >= at(2, 0.35)) {
+      pointToTarget('#subtab-riwayat-kasir', 'Sub-tab Riwayat Transaksi', { side: 'bottom' });
+    } else {
+      hidePointer();
+    }
+    return;
+  }
+
+  // S3-S5: Scan Beras, Minyak, Indomie x2, lalu ketuk Bawang Merah
+  if (t < S(6).start) {
+    stepPill.textContent = '2. Scan & Tambah Barang';
+    const hasBeras = t >= at(3, 0.22);
+    const hasMinyak = t >= at(3, 0.70);
+    const hasIndomie = t >= at(4, 0.40);
+    let total = 'Rp0';
+    let cnt = 0;
+    if (hasIndomie) { total = 'Rp93.000'; cnt = 4; }
+    else if (hasMinyak) { total = 'Rp86.000'; cnt = 2; }
+    else if (hasBeras) { total = 'Rp68.000'; cnt = 1; }
+    body.innerHTML = kasirCatalogHtml({
+      count: cnt, total,
+      beras: hasBeras ? 1 : 0,
+      minyak: hasMinyak ? 1 : 0,
+      indomie: hasIndomie ? 2 : 0,
+    });
+    if (t >= at(5, 0.25)) {
+      pointToTarget('#card-bawang', 'Ketuk Bawang Merah', { side: 'left', tap: t >= at(5, 0.85) });
+    } else {
+      hidePointer();
+    }
+    return;
+  }
+
+  // S6: Qty Pecahan Compact Sheet (preset 1/4 kg + input custom terbuka)
+  if (t < S(7).start) {
+    stepPill.textContent = '3. Qty Pecahan & Input Custom';
+    const picked = t >= at(6, 0.38);
+    const parent = kasirCatalogHtml({ count: 4, total: 'Rp93.000', beras: 1, minyak: 1, indomie: 2 });
+    const sheet = `
+      <div class="sheet-title-row">
+        <div class="sheet-title">Bawang Merah (Rp40.000/kg)</div>
+        <span class="badge badge-teal">kg</span>
+      </div>
+      <div style="font-size:14px;font-weight:700;color:var(--text-sec);">Pilih Cepat Berat / Qty</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;">
+        <div id="preset-quarter" class="chip ${picked ? 'active-teal' : ''}" style="text-align:center;padding:12px 6px;">1/4 kg</div>
+        <div class="chip" style="text-align:center;padding:12px 6px;">1/2 kg</div>
+        <div class="chip" style="text-align:center;padding:12px 6px;">3/4 kg</div>
+        <div class="chip" style="text-align:center;padding:12px 6px;">1 kg</div>
+      </div>
+      <div id="custom-qty-box" class="input-box focused">
+        <div class="input-label">Berat / Qty Custom (Langsung Ketik, mis. 0.35 atau 1.5)</div>
+        <div class="input-val tabular">0.25 <span style="font-size:15px;color:var(--text-sec);margin-left:8px;">kg</span></div>
+      </div>
+      <div class="strip" style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:15px;font-weight:700;">Subtotal Bawang Merah</span>
+        <span class="tabular" style="font-size:21px;font-weight:800;color:var(--primary);">Rp10.000</span>
+      </div>
+      <div id="btn-add-bawang" class="btn-primary" style="margin-top:6px;">Tambah ke Keranjang (Rp10.000)</div>
+    `;
+    body.innerHTML = withSheet(parent, sheet, 58);
+    if (t >= at(6, 0.22) && t < at(6, 0.52)) {
+      pointToTarget('#preset-quarter', 'Preset 1/4 kg', { side: 'top', tap: t >= at(6, 0.38) });
+    } else if (t >= at(6, 0.54) && t < at(6, 0.88)) {
+      pointToTarget('#custom-qty-box', 'Input Berat Custom Terbuka', { side: 'top' });
+    } else if (t >= at(6, 0.88)) {
+      pointToTarget('#btn-add-bawang', 'Tambah ke Keranjang', { side: 'top', tap: t >= at(6, 0.93) });
+    } else {
+      hidePointer();
+    }
+    return;
+  }
+
+  // S7-S9: Tambah Kangkung -> Total Rp108.000 -> Ketuk Bayar Sekarang
+  if (t < S(10).start) {
+    stepPill.textContent = '4. Total Belanja Rp108.000';
+    const hasKangkung = t >= at(7, 0.40);
+    body.innerHTML = kasirCatalogHtml({
+      count: hasKangkung ? 5 : 4,
+      total: hasKangkung ? 'Rp108.000' : 'Rp103.000',
+      beras: 1, minyak: 1, indomie: 2, bawang: '1/4 kg', kangkung: hasKangkung ? 1 : 0,
+    });
+    if (t >= S(9).start) {
+      pointToTarget('#btn-bayar-bar', 'Ketuk Bayar Sekarang', { side: 'top', tap: t >= at(9, 0.55) });
+    } else {
+      hidePointer();
+    }
+    return;
+  }
+
+  // S10-S11: Checkout + Uang Cepat Rp150rb + Konfirmasi Bayar
+  if (t < S(12).start) {
+    stepPill.textContent = '5. Checkout & Uang Cepat Rp150rb';
+    const tapped150 = t >= at(10, 0.42);
+    const confirmed = t >= at(11, 0.65);
+    const parent = kasirCatalogHtml({
+      count: 5, total: 'Rp108.000',
+      beras: 1, minyak: 1, indomie: 2, bawang: '1/4 kg', kangkung: 1,
+    });
+    const sheet = `
+      <div class="sheet-title-row">
+        <div class="sheet-title">Checkout Kasir Toko</div>
+        <span class="badge badge-teal">5 Item</span>
+      </div>
+      <div class="strip" style="display:flex;flex-direction:column;gap:5px;font-size:14px;">
+        <div style="display:flex;justify-content:space-between;"><span>Beras 5kg (1) + Minyak 1L (1)</span><span class="tabular" style="font-weight:700;">Rp86.000</span></div>
+        <div style="display:flex;justify-content:space-between;"><span>Indomie (2) + Bawang (1/4 kg) + Kangkung (1)</span><span class="tabular" style="font-weight:700;">Rp22.000</span></div>
+        <div style="display:flex;justify-content:space-between;padding-top:6px;border-top:1px solid var(--border);font-size:18px;font-weight:800;">
+          <span>Total Bayar (Diskon Rp0)</span><span class="tabular" style="color:var(--primary);">Rp108.000</span>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+        <div class="chip active-teal" style="text-align:center;">Tunai</div>
+        <div class="chip" style="text-align:center;">Transfer</div>
+        <div class="chip" style="text-align:center;">Kasbon</div>
+      </div>
+      <div style="font-size:13px;font-weight:700;color:var(--text-sec);">Tombol Uang Cepat</div>
+      <div class="chip-row" style="gap:6px;">
+        <div class="chip" style="padding:8px 10px;font-size:14px;">Uang Pas</div>
+        <div class="chip" style="padding:8px 10px;font-size:14px;">Rp20rb</div>
+        <div class="chip" style="padding:8px 10px;font-size:14px;">Rp50rb</div>
+        <div class="chip" style="padding:8px 10px;font-size:14px;">Rp100rb</div>
+        <div id="btn-cash-150" class="chip ${tapped150 ? 'active-teal' : ''}" style="padding:8px 10px;font-size:14px;">Rp150rb</div>
+      </div>
+      <div class="panel" style="display:flex;justify-content:space-between;align-items:center;background:#F0FDFA;border-color:var(--primary);">
+        <div>
+          <div style="font-size:13px;color:var(--text-sec);font-weight:700;">Uang Diterima</div>
+          <div class="tabular" style="font-size:21px;font-weight:800;">${tapped150 ? 'Rp150.000' : 'Rp0'}</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:13px;color:var(--primary);font-weight:700;">Kembalian</div>
+          <div class="tabular" style="font-size:23px;font-weight:800;color:var(--primary);">${tapped150 ? 'Rp42.000' : 'Rp0'}</div>
+        </div>
+      </div>
+      <div id="btn-confirm-pay" class="btn-primary" style="margin-top:6px;">${confirmed ? 'Transaksi Tersimpan!' : 'Konfirmasi Bayar'}</div>
+    `;
+    body.innerHTML = withSheet(parent, sheet, 85);
+    if (t >= at(10, 0.16) && t < at(10, 0.60)) {
+      pointToTarget('#btn-cash-150', 'Ketuk Uang Cepat Rp150rb', { side: 'top', tap: t >= at(10, 0.40) });
+    } else if (t >= S(11).start) {
+      pointToTarget('#btn-confirm-pay', 'Konfirmasi Bayar', { side: 'top', tap: t >= at(11, 0.62) });
+    } else {
+      hidePointer();
+    }
+    return;
+  }
+
+  // S12: Kas Tunai naik Rp608rb -> Buka sub-tab Riwayat (1)
+  if (t < at(12, 0.34)) {
+    stepPill.textContent = '6. Kas Tunai Rp608.000';
+    body.innerHTML = kasirCatalogHtml({ count: 0, total: 'Rp0', historyCount: 1 });
+    pointToTarget('#subtab-riwayat-kasir', 'Buka Sub-tab Riwayat (1)', { side: 'bottom', tap: t >= at(12, 0.28) });
+    return;
+  }
+  stepPill.textContent = '6. Riwayat Kasir Toko (Struk & Void)';
+  body.innerHTML = kasirRiwayatHtml();
+  if (t >= at(12, 0.42)) {
+    pointToTarget('#riwayat-tx-card', 'Transaksi Langsung Tampil + Void', { side: 'bottom' });
+  } else {
+    hidePointer();
+  }
+}
+
+window.__HYPERFRAMES_SEEK__(0);
+</script>
+</body>
+</html>
