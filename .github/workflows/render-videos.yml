@@ -4,11 +4,12 @@ on:
   push:
     branches: [main]
     paths:
+      - "video-demo/output/POS-Syifa_V7_*.mp4"
+      - "video-demo/assets/audio/mix_v7_ep*.wav"
       - "video-demo/compositions/v7_*.html"
       - "video-demo/assets/timings_v7.json"
       - "video-demo/scripts/render_videos_v3.py"
       - "video-demo/scripts/render_videos_v7.py"
-      - "video-demo/scripts/build_audio_v7_ci.py"
       - ".github/workflows/render-videos.yml"
   workflow_dispatch:
     inputs:
@@ -26,6 +27,11 @@ on:
           - ep5
           - ep6
           - ep7
+      force_render:
+        description: Paksa render ulang meski MP4 sudah ada di repo (tetap butuh file VO)
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -36,17 +42,63 @@ concurrency:
 
 jobs:
   render_and_deploy:
-    name: Render 7 V7 Videos & Deploy to syifa.naufix.space
+    name: Check / Render V7 Videos & Deploy to syifa.naufix.space
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
+      - name: Determine episodes to render vs deploy
+        id: plan
+        env:
+          EPISODE: ${{ inputs.episode || 'all' }}
+          FORCE_RENDER: ${{ inputs.force_render || 'false' }}
+        run: |
+          set -euo pipefail
+          declare -A MP4_MAP=(
+            [ep1]="POS-Syifa_V7_Ep1_Buka_Toko_Notif_Pengaturan_Pengguna.mp4"
+            [ep2]="POS-Syifa_V7_Ep2_Produk_Label_Harga_Belanja_Stok.mp4"
+            [ep3]="POS-Syifa_V7_Ep3_Kasir_Scan_Curah_Tahan_Struk_PIN.mp4"
+            [ep4]="POS-Syifa_V7_Ep4_Catat_Basi_Opname_Daftar_Belanja.mp4"
+            [ep5]="POS-Syifa_V7_Ep5_Jasa_Saldo_Kelola_Transfer_Internal.mp4"
+            [ep6]="POS-Syifa_V7_Ep6_Kasbon_Hybrid_Aging_Plafon_Cicil.mp4"
+            [ep7]="POS-Syifa_V7_Ep7_Tutup_Hari_Laporan_Audit_Kas_Backup.mp4"
+          )
+
+          if [ "$EPISODE" = "all" ]; then
+            TARGET_EPS=(ep1 ep2 ep3 ep4 ep5 ep6 ep7)
+          else
+            TARGET_EPS=("$EPISODE")
+          fi
+
+          TO_RENDER=()
+          EXISTING_MP4=0
+          for ep in "${TARGET_EPS[@]}"; do
+            mp4="video-demo/output/${MP4_MAP[$ep]}"
+            vo="video-demo/assets/audio/mix_v7_${ep}.wav"
+            if [ -s "$mp4" ] && [ "$FORCE_RENDER" != "true" ]; then
+              echo "[$ep] MP4 sudah ada di repo ($mp4) -> lewati render."
+              EXISTING_MP4=$((EXISTING_MP4 + 1))
+            elif [ -s "$vo" ]; then
+              echo "[$ep] VO tersedia ($vo) -> masuk antrean render."
+              TO_RENDER+=("$ep")
+            else
+              echo "[$ep] MP4 belum ada & VO ($vo) tidak tersedia -> lewati render (tidak membuat TTS baru)."
+            fi
+          done
+
+          RENDER_CSV=$(IFS=,; echo "${TO_RENDER[*]}")
+          echo "render_csv=${RENDER_CSV}" >> "$GITHUB_OUTPUT"
+          echo "need_render=$([ "${#TO_RENDER[@]}" -gt 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          echo "has_any_mp4=$([ $((EXISTING_MP4 + ${#TO_RENDER[@]})) -gt 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
       - uses: actions/setup-python@v5
+        if: steps.plan.outputs.need_render == 'true'
         with:
           python-version: "3.12"
 
       - name: Install FFmpeg, Chrome & Python render dependencies
+        if: steps.plan.outputs.need_render == 'true'
         run: |
           set -euo pipefail
           if ! command -v ffmpeg >/dev/null 2>&1; then
@@ -56,45 +108,37 @@ jobs:
           if ! command -v google-chrome >/dev/null 2>&1 &&              ! command -v google-chrome-stable >/dev/null 2>&1 &&              ! command -v chromium >/dev/null 2>&1 &&              ! command -v chromium-browser >/dev/null 2>&1; then
             sudo apt-get update && sudo apt-get install -y chromium-browser
           fi
-          python3 -m pip install --upgrade pip "websockets>=12,<16" "edge-tts>=6.1,<8"
+          python3 -m pip install --upgrade pip "websockets>=12,<16"
 
-      - name: Build aligned V7 Indonesian VO audio
+      - name: Render missing V7 MP4 compositions (using existing VO only)
+        if: steps.plan.outputs.need_render == 'true'
         env:
-          EPISODE: ${{ inputs.episode || 'all' }}
+          RENDER_CSV: ${{ steps.plan.outputs.render_csv }}
         run: |
           set -euo pipefail
-          if [ "$EPISODE" = "all" ]; then
-            python3 video-demo/scripts/build_audio_v7_ci.py
-          else
-            python3 video-demo/scripts/build_audio_v7_ci.py --only "$EPISODE"
-          fi
-
-      - name: Render V7 MP4 compositions (1080x1920 60fps)
-        env:
-          EPISODE: ${{ inputs.episode || 'all' }}
-        run: |
-          set -euo pipefail
-          if [ "$EPISODE" = "all" ]; then
-            python3 video-demo/scripts/render_videos_v7.py --capture-fps 30 --output-fps 60 --concurrency 2
-          else
-            python3 video-demo/scripts/render_videos_v7.py --only "$EPISODE" --capture-fps 30 --output-fps 60 --concurrency 1
-          fi
+          python3 video-demo/scripts/render_videos_v7.py             --only "$RENDER_CSV"             --capture-fps 30             --output-fps 60             --concurrency 2
           ls -lh video-demo/output/POS-Syifa_V7_*.mp4
 
       - name: Publish MP4 assets to GitHub Release (videos-latest)
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' && steps.plan.outputs.has_any_mp4 == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          shopt -s nullglob
+          mp4s=(video-demo/output/POS-Syifa_V7_*.mp4)
+          if [ "${#mp4s[@]}" -eq 0 ]; then
+            echo "Tidak ada file MP4 untuk dipublikasikan."
+            exit 0
+          fi
           TAG="videos-latest"
           if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG"               --title "POS-Syifa V7 Demo Videos (Ep 1 - Ep 7)"               --notes "Auto-rendered 1080x1920 60fps demo videos for POS-Syifa V7 Contact Sheet."
+            gh release create "$TAG"               --title "POS-Syifa V7 Demo Videos (Ep 1 - Ep 7)"               --notes "V7 1080x1920 60fps demo videos for POS-Syifa Contact Sheet."
           fi
-          gh release upload "$TAG" video-demo/output/POS-Syifa_V7_*.mp4 --clobber
+          gh release upload "$TAG" "${mp4s[@]}" --clobber
 
-      - name: Deploy rendered MP4s to worker2 (syifa.naufix.space/videos/)
-        if: github.ref == 'refs/heads/main'
+      - name: Deploy MP4s to worker2 (syifa.naufix.space/videos/)
+        if: github.ref == 'refs/heads/main' && steps.plan.outputs.has_any_mp4 == 'true'
         env:
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
           DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
@@ -104,14 +148,19 @@ jobs:
           test -n "$DEPLOY_SSH_KEY"
           test -n "$DEPLOY_KNOWN_HOSTS"
           test -n "$DEPLOY_HOST"
+          shopt -s nullglob
+          mp4s=(video-demo/output/POS-Syifa_V7_*.mp4)
+          if [ "${#mp4s[@]}" -eq 0 ]; then
+            echo "Tidak ada file MP4 untuk dideploy."
+            exit 0
+          fi
           install -m 700 -d ~/.ssh
           printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
           printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
-          shopt -s nullglob
           (cd video-demo/output && tar -czf - POS-Syifa_V7_*.mp4) | ssh -i ~/.ssh/id_deploy             -o IdentitiesOnly=yes             -o StrictHostKeyChecking=yes             -o ConnectTimeout=15             syifa-deploy@"$DEPLOY_HOST" videos
 
-      - name: Smoke test all deployed MP4 endpoints
-        if: github.ref == 'refs/heads/main'
+      - name: Smoke test deployed MP4 endpoints
+        if: github.ref == 'refs/heads/main' && steps.plan.outputs.has_any_mp4 == 'true'
         run: |
           set -euo pipefail
           shopt -s nullglob
