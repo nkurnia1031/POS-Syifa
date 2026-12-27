@@ -32,12 +32,13 @@ jobs:
           for ep in Ep1 Ep2 Ep3 Ep4 Ep5 Ep6 Ep7; do
             grep -q "POS-Syifa_V7_${ep}_" client-presentation/index.html
           done
-          grep -q "VIDEO_BASE" client-presentation/index.html
 
       - name: Syntax check video render scripts
         run: |
           set -euo pipefail
-          python3 -m py_compile             video-demo/scripts/render_videos_v3.py             video-demo/scripts/render_videos_v7.py             video-demo/scripts/build_audio_v7_ci.py
+          python3 -m py_compile \
+            video-demo/scripts/render_videos_v3.py \
+            video-demo/scripts/render_videos_v7.py
 
   deploy:
     name: Deploy to worker2 (syifa.naufix.space)
@@ -46,6 +47,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Stage web bundle (map ../video-demo/output/ -> videos/)
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/syifa-web-stage
+          cp -a client-presentation /tmp/syifa-web-stage
+          sed -i "s|\.\./video-demo/output/|videos/|g" /tmp/syifa-web-stage/index.html
+          grep -q "videos/POS-Syifa_V7_Ep1_" /tmp/syifa-web-stage/index.html
 
       - name: Deploy client-presentation over SSH
         env:
@@ -60,10 +69,15 @@ jobs:
           install -m 700 -d ~/.ssh
           printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
           printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
-          tar -czf - -C client-presentation . | ssh -i ~/.ssh/id_deploy             -o IdentitiesOnly=yes             -o StrictHostKeyChecking=yes             -o ConnectTimeout=15             syifa-deploy@"$DEPLOY_HOST" web
+          tar -czf - -C /tmp/syifa-web-stage . | ssh -i ~/.ssh/id_deploy \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            -o ConnectTimeout=15 \
+            syifa-deploy@"$DEPLOY_HOST" web
 
       - name: Smoke test live contact sheet
         run: |
           set -euo pipefail
           BODY=$(curl -fsS --retry 5 --retry-delay 3 https://syifa.naufix.space/)
           grep -qi "POS-Syifa V7" <<< "$BODY"
+          grep -q "videos/POS-Syifa_V7_Ep1_" <<< "$BODY"
